@@ -36,7 +36,7 @@ Documentación en [Español](https://marcosvallejos2094.github.io/tabla-dinamica
 
 - **Gratis y abierta de verdad.** Apache 2.0 con todo incluido: sin versión paga y sin límite de datos.
 - **Cero dependencias.** Un solo paquete de ≈ 145 KB comprimido, con el núcleo adentro. No hay que configurar el empaquetador ni servir un `.wasm`.
-- **Rápida y privada.** Todos los niveles se calculan en una sola pasada; 200 000 registros en dos ejes en menos de 100 ms, sin que los datos salgan del navegador.
+- **Rápida y privada.** Todos los niveles se calculan en una sola pasada: 100 000 registros en dos ejes, calculados y dibujados, en unos 130 ms en una notebook común (Core i5), sin que los datos salgan del navegador.
 - **Pensada para datos de un sistema de gestión.** Relaciones por id que no mezclan homónimos, selección con su orden, etiquetas de varios valores y monedas con su tasa.
 - **Fechas como las piensa un analista.** Línea de tiempo (año, trimestre, mes, semana, día) y partes para comparar entre años: mes, día de la semana y hora del día.
 - **Mostrar valores como.** Porcentajes, acumulado, ranking, diferencia y variación con el período anterior, lado a lado en la misma tabla.

@@ -41,7 +41,7 @@ Docs in [English](https://marcosvallejos2094.github.io/tabla-dinamica/en/) · [E
 
 - **Truly free and open.** Apache 2.0 with everything included: no paid tier and no data limit.
 - **Zero dependencies.** A single ≈ 145 KB compressed package with the core inside. No bundler setup, no `.wasm` file to serve.
-- **Fast and private.** Every level is computed in a single pass; 200,000 records on two axes in under 100 ms, and the data never leaves the browser.
+- **Fast and private.** Every level is computed in a single pass: 100,000 records on two axes, computed and rendered, in about 130 ms on an ordinary laptop (Core i5), and the data never leaves the browser.
 - **Built for business-system data.** Relations by id that keep namesakes apart, selections with their order, multi-value tags and currencies with their rate.
 - **Dates the way analysts think.** Timeline (year, quarter, month, week, day) and parts to compare across years: month, weekday and hour of day.
 - **Show values as.** Percentages, running total, ranking, difference and change vs the previous period, side by side in the same table.
