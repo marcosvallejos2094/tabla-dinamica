@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Banco: tabla-dinamica (ligera)</title>
+<link rel="stylesheet" href="../construido/tabla_dinamica.min.css">
+<style>body { margin: 0; font: 14px sans-serif; } #tabla { width: 1400px; }</style>
+</head>
+<body>
+<tabla-dinamica id="tabla" filas="sucursal,categoria" columnas="fecha:anio" medidas="total"></tabla-dinamica>
+<script type="module">
+import "../construido/tabla_dinamica_ligera.min.js";
+import { registrarAdaptador } from "./comun.js";
+
+const campos = { sucursal: {}, categoria: {}, pago: {}, fecha: { tipo: "fecha" }, total: { tipo: "numero", decimales: 0 } };
+
+registrarAdaptador({
+    selectorValores: "tabla-dinamica td",
+    // El año lo deriva la librería desde la fecha («fecha:anio»).
+    dibujar: (contenedor, datos) => contenedor.cargar({ datos, campos }),
+});
+</script>
+</body>
+</html>

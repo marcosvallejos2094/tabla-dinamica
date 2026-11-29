@@ -37,6 +37,16 @@ const LIBRERIAS = [
         notas: ["Empaquetado y minificado con esbuild desde ../dist (un JS con el núcleo WebAssembly embebido en base64 + un CSS)."],
     },
     {
+        id: "tabla_dinamica_ligera",
+        nombre: "tabla-dinamica (ligera)",
+        pagina: "tabla_dinamica_ligera.html",
+        paquetes: [],
+        licencia: "Apache-2.0",
+        publicable: true,
+        reserva_licencia: null,
+        notas: ["Versión «tabla-dinamica/ligera»: JS empaquetado y minificado con esbuild y el núcleo WebAssembly como archivo .wasm aparte."],
+    },
+    {
         id: "pivottable",
         nombre: "PivotTable.js ($.pivot)",
         pagina: "pivottable.html",

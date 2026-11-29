@@ -1,37 +1,44 @@
 /**
- * Núcleo en Rust compilado a WebAssembly. En `dist/` la marca se reemplaza
- * por el binario en base64, así el paquete no necesita servir un `.wasm`.
+ * De dónde sale el núcleo WebAssembly. Cada punto de entrada define su fuente:
+ * - `tabla_dinamica.js` (por defecto): embebido en base64 en `nucleo_embebido.js`,
+ *   así funciona en cualquier empaquetador sin configurar nada.
+ * - `tabla_dinamica_ligera.js`: el archivo `.wasm` al lado del módulo, que se
+ *   compila mientras se descarga (pesa unos 28 KB menos comprimido).
  */
 
-const WASM_BASE64 = "__WASM_BASE64__";
-
+let fuente = null;
 let moduloPromesa = null;
 
-function decodificarBase64(texto) {
-    if (typeof Uint8Array.fromBase64 === "function") {
-        return Uint8Array.fromBase64(texto);
-    }
-    const binario = atob(texto);
-    const bytes = new Uint8Array(binario.length);
-    for (let i = 0; i < binario.length; i++) {
-        bytes[i] = binario.charCodeAt(i);
-    }
-    return bytes;
+/**
+ * Fija cómo se obtiene el núcleo. Gana la primera fuente: si una página importa
+ * las dos versiones, se usa una sola y el núcleo se compila una vez.
+ * @param {() => Promise<WebAssembly.Module>} nueva
+ */
+export function definirFuenteDelNucleo(nueva) {
+    fuente ??= nueva;
 }
 
 /** El módulo se compila una sola vez; cada tabla instancia el suyo. */
 export function obtenerModulo() {
-    moduloPromesa ??= WebAssembly.compile(decodificarBase64(WASM_BASE64));
+    if (!fuente) {
+        return Promise.reject(new Error("tabla-dinamica: falta la fuente del núcleo WebAssembly (importá «tabla-dinamica» o «tabla-dinamica/ligera»)."));
+    }
+    moduloPromesa ??= fuente().catch((error) => {
+        // Si falla (por ejemplo, sin red), el próximo intento vuelve a probar.
+        moduloPromesa = null;
+        throw error;
+    });
     return moduloPromesa;
 }
 
-// En el navegador, el núcleo empieza a compilarse apenas se importa la librería
-// (en segundo plano): cuando la aplicación llama a cargar() ya está listo y el
-// usuario no espera la compilación. En Node o al renderizar en el servidor no
-// se adelanta, para no gastar memoria si nunca se usa.
-if (typeof window !== "undefined" && typeof document !== "undefined") {
+/**
+ * En el navegador, empieza a compilar el núcleo en segundo plano apenas se
+ * importa la librería: cuando la aplicación llama a cargar() ya está listo. En
+ * Node o al renderizar en el servidor no se adelanta, para no gastar memoria.
+ */
+export function adelantarCompilacion() {
+    if (typeof window === "undefined" || typeof document === "undefined") return;
     queueMicrotask(() => obtenerModulo().catch(() => {
-        // Si falla, el error aparece igual cuando se intente cargar una tabla.
-        moduloPromesa = null;
+        // El error aparece igual cuando se intente cargar una tabla.
     }));
 }

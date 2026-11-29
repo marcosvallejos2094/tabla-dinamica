@@ -6,6 +6,34 @@ Todas las versiones de `tabla-dinamica`. El formato sigue
 
 ## [Sin publicar]
 
+### Agregado
+
+- Versión ligera `tabla-dinamica/ligera`: la misma API, con el núcleo WebAssembly
+  como archivo `.wasm` aparte que se compila mientras se descarga.
+
+### Corregido
+
+- Los menús funcionan cuando la tabla está dentro de un Shadow DOM (Lit, Stencil y
+  otros componentes web): el toque se ubica con el recorrido real del evento.
+- `sideEffects` del package.json incluye todos los módulos que registran el elemento,
+  para que ningún empaquetador los descarte al compilar para producción. Una prueba
+  nueva impide que vuelva a faltar alguno.
+
+### Frameworks
+
+Probada en proyectos reales compilados para producción y abiertos en Chrome: Svelte 5,
+SvelteKit, Astro, React Router 7 (modo framework), Nuxt 4, Preact, Lit, jQuery, htmx,
+Alpine.js, Electron y Tauri, además de los que ya estaban. Cada uno tiene su ejemplo
+en la documentación.
+
+### Seguridad
+
+- La sangría de las filas ya no se escribe como estilo en el HTML: la tabla funciona
+  con políticas CSP que bloquean estilos en línea (solo pide `'wasm-unsafe-eval'`).
+- El aviso de «sin datos» también se escapa.
+- Pruebas con ataques reales (`<img onerror>`, `<script>`, atributos de evento) en
+  valores, nombres de campos, menús, chips y panel de filtros.
+
 ### Rendimiento
 
 Medido con el banco público (`rendimiento/`), mediana de 7 corridas en Chrome:

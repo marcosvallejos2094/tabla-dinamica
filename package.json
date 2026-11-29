@@ -11,6 +11,10 @@
       "types": "./dist/tabla_dinamica.d.ts",
       "default": "./dist/tabla_dinamica.js"
     },
+    "./ligera": {
+      "types": "./dist/tabla_dinamica_ligera.d.ts",
+      "default": "./dist/tabla_dinamica_ligera.js"
+    },
     "./estilos.css": "./dist/tabla_dinamica.css",
     "./tabla_dinamica.css": "./dist/tabla_dinamica.css",
     "./capa.css": "./dist/tabla_dinamica.capa.css",
@@ -22,6 +26,8 @@
   ],
   "sideEffects": [
     "./dist/tabla_dinamica.js",
+    "./dist/tabla_dinamica_ligera.js",
+    "./dist/exportaciones.js",
     "*.css"
   ],
   "scripts": {

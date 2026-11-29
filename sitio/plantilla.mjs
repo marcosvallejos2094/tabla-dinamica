@@ -3,6 +3,7 @@
 // ejemplos de sitio/codigos.mjs. La usa herramientas/documentacion.mjs.
 
 import { EJEMPLOS, FRAMEWORKS } from "./codigos.mjs";
+import { MAS_FRAMEWORKS } from "./codigos_frameworks.mjs";
 import { ICONO_GITHUB, LOGO, REPO, SITIO } from "./iconos.mjs";
 import { seccionRendimiento } from "./rendimiento.mjs";
 import { GESTORES, cafeFlotante, comparacion, escapar, funcionaCon, instalador, pie, senales, tituloAnimado } from "./partes.mjs";
@@ -201,7 +202,17 @@ export function pagina(c, idioma, version = "", resultados = null) {
         ["Next.js", `<p>${m.next}</p>${codigo(FRAMEWORKS.next, "JSX")}`],
         ["Vue", `<p>${m.vue}</p>${codigo(FRAMEWORKS.vueConfig, "JavaScript")}${codigo(FRAMEWORKS.vue, "Vue")}`],
         ["Angular", `<p>${m.angular}</p>${codigo(FRAMEWORKS.angular, "TypeScript")}`],
+        ["Svelte", `<p>${m.svelte}</p>${codigo(MAS_FRAMEWORKS.svelte, "Svelte")}`],
+        ["Astro", `<p>${m.astro}</p>${codigo(MAS_FRAMEWORKS.astro, "Astro")}`],
+        ["React Router", `<p>${m.react_router}</p>${codigo(MAS_FRAMEWORKS.reactRouter, "TSX")}`],
+        ["Nuxt", `<p>${m.nuxt}</p>${codigo(MAS_FRAMEWORKS.nuxtConfig, "TypeScript")}${codigo(MAS_FRAMEWORKS.nuxtPlugin, "JavaScript")}${codigo(MAS_FRAMEWORKS.nuxt, "Vue")}`],
+        ["Preact", `<p>${m.preact}</p>${codigo(MAS_FRAMEWORKS.preact, "JSX")}`],
         ["Solid", `<p>${m.solid}</p>${codigo(FRAMEWORKS.solid, "JSX")}`],
+        ["jQuery", `<p>${m.jquery}</p>${codigo(MAS_FRAMEWORKS.jquery, "HTML")}`],
+        ["Lit", `<p>${m.lit}</p>${codigo(MAS_FRAMEWORKS.lit, "JavaScript")}`],
+        ["htmx", `<p>${m.htmx}</p>${codigo(MAS_FRAMEWORKS.htmx, "HTML")}`],
+        ["Alpine.js", `<p>${m.alpine}</p>${codigo(MAS_FRAMEWORKS.alpine, "HTML")}`],
+        ["Electron · Tauri", `<p>${m.escritorio}</p>${codigo(MAS_FRAMEWORKS.escritorio, "JavaScript")}`],
         ["Node", `<p>${m.node}</p>${codigo(FRAMEWORKS.node, "JavaScript")}`],
     ], "Frameworks");
     const implementacion = `

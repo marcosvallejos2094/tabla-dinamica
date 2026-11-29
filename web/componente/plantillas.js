@@ -85,7 +85,9 @@ export function htmlTabla(vista, formatos, enlazable) {
     }
     html += "</thead><tbody>";
     for (const fila of vista.filas) {
-        html += `<tr>${htmlCeldaGrupo("f", fila, ` style="--tdin-nivel:${fila.nivel}"`)}`;
+        // La sangría sale de data-nivel y la hoja de estilos (no de un style=""),
+        // para funcionar con políticas de seguridad (CSP) estrictas.
+        html += `<tr>${htmlCeldaGrupo("f", fila, ` data-nivel="${fila.nivel}"`)}`;
         fila.valores.forEach((valor, i) => {
             const columna = vista.columnas[i];
             const clases = ["tdin-valor"];

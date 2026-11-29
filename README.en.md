@@ -26,7 +26,7 @@ A WebAssembly core does the math; you drop in an HTML element.
 
 ### Works with
 
-<table><tr><td align="center" width="96"><img src="imagenes/frameworks/javascript.svg" width="40" height="40" alt=""><br><sub><b>JavaScript</b></sub></td><td align="center" width="96"><img src="imagenes/frameworks/react.svg" width="40" height="40" alt=""><br><sub><b>React</b></sub></td><td align="center" width="96"><img src="imagenes/frameworks/vue.svg" width="40" height="40" alt=""><br><sub><b>Vue</b></sub></td><td align="center" width="96"><img src="imagenes/frameworks/angular.svg" width="40" height="40" alt=""><br><sub><b>Angular</b></sub></td><td align="center" width="96"><img src="imagenes/frameworks/nextjs.svg" width="40" height="40" alt=""><br><sub><b>Next.js</b></sub></td><td align="center" width="96"><img src="imagenes/frameworks/solid.svg" width="40" height="40" alt=""><br><sub><b>Solid</b></sub></td></tr></table>
+<table><tr><td align="center" width="86"><img src="imagenes/frameworks/javascript.svg" width="36" height="36" alt=""><br><sub><b>JavaScript</b></sub></td><td align="center" width="86"><img src="imagenes/frameworks/react.svg" width="36" height="36" alt=""><br><sub><b>React</b></sub></td><td align="center" width="86"><img src="imagenes/frameworks/nextjs.svg" width="36" height="36" alt=""><br><sub><b>Next.js</b></sub></td><td align="center" width="86"><img src="imagenes/frameworks/vue.svg" width="36" height="36" alt=""><br><sub><b>Vue</b></sub></td><td align="center" width="86"><img src="imagenes/frameworks/angular.svg" width="36" height="36" alt=""><br><sub><b>Angular</b></sub></td><td align="center" width="86"><img src="imagenes/frameworks/svelte.svg" width="36" height="36" alt=""><br><sub><b>Svelte</b></sub></td><td align="center" width="86"><img src="imagenes/frameworks/astro.svg" width="36" height="36" alt=""><br><sub><b>Astro</b></sub></td><td align="center" width="86"><img src="imagenes/frameworks/reactrouter.svg" width="36" height="36" alt=""><br><sub><b>React Router</b></sub></td><td align="center" width="86"><img src="imagenes/frameworks/nuxt.svg" width="36" height="36" alt=""><br><sub><b>Nuxt</b></sub></td></tr><tr><td align="center" width="86"><img src="imagenes/frameworks/preact.svg" width="36" height="36" alt=""><br><sub><b>Preact</b></sub></td><td align="center" width="86"><img src="imagenes/frameworks/solid.svg" width="36" height="36" alt=""><br><sub><b>Solid</b></sub></td><td align="center" width="86"><img src="imagenes/frameworks/jquery.svg" width="36" height="36" alt=""><br><sub><b>jQuery</b></sub></td><td align="center" width="86"><img src="imagenes/frameworks/lit.svg" width="36" height="36" alt=""><br><sub><b>Lit</b></sub></td><td align="center" width="86"><img src="imagenes/frameworks/htmx.svg" width="36" height="36" alt=""><br><sub><b>htmx</b></sub></td><td align="center" width="86"><img src="imagenes/frameworks/alpinejs.svg" width="36" height="36" alt=""><br><sub><b>Alpine.js</b></sub></td><td align="center" width="86"><img src="imagenes/frameworks/electron.svg" width="36" height="36" alt=""><br><sub><b>Electron</b></sub></td><td align="center" width="86"><img src="imagenes/frameworks/tauri.svg" width="36" height="36" alt=""><br><sub><b>Tauri</b></sub></td></tr></table>
 
 Docs in [English](https://marcosvallejos2094.github.io/tabla-dinamica/en/) · [Español](https://marcosvallejos2094.github.io/tabla-dinamica/) · [Português](https://marcosvallejos2094.github.io/tabla-dinamica/pt/) · [中文](https://marcosvallejos2094.github.io/tabla-dinamica/zh/) · [Avañeʼẽ](https://marcosvallejos2094.github.io/tabla-dinamica/gn/) · [Jopara](https://marcosvallejos2094.github.io/tabla-dinamica/jopara/)
 
@@ -122,8 +122,16 @@ They all install the same package from the npm registry. No bundler setup and no
 |---|---|
 | `import "tabla-dinamica"` | registers the `<tabla-dinamica>` element |
 | `import { MotorTabla } from "tabla-dinamica"` | the headless engine (Node, workers) |
+| `import "tabla-dinamica/ligera"` | the same, with the core as a separate `.wasm` file: about 28 KB less compressed (see below) |
 | `tabla-dinamica/estilos.css` | the styles |
 | `tabla-dinamica/capa.css` | the same styles inside `@layer tabla-dinamica` |
+
+**Light version.** `tabla-dinamica` ships the WebAssembly core inside the JavaScript so
+it works with any bundler and no setup. `tabla-dinamica/ligera` has the same API but
+downloads the core as a separate `.wasm` file and compiles it while it arrives. It works
+straight from a CDN and with Vite, webpack 5, Rollup, Parcel and Next.js; with esbuild,
+copy `node_modules/tabla-dinamica/dist/tabla_dinamica.wasm` next to the output. In Node,
+use `tabla-dinamica`.
 
 ## Features
 
@@ -274,6 +282,24 @@ const vista = motor.medidas(["total"]);
 const xlsx = motor.xlsx(); // Uint8Array
 ```
 
+## Security
+
+- **Data is never interpreted as HTML.** Values, field names and labels are always
+  escaped; there are tests with real attacks (`pruebas/seguridad.test.mjs`).
+- **No `eval` or code built from strings.** The WebAssembly core imports nothing from
+  its environment: it cannot touch the network, the disk or the page.
+- **Strict Content Security Policy.** The table writes no inline styles. It only needs
+  permission to compile WebAssembly:
+
+  ```
+  Content-Security-Policy: script-src 'self' 'wasm-unsafe-eval'
+  ```
+
+  With the light version, the `.wasm` is fetched from the same origin as the module.
+- **Your data never leaves the browser**: no server, no telemetry, no network calls.
+
+To report a vulnerability, see [SECURITY.md](SECURITY.md).
+
 ## Frameworks
 
 It's a custom element (`<tabla-dinamica>`), so it works in any project:
@@ -282,6 +308,12 @@ It's a custom element (`<tabla-dinamica>`), so it works in any project:
 - **Vue 3**: `compilerOptions.isCustomElement: (tag) => tag === "tabla-dinamica"`, then use it as usual.
 - **Angular**: `schemas: [CUSTOM_ELEMENTS_SCHEMA]` in the component.
 - **Solid**: directly; events with `on:celda`.
+- **Svelte / SvelteKit, Preact, Lit, jQuery, Alpine.js, htmx, Electron and Tauri**: directly,
+  like any HTML element.
+- **Astro**: in a page `<script>`. **Nuxt**: `isCustomElement` and a `.client` plugin.
+  **React Router (Remix)**: with SSR, `import("tabla-dinamica")` inside `useEffect`.
+
+Each one was tested in a real project built for production.
 
 Full examples for each one are in the [documentation](https://marcosvallejos2094.github.io/tabla-dinamica/en/#implementacion).
 With server-side rendering the package can be imported safely: the element only

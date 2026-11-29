@@ -1,5 +1,6 @@
 // Compila el núcleo Rust a WebAssembly y arma dist/: copia los módulos de web/
-// tal cual y embebe el WASM en base64 dentro de nucleo_wasm.js.
+// tal cual, embebe el WASM en base64 en nucleo_embebido.js (versión por defecto)
+// y deja el .wasm al lado para la versión ligera.
 // Solo usa módulos que trae Node: no agrega dependencias al paquete.
 
 import { execFileSync } from "node:child_process";
@@ -32,13 +33,13 @@ writeFileSync(
     `/* tabla-dinamica dentro de @layer tabla-dinamica: declarar el orden con\n   @layer reset, tabla-dinamica, proyecto; */\n@layer tabla-dinamica {\n${hoja}\n}\n`,
 );
 
-const destino = ruta("dist/nucleo_wasm.js");
+const destino = ruta("dist/nucleo_embebido.js");
 const fuente = readFileSync(destino, "utf8");
 const marca = '"__WASM_BASE64__"';
 if (!fuente.includes(marca)) {
-    throw new Error("No se encontró la marca del WASM en web/nucleo_wasm.js");
+    throw new Error("No se encontró la marca del WASM en web/nucleo_embebido.js");
 }
 writeFileSync(destino, fuente.replace(marca, JSON.stringify(wasm.toString("base64"))));
 
 const kb = (bytes) => `${(bytes / 1024).toFixed(1)} KB`;
-console.log(`WASM: ${kb(wasm.length)} · nucleo_wasm.js con el WASM embebido: ${kb(readFileSync(destino).length)}`);
+console.log(`WASM: ${kb(wasm.length)} · nucleo_embebido.js con el WASM embebido: ${kb(readFileSync(destino).length)}`);

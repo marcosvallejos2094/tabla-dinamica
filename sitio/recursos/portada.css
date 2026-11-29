@@ -263,12 +263,12 @@ main {
 .funciona-con {
     display: flex;
     gap: 0.9rem;
-    align-items: center;
+    align-items: flex-start;
     margin-top: 1.75rem;
 }
 
 .funciona-con p {
-    margin: 0;
+    margin: 0.2rem 0 0;
     color: var(--texto-suave);
     font-size: 0.75rem;
     font-weight: 600;
@@ -279,7 +279,8 @@ main {
 
 .funciona-con ul {
     display: flex;
-    gap: 0.8rem;
+    flex-wrap: wrap;
+    gap: 0.55rem 0.75rem;
     align-items: center;
     margin: 0;
     padding: 0;

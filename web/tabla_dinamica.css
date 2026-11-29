@@ -313,6 +313,25 @@ tbody .tdin-grupo-celda {
     padding-left: calc(var(--tdin-sangria-base) + var(--tdin-nivel, 0) * var(--tdin-sangria));
 }
 
+/* Nivel de cada fila desde data-nivel: sin estilos escritos en el HTML, así la
+   tabla funciona con políticas de seguridad (CSP) que los bloquean. Más allá
+   del nivel 15 lo fija el componente desde JavaScript. */
+tbody .tdin-grupo-celda[data-nivel="1"] { --tdin-nivel: 1; }
+tbody .tdin-grupo-celda[data-nivel="2"] { --tdin-nivel: 2; }
+tbody .tdin-grupo-celda[data-nivel="3"] { --tdin-nivel: 3; }
+tbody .tdin-grupo-celda[data-nivel="4"] { --tdin-nivel: 4; }
+tbody .tdin-grupo-celda[data-nivel="5"] { --tdin-nivel: 5; }
+tbody .tdin-grupo-celda[data-nivel="6"] { --tdin-nivel: 6; }
+tbody .tdin-grupo-celda[data-nivel="7"] { --tdin-nivel: 7; }
+tbody .tdin-grupo-celda[data-nivel="8"] { --tdin-nivel: 8; }
+tbody .tdin-grupo-celda[data-nivel="9"] { --tdin-nivel: 9; }
+tbody .tdin-grupo-celda[data-nivel="10"] { --tdin-nivel: 10; }
+tbody .tdin-grupo-celda[data-nivel="11"] { --tdin-nivel: 11; }
+tbody .tdin-grupo-celda[data-nivel="12"] { --tdin-nivel: 12; }
+tbody .tdin-grupo-celda[data-nivel="13"] { --tdin-nivel: 13; }
+tbody .tdin-grupo-celda[data-nivel="14"] { --tdin-nivel: 14; }
+tbody .tdin-grupo-celda[data-nivel="15"] { --tdin-nivel: 15; }
+
 .tdin-signo {
     display: inline-flex;
     vertical-align: -0.125em;

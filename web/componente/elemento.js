@@ -41,7 +41,10 @@ export class ElementoTablaDinamica extends ClaseBase {
     #cargaActual = 0;
     #armado = false;
     #alTocarAfuera = (evento) => {
-        if (this.#menus.abierto && !this.#menus.contiene(evento.target)) {
+        // Dentro de un Shadow DOM (Lit, Stencil…), el documento ve el toque sobre
+        // el anfitrión: el recorrido real del evento dice dónde fue de verdad.
+        const objetivo = evento.composedPath?.()[0] ?? evento.target;
+        if (this.#menus.abierto && !this.#menus.contiene(objetivo)) {
             this.#menus.cerrar();
         }
     };
@@ -316,11 +319,15 @@ export class ElementoTablaDinamica extends ClaseBase {
         const contenedor = this.querySelector(".tdin-contenedor");
         const aviso = textoSinTabla(vista, this.#textos);
         if (aviso) {
-            contenedor.innerHTML = `<p class="tdin-aviso">${aviso}</p>`;
+            contenedor.innerHTML = `<p class="tdin-aviso">${escapar(aviso)}</p>`;
             return;
         }
         const formatos = vista.columnas.map((c) => this.#formato(vista.medidas[c.medida]));
         contenedor.innerHTML = htmlTabla(vista, formatos, !this.hasAttribute("sin-enlace"));
+        // Niveles muy profundos (más de 15): la hoja de estilos no los cubre.
+        for (const celda of contenedor.querySelectorAll("[data-nivel]")) {
+            if (Number(celda.dataset.nivel) > 15) celda.style.setProperty("--tdin-nivel", celda.dataset.nivel);
+        }
     }
 
     #resaltarColumna(evento, encender) {

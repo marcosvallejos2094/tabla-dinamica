@@ -26,7 +26,7 @@ El cálculo lo hace un núcleo en WebAssembly; vos ponés un elemento HTML.
 
 ### Funciona con
 
-<table><tr><td align="center" width="96"><img src="imagenes/frameworks/javascript.svg" width="40" height="40" alt=""><br><sub><b>JavaScript</b></sub></td><td align="center" width="96"><img src="imagenes/frameworks/react.svg" width="40" height="40" alt=""><br><sub><b>React</b></sub></td><td align="center" width="96"><img src="imagenes/frameworks/vue.svg" width="40" height="40" alt=""><br><sub><b>Vue</b></sub></td><td align="center" width="96"><img src="imagenes/frameworks/angular.svg" width="40" height="40" alt=""><br><sub><b>Angular</b></sub></td><td align="center" width="96"><img src="imagenes/frameworks/nextjs.svg" width="40" height="40" alt=""><br><sub><b>Next.js</b></sub></td><td align="center" width="96"><img src="imagenes/frameworks/solid.svg" width="40" height="40" alt=""><br><sub><b>Solid</b></sub></td></tr></table>
+<table><tr><td align="center" width="86"><img src="imagenes/frameworks/javascript.svg" width="36" height="36" alt=""><br><sub><b>JavaScript</b></sub></td><td align="center" width="86"><img src="imagenes/frameworks/react.svg" width="36" height="36" alt=""><br><sub><b>React</b></sub></td><td align="center" width="86"><img src="imagenes/frameworks/nextjs.svg" width="36" height="36" alt=""><br><sub><b>Next.js</b></sub></td><td align="center" width="86"><img src="imagenes/frameworks/vue.svg" width="36" height="36" alt=""><br><sub><b>Vue</b></sub></td><td align="center" width="86"><img src="imagenes/frameworks/angular.svg" width="36" height="36" alt=""><br><sub><b>Angular</b></sub></td><td align="center" width="86"><img src="imagenes/frameworks/svelte.svg" width="36" height="36" alt=""><br><sub><b>Svelte</b></sub></td><td align="center" width="86"><img src="imagenes/frameworks/astro.svg" width="36" height="36" alt=""><br><sub><b>Astro</b></sub></td><td align="center" width="86"><img src="imagenes/frameworks/reactrouter.svg" width="36" height="36" alt=""><br><sub><b>React Router</b></sub></td><td align="center" width="86"><img src="imagenes/frameworks/nuxt.svg" width="36" height="36" alt=""><br><sub><b>Nuxt</b></sub></td></tr><tr><td align="center" width="86"><img src="imagenes/frameworks/preact.svg" width="36" height="36" alt=""><br><sub><b>Preact</b></sub></td><td align="center" width="86"><img src="imagenes/frameworks/solid.svg" width="36" height="36" alt=""><br><sub><b>Solid</b></sub></td><td align="center" width="86"><img src="imagenes/frameworks/jquery.svg" width="36" height="36" alt=""><br><sub><b>jQuery</b></sub></td><td align="center" width="86"><img src="imagenes/frameworks/lit.svg" width="36" height="36" alt=""><br><sub><b>Lit</b></sub></td><td align="center" width="86"><img src="imagenes/frameworks/htmx.svg" width="36" height="36" alt=""><br><sub><b>htmx</b></sub></td><td align="center" width="86"><img src="imagenes/frameworks/alpinejs.svg" width="36" height="36" alt=""><br><sub><b>Alpine.js</b></sub></td><td align="center" width="86"><img src="imagenes/frameworks/electron.svg" width="36" height="36" alt=""><br><sub><b>Electron</b></sub></td><td align="center" width="86"><img src="imagenes/frameworks/tauri.svg" width="36" height="36" alt=""><br><sub><b>Tauri</b></sub></td></tr></table>
 
 Documentación en [Español](https://marcosvallejos2094.github.io/tabla-dinamica/) · [Avañeʼẽ](https://marcosvallejos2094.github.io/tabla-dinamica/gn/) · [Jopara](https://marcosvallejos2094.github.io/tabla-dinamica/jopara/) · [English](https://marcosvallejos2094.github.io/tabla-dinamica/en/) · [Português](https://marcosvallejos2094.github.io/tabla-dinamica/pt/) · [中文](https://marcosvallejos2094.github.io/tabla-dinamica/zh/)
 
@@ -130,8 +130,16 @@ empaquetador ni servir un `.wasm`: el núcleo WebAssembly viaja dentro del JS.
 |---|---|
 | `import "tabla-dinamica"` | registra el elemento `<tabla-dinamica>` |
 | `import { MotorTabla } from "tabla-dinamica"` | el motor sin interfaz (Node, workers) |
+| `import "tabla-dinamica/ligera"` | lo mismo, con el núcleo como archivo `.wasm` aparte: unos 28 KB menos comprimido (ver abajo) |
 | `tabla-dinamica/estilos.css` | los estilos |
 | `tabla-dinamica/capa.css` | los mismos estilos dentro de `@layer tabla-dinamica` |
+
+**Versión ligera.** `tabla-dinamica` trae el núcleo WebAssembly dentro del JavaScript
+para funcionar en cualquier empaquetador sin configurar nada. `tabla-dinamica/ligera`
+tiene la misma API pero descarga el núcleo como archivo `.wasm` aparte y lo compila
+mientras llega. Funciona directo desde un CDN y con Vite, webpack 5, Rollup, Parcel y
+Next.js; con esbuild hay que copiar `node_modules/tabla-dinamica/dist/tabla_dinamica.wasm`
+junto al archivo resultante. En Node, usar `tabla-dinamica`.
 
 ## Uso
 
@@ -322,6 +330,24 @@ Para ver el ejemplo (los módulos no cargan desde `file://`):
 npm run ejemplo     # construye y sirve sin caché en http://127.0.0.1:8000/ejemplos/
 ```
 
+## Seguridad
+
+- **Los datos nunca se interpretan como HTML.** Valores, nombres y etiquetas de campos
+  se escapan siempre; hay pruebas con ataques reales (`pruebas/seguridad.test.mjs`).
+- **Sin `eval` ni código armado desde texto.** El núcleo WebAssembly no importa nada
+  del entorno: no puede tocar la red, el disco ni la página.
+- **Políticas de seguridad (CSP) estrictas.** La tabla no escribe estilos en el HTML.
+  Solo necesita permiso para compilar WebAssembly:
+
+  ```
+  Content-Security-Policy: script-src 'self' 'wasm-unsafe-eval'
+  ```
+
+  Con la versión ligera, el `.wasm` se descarga del mismo origen que el módulo.
+- **Tus datos no salen del navegador**: no hay servidor, telemetría ni llamadas de red.
+
+Para reportar una vulnerabilidad, ver [SECURITY.md](SECURITY.md).
+
 ## Frameworks
 
 Es un elemento personalizado (`<tabla-dinamica>`), así que funciona en cualquier proyecto:
@@ -330,6 +356,12 @@ Es un elemento personalizado (`<tabla-dinamica>`), así que funciona en cualquie
 - **Vue 3**: `compilerOptions.isCustomElement: (tag) => tag === "tabla-dinamica"` y después se usa normal.
 - **Angular**: `schemas: [CUSTOM_ELEMENTS_SCHEMA]` en el componente.
 - **Solid**: directo; los eventos con `on:celda`.
+- **Svelte / SvelteKit, Preact, Lit, jQuery, Alpine.js, htmx, Electron y Tauri**: directo,
+  como cualquier elemento HTML.
+- **Astro**: en un `<script>` de la página. **Nuxt**: `isCustomElement` y un plugin `.client`.
+  **React Router (Remix)**: con SSR, `import("tabla-dinamica")` dentro de `useEffect`.
+
+Cada uno se probó en un proyecto real compilado para producción.
 
 Los ejemplos completos de cada uno están en la documentación. En renderizado del
 lado del servidor el paquete se puede importar sin errores: el elemento se
