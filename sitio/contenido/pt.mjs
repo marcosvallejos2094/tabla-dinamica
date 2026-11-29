@@ -336,16 +336,6 @@ export default {
             ver_codigo: "Código",
             volver: "Exemplos",
             cerrar: "Fechar",
-            buscar: "Buscar",
-            usuario: "Usuário de Teste",
-            tema: "Mudar tema",
-            menu: "Menu",
-            detalle: "Detalhe da célula",
-            detalle_vacio: "Clique em uma célula da tabela: aqui aparecem os registros que a compõem, como o seu sistema os mostraria.",
-            detalle_registros: "{n} registros",
-            detalle_mas: "E mais {n}.",
-            si: "Sim",
-            no: "Não",
         },
         items: {
             ventas: {
@@ -362,8 +352,6 @@ export default {
                 app: {
                     nombre: "Gestão comercial",
                     menu: ["Início", "Vendas", "Produtos", "Clientes", "Relatórios", "Ajustes"],
-                    periodo: "Jan 2025 – Nov 2026",
-                    indicadores: ["Venda total", "Tickets", "Ticket médio", "Filial líder"],
                 },
                 campos: { sucursal: "Filial", canal: "Canal", categoria: "Categoria", fecha: "Data", total: "Venda" },
                 valores: {
@@ -387,8 +375,6 @@ export default {
                 app: {
                     nombre: "Depósitos",
                     menu: ["Início", "Estoque", "Compras", "Fornecedores", "Movimentações", "Ajustes"],
-                    periodo: "Até 28 nov 2026",
-                    indicadores: ["Valor do estoque", "Produtos", "Abaixo do mínimo", "Depósitos"],
                 },
                 campos: { deposito: "Depósito", categoria: "Categoria", proveedor: "Fornecedor", bajo_minimo: "Abaixo do mínimo", existencias: "Estoque", valor: "Valor" },
                 valores: {
@@ -412,8 +398,6 @@ export default {
                 app: {
                     nombre: "Pessoas",
                     menu: ["Início", "Frequência", "Fichas", "Férias", "Relatórios", "Ajustes"],
-                    periodo: "Jan – Set 2026",
-                    indicadores: ["Pessoas", "Horas médias", "Atrasos", "Marcações"],
                 },
                 campos: { area: "Área", empleado: "Pessoa", entrada: "Entrada", tarde: "Chegou atrasado", horas: "Horas trabalhadas" },
                 valores: {
@@ -436,8 +420,6 @@ export default {
                 app: {
                     nombre: "Finanças",
                     menu: ["Início", "Despesas", "Orçamento", "Fornecedores", "Relatórios", "Ajustes"],
-                    periodo: "Jan 2025 – Nov 2026",
-                    indicadores: ["Despesa total", "Despesa 2026", "Centro com mais despesa", "Fornecedores"],
                 },
                 campos: { centro: "Centro de custo", cuenta: "Conta", proveedor: "Fornecedor", fecha: "Data", monto: "Valor" },
                 valores: {
@@ -461,8 +443,6 @@ export default {
                 app: {
                     nombre: "Operações",
                     menu: ["Início", "Pedidos", "Entregadores", "Zonas", "Relatórios", "Ajustes"],
-                    periodo: "Jun – Nov 2026",
-                    indicadores: ["Pedidos", "Minutos médios", "Horário de pico", "Zona mais lenta"],
                 },
                 campos: { zona: "Zona", canal: "Canal", pedido: "Pedido", minutos: "Minutos de entrega", importe: "Valor" },
                 valores: {
@@ -485,8 +465,6 @@ export default {
                 app: {
                     nombre: "Central de ajuda",
                     menu: ["Início", "Chamados", "Clientes", "Base de conhecimento", "Relatórios", "Ajustes"],
-                    periodo: "Jan – Nov 2026",
-                    indicadores: ["Chamados", "Não resolvidos", "Horas médias", "Prioridade alta"],
                 },
                 campos: { prioridad: "Prioridade", estado: "Situação", etiquetas: "Etiquetas", agente: "Atendente", abierto: "Abertura", horas: "Horas até resolver" },
                 valores: {

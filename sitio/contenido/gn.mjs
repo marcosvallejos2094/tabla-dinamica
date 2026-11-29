@@ -336,16 +336,6 @@ export default {
             ver_codigo: "Código",
             volver: "Techapyrã",
             cerrar: "Emboty",
-            buscar: "Eheka",
-            usuario: "Puruhára ñeha'ã",
-            tema: "Emoambue téma",
-            menu: "Poravorã",
-            detalle: "Celda mba'emimi",
-            detalle_vacio: "Epoko peteĩ celda tabla-pe: ko'ápe osẽ umi jehaipy omoheñóiva chupe, ne sistema ohechaukaháicha.",
-            detalle_registros: "{n} jehaipy",
-            detalle_mas: "Ha {n} hetave.",
-            si: "Héẽ",
-            no: "Nahániri",
         },
         items: {
             ventas: {
@@ -362,8 +352,6 @@ export default {
                 app: {
                     nombre: "Ñemu sãmbyhy",
                     menu: ["Ñepyrũ", "Ñemu", "Producto", "Ojoguáva", "Informe", "Ñemboheko"],
-                    periodo: "Jasyteĩ 2025 – jasypateĩ 2026",
-                    indicadores: ["Ñemu opaite", "Ticket", "Ticket mbytegua", "Sucursal tenondegua"],
                 },
                 campos: { sucursal: "Sucursal", canal: "Canal", categoria: "Categoría", fecha: "Ára", total: "Ñemu" },
                 valores: {
@@ -387,8 +375,6 @@ export default {
                 app: {
                     nombre: "Depósito",
                     menu: ["Ñepyrũ", "Stock", "Jejogua", "Proveedor", "Ñemongu'e", "Ñemboheko"],
-                    periodo: "28 jasypateĩ 2026 peve",
-                    indicadores: ["Stock hepykue", "Producto", "Mínimo guýpe", "Depósito"],
                 },
                 campos: { deposito: "Depósito", categoria: "Categoría", proveedor: "Proveedor", bajo_minimo: "Mínimo guýpe", existencias: "Oĩva", valor: "Hepykue" },
                 valores: {
@@ -412,8 +398,6 @@ export default {
                 app: {
                     nombre: "Tapicha",
                     menu: ["Ñepyrũ", "Jeguahẽ", "Legajo", "Pytu'u", "Informe", "Ñemboheko"],
-                    periodo: "Jasyteĩ – jasyporundy 2026",
-                    indicadores: ["Tapicha", "Aravo mbytegua", "Ndoguahẽiva ijaravópe", "Marcación"],
                 },
                 campos: { area: "Área", empleado: "Tapicha", entrada: "Jeike", tarde: "Ndoguahẽi ijaravópe", horas: "Aravo ojemba'apóva" },
                 valores: {
@@ -436,8 +420,6 @@ export default {
                 app: {
                     nombre: "Pirapire ñangareko",
                     menu: ["Ñepyrũ", "Jehepyme'ẽ", "Presupuesto", "Proveedor", "Informe", "Ñemboheko"],
-                    periodo: "Jasyteĩ 2025 – jasypateĩ 2026",
-                    indicadores: ["Jehepyme'ẽ opaite", "Jehepyme'ẽ 2026", "Centro ohepyme'ẽvéva", "Proveedor"],
                 },
                 campos: { centro: "Centro de costo", cuenta: "Cuenta", proveedor: "Proveedor", fecha: "Ára", monto: "Monto" },
                 valores: {
@@ -461,8 +443,6 @@ export default {
                 app: {
                     nombre: "Tembiapo",
                     menu: ["Ñepyrũ", "Pedido", "Motociclista", "Zona", "Informe", "Ñemboheko"],
-                    periodo: "Jasypoteĩ – jasypateĩ 2026",
-                    indicadores: ["Pedido", "Minuto mbytegua", "Aravo oñemuvehápe", "Zona imbeguevéva"],
                 },
                 campos: { zona: "Zona", canal: "Canal", pedido: "Pedido", minutos: "Minuto oguahẽ hag̃ua", importe: "Monto" },
                 valores: {
@@ -485,8 +465,6 @@ export default {
                 app: {
                     nombre: "Mesa de ayuda",
                     menu: ["Ñepyrũ", "Ticket", "Ojoguáva", "Kuaapy ryru", "Informe", "Ñemboheko"],
-                    periodo: "Jasyteĩ – jasypateĩ 2026",
-                    indicadores: ["Ticket", "Oñemoĩporã'ỹva", "Aravo mbytegua", "Prioridad yvate"],
                 },
                 campos: { prioridad: "Prioridad", estado: "Tekotee", etiquetas: "Teramoĩ", agente: "Pytyvõhára", abierto: "Ojeabri", horas: "Aravo omoĩporã peve" },
                 valores: {

@@ -336,16 +336,6 @@ export default {
             ver_codigo: "Code",
             volver: "Examples",
             cerrar: "Close",
-            buscar: "Search",
-            usuario: "Test User",
-            tema: "Change theme",
-            menu: "Menu",
-            detalle: "Cell detail",
-            detalle_vacio: "Click a table cell: the records behind it appear here, as your system would show them.",
-            detalle_registros: "{n} records",
-            detalle_mas: "And {n} more.",
-            si: "Yes",
-            no: "No",
         },
         items: {
             ventas: {
@@ -362,8 +352,6 @@ export default {
                 app: {
                     nombre: "Sales management",
                     menu: ["Home", "Sales", "Products", "Customers", "Reports", "Settings"],
-                    periodo: "Jan 2025 – Nov 2026",
-                    indicadores: ["Total sales", "Tickets", "Average ticket", "Top branch"],
                 },
                 campos: { sucursal: "Branch", canal: "Channel", categoria: "Category", fecha: "Date", total: "Sales" },
                 valores: {
@@ -387,8 +375,6 @@ export default {
                 app: {
                     nombre: "Warehouses",
                     menu: ["Home", "Stock", "Purchasing", "Suppliers", "Movements", "Settings"],
-                    periodo: "As of Nov 28, 2026",
-                    indicadores: ["Stock value", "Products", "Below minimum", "Warehouses"],
                 },
                 campos: { deposito: "Warehouse", categoria: "Category", proveedor: "Supplier", bajo_minimo: "Below minimum", existencias: "On hand", valor: "Value" },
                 valores: {
@@ -412,8 +398,6 @@ export default {
                 app: {
                     nombre: "People",
                     menu: ["Home", "Attendance", "Employee files", "Time off", "Reports", "Settings"],
-                    periodo: "Jan – Sep 2026",
-                    indicadores: ["People", "Average hours", "Late arrivals", "Clock-ins"],
                 },
                 campos: { area: "Department", empleado: "Person", entrada: "Check-in", tarde: "Late", horas: "Hours worked" },
                 valores: {
@@ -436,8 +420,6 @@ export default {
                 app: {
                     nombre: "Finance",
                     menu: ["Home", "Expenses", "Budget", "Suppliers", "Reports", "Settings"],
-                    periodo: "Jan 2025 – Nov 2026",
-                    indicadores: ["Total spend", "2026 spend", "Top-spending center", "Suppliers"],
                 },
                 campos: { centro: "Cost center", cuenta: "Account", proveedor: "Supplier", fecha: "Date", monto: "Amount" },
                 valores: {
@@ -461,8 +443,6 @@ export default {
                 app: {
                     nombre: "Operations",
                     menu: ["Home", "Orders", "Riders", "Zones", "Reports", "Settings"],
-                    periodo: "Jun – Nov 2026",
-                    indicadores: ["Orders", "Average minutes", "Peak hour", "Slowest zone"],
                 },
                 campos: { zona: "Zone", canal: "Channel", pedido: "Order", minutos: "Delivery minutes", importe: "Amount" },
                 valores: {
@@ -485,8 +465,6 @@ export default {
                 app: {
                     nombre: "Help desk",
                     menu: ["Home", "Tickets", "Customers", "Knowledge base", "Reports", "Settings"],
-                    periodo: "Jan – Nov 2026",
-                    indicadores: ["Tickets", "Unresolved", "Average hours", "High priority"],
                 },
                 campos: { prioridad: "Priority", estado: "Status", etiquetas: "Tags", agente: "Agent", abierto: "Opened", horas: "Hours to resolve" },
                 valores: {

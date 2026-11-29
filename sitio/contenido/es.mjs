@@ -336,16 +336,6 @@ export default {
             ver_codigo: "Código",
             volver: "Ejemplos",
             cerrar: "Cerrar",
-            buscar: "Buscar",
-            usuario: "Usuario de prueba",
-            tema: "Cambiar tema",
-            menu: "Menú",
-            detalle: "Detalle de la celda",
-            detalle_vacio: "Tocá una celda de la tabla: acá aparecen los registros que la forman, como los mostraría tu sistema.",
-            detalle_registros: "{n} registros",
-            detalle_mas: "Y {n} más.",
-            si: "Sí",
-            no: "No",
         },
         items: {
             ventas: {
@@ -362,8 +352,6 @@ export default {
                 app: {
                     nombre: "Gestión comercial",
                     menu: ["Inicio", "Ventas", "Productos", "Clientes", "Informes", "Ajustes"],
-                    periodo: "Ene 2025 – Nov 2026",
-                    indicadores: ["Venta total", "Tickets", "Ticket promedio", "Sucursal líder"],
                 },
                 campos: { sucursal: "Sucursal", canal: "Canal", categoria: "Categoría", fecha: "Fecha", total: "Venta" },
                 valores: {
@@ -387,8 +375,6 @@ export default {
                 app: {
                     nombre: "Depósitos",
                     menu: ["Inicio", "Stock", "Compras", "Proveedores", "Movimientos", "Ajustes"],
-                    periodo: "Al 28 nov 2026",
-                    indicadores: ["Valor del stock", "Productos", "Bajo mínimo", "Depósitos"],
                 },
                 campos: { deposito: "Depósito", categoria: "Categoría", proveedor: "Proveedor", bajo_minimo: "Bajo mínimo", existencias: "Existencias", valor: "Valor" },
                 valores: {
@@ -412,8 +398,6 @@ export default {
                 app: {
                     nombre: "Personas",
                     menu: ["Inicio", "Asistencia", "Legajos", "Vacaciones", "Informes", "Ajustes"],
-                    periodo: "Ene – Sep 2026",
-                    indicadores: ["Personas", "Horas promedio", "Llegadas tarde", "Marcaciones"],
                 },
                 campos: { area: "Área", empleado: "Persona", entrada: "Entrada", tarde: "Llegó tarde", horas: "Horas trabajadas" },
                 valores: {
@@ -436,8 +420,6 @@ export default {
                 app: {
                     nombre: "Finanzas",
                     menu: ["Inicio", "Gastos", "Presupuesto", "Proveedores", "Informes", "Ajustes"],
-                    periodo: "Ene 2025 – Nov 2026",
-                    indicadores: ["Gasto total", "Gasto 2026", "Centro con más gasto", "Proveedores"],
                 },
                 campos: { centro: "Centro de costo", cuenta: "Cuenta", proveedor: "Proveedor", fecha: "Fecha", monto: "Monto" },
                 valores: {
@@ -461,8 +443,6 @@ export default {
                 app: {
                     nombre: "Operaciones",
                     menu: ["Inicio", "Pedidos", "Repartidores", "Zonas", "Informes", "Ajustes"],
-                    periodo: "Jun – Nov 2026",
-                    indicadores: ["Pedidos", "Minutos promedio", "Hora pico", "Zona más lenta"],
                 },
                 campos: { zona: "Zona", canal: "Canal", pedido: "Pedido", minutos: "Minutos de entrega", importe: "Importe" },
                 valores: {
@@ -485,8 +465,6 @@ export default {
                 app: {
                     nombre: "Mesa de ayuda",
                     menu: ["Inicio", "Tickets", "Clientes", "Base de conocimiento", "Informes", "Ajustes"],
-                    periodo: "Ene – Nov 2026",
-                    indicadores: ["Tickets", "Sin resolver", "Horas promedio", "Prioridad alta"],
                 },
                 campos: { prioridad: "Prioridad", estado: "Estado", etiquetas: "Etiquetas", agente: "Agente", abierto: "Apertura", horas: "Horas hasta resolver" },
                 valores: {

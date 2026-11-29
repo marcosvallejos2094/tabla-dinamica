@@ -4,7 +4,6 @@
 
 import { CASOS } from "./recursos/casos_datos.js";
 import { ICONO_GITHUB, LOGO, REPO, SITIO } from "./iconos.mjs";
-import { ICONOS_APP } from "./iconos_app.mjs";
 import { cafeFlotante, escapar, pie, selectorVersion } from "./partes.mjs";
 
 /** Zona horaria de los datos simulados con fecha y hora. */
@@ -50,7 +49,8 @@ export function literal(valor, sangria = "") {
 
 /** Atributos HTML del elemento de un escenario, en el idioma de la página. */
 export function atributosCaso(caso, idiomaTabla) {
-    const con = { ...caso.atributos, idioma: idiomaTabla };
+    // «heredar»: la tabla toma los colores y la letra del sistema que la contiene.
+    const con = { ...caso.atributos, idioma: idiomaTabla, tema: "heredar" };
     if (Object.values(caso.campos({}, {})).some((d) => d.tipo === "fechahora")) con["zona-horaria"] = ZONA_EJEMPLOS;
     return con;
 }
@@ -204,9 +204,9 @@ export function paginaGaleria(c, idioma, idiomas, version, versiones = []) {
 }
 
 /**
- * Un escenario como aplicación completa de su rubro (menú, barra, indicadores,
- * la tabla y el detalle de la celda), con una barra fina arriba que aclara que
- * es un ejemplo y abre «Qué se gana» y el código.
+ * Un escenario como lo vería el usuario dentro de su sistema: un encabezado
+ * simple y la tabla a todo el ancho y alto de la pantalla. «Qué se gana» y el
+ * código se abren en un panel, sin tapar la aplicación.
  */
 export function paginaCaso(c, idioma, idiomas, version, caso, versiones = []) {
     const k = c.casos;
@@ -214,16 +214,9 @@ export function paginaCaso(c, idioma, idiomas, version, caso, versiones = []) {
     const t = k.items[caso.id];
     const idiomaTabla = idiomaDeTabla(c);
     const { raiz, url } = rutas(idioma, `ejemplos/${caso.id}.html`);
-    const menu = t.app.menu.map((texto, i) =>
-        `<a href="#"${i === 1 ? ' aria-current="page"' : ""}>${ICONOS_APP[caso.iconos[i]]}<span>${escapar(texto)}</span></a>`).join("");
-    const indicadores = t.app.indicadores.map((texto, i) =>
-        `<div><dt>${escapar(texto)}</dt><dd data-indicador="${i}">&nbsp;</dd></div>`).join("");
-    const textosApp = {
-        ui: c.ui,
-        locale: c.locale,
-        caso: { id: caso.id, campos: t.campos, valores: t.valores },
-        app: a,
-    };
+    const secciones = t.app.menu.slice(1, 5).map((texto, i) =>
+        `<a href="#"${i === 0 ? ' aria-current="page"' : ""}>${escapar(texto)}</a>`).join("");
+    const textosApp = { ui: c.ui, locale: c.locale, caso: { id: caso.id, campos: t.campos, valores: t.valores } };
     return `<!doctype html>
 <html lang="${c.html_lang}">
 ${cabeza({
@@ -231,54 +224,28 @@ ${cabeza({
         alternos: alternos(idiomas, `ejemplos/${caso.id}.html`), estilos: ["app"],
     })}
 <body class="cuerpo-app">
-    <div class="aviso-ejemplo">
-        <a class="aviso-marca" href="index.html">${LOGO}<span>tabla-dinamica</span></a>
-        <p class="aviso-texto">${escapar(a.aviso)}</p>
-        <div class="aviso-acciones">
-            <button type="button" class="aviso-principal" data-explicar="ganas">${escapar(a.que_ganas)}</button>
+    <header class="app-cabecera">
+        <span class="app-nombre">${escapar(t.app.nombre)}</span>
+        <nav class="app-secciones" aria-label="${escapar(t.app.nombre)}">${secciones}</nav>
+        <nav class="app-ejemplo" aria-label="tabla-dinamica">
+            <button type="button" data-explicar="ganas">${escapar(a.que_ganas)}</button>
             <button type="button" data-explicar="codigo">${escapar(a.ver_codigo)}</button>
-            <a href="../editor/index.html?caso=${caso.id}">${escapar(k.abrir_editor)}</a>
             <a href="index.html">${escapar(a.volver)}</a>
+        </nav>
+    </header>
+    <main class="app-contenido" id="contenido">
+        <div class="app-titulo">
+            <h1>${escapar(t.titulo)}</h1>
+            <p>${escapar(t.resumen)} <span class="app-aviso">${escapar(a.aviso)}</span></p>
         </div>
-    </div>
-
-    <div class="app" data-app="${caso.color}">
-        <aside class="app-lateral" id="app-lateral">
-            <p class="app-nombre">${escapar(t.app.nombre)}</p>
-            <nav class="app-menu" aria-label="${escapar(a.menu)}">${menu}</nav>
-            <p class="app-usuario"><span class="app-avatar" aria-hidden="true">${escapar(a.usuario.split(/\s+/).filter((p) => p.length > 2).slice(0, 2).map((p) => p[0].toUpperCase()).join(""))}</span><span>${escapar(a.usuario)}</span></p>
-        </aside>
-        <div class="app-principal">
-            <header class="app-barra">
-                <button type="button" class="app-boton app-abrir-menu" aria-controls="app-lateral" aria-expanded="false" aria-label="${escapar(a.menu)}">${ICONOS_APP.menu}</button>
-                <label class="app-buscar">${ICONOS_APP.buscar}<span class="oculto">${escapar(a.buscar)}</span><input type="search" placeholder="${escapar(a.buscar)}"></label>
-                <span class="app-periodo">${ICONOS_APP.calendario}<span>${escapar(t.app.periodo)}</span></span>
-                <button type="button" class="app-boton" data-cambiar-tema aria-label="${escapar(a.tema)}" title="${escapar(a.tema)}">${ICONOS_APP.luna}</button>
-            </header>
-            <main class="app-contenido" id="contenido">
-                <div class="app-titulo">
-                    <h1>${escapar(t.titulo)}</h1>
-                    <p>${escapar(t.resumen)}</p>
-                </div>
-                <dl class="app-indicadores">${indicadores}</dl>
-                <div class="app-cuerpo">
-                    <section class="app-tabla" aria-label="${escapar(t.titulo)}">
-                        <tabla-dinamica data-caso="${caso.id}"${atributosHtml(atributosCaso(caso, idiomaTabla))} abreviar></tabla-dinamica>
-                    </section>
-                    <aside class="app-detalle" aria-live="polite">
-                        <h2>${escapar(a.detalle)}</h2>
-                        <div data-detalle><p class="app-detalle-vacio">${escapar(a.detalle_vacio)}</p></div>
-                    </aside>
-                </div>
-            </main>
-        </div>
-    </div>
+        <tabla-dinamica data-caso="${caso.id}"${atributosHtml(atributosCaso(caso, idiomaTabla))} abreviar></tabla-dinamica>
+    </main>
 
     <dialog class="explicacion" aria-labelledby="explicacion-titulo">
         <div class="explicacion-cabecera">
             <p class="explicacion-sector">${escapar(t.sector)}</p>
             <h2 id="explicacion-titulo">${escapar(t.titulo)}</h2>
-            <button type="button" class="app-boton" data-cerrar aria-label="${escapar(a.cerrar)}">&#x2715;</button>
+            <button type="button" class="explicacion-cerrar" data-cerrar aria-label="${escapar(a.cerrar)}">&#x2715;</button>
         </div>
         <div class="explicacion-cuerpo">
             <section id="explicar-ganas">
@@ -293,7 +260,7 @@ ${cabeza({
                 <h3>${escapar(k.codigo)}</h3>
                 ${codigo(codigoProyecto(caso, t, idiomaTabla), "HTML")}
                 <p class="texto-suave nota-chica">${escapar(k.codigo_nota)}</p>
-                <a class="boton boton-principal" href="../editor/index.html?caso=${caso.id}">${escapar(k.abrir_editor)}</a>
+                <a class="boton" href="../editor/index.html?caso=${caso.id}">${escapar(k.abrir_editor)}</a>
             </section>
         </div>
     </dialog>

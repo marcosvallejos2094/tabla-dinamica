@@ -336,16 +336,6 @@ export default {
             ver_codigo: "代码",
             volver: "示例",
             cerrar: "关闭",
-            buscar: "搜索",
-            usuario: "测试用户",
-            tema: "切换主题",
-            menu: "菜单",
-            detalle: "单元格明细",
-            detalle_vacio: "点击表格中的单元格：这里会列出构成它的记录，就像你的系统会显示的那样。",
-            detalle_registros: "{n} 条记录",
-            detalle_mas: "还有 {n} 条。",
-            si: "是",
-            no: "否",
         },
         items: {
             ventas: {
@@ -362,8 +352,6 @@ export default {
                 app: {
                     nombre: "销售管理",
                     menu: ["首页", "销售", "商品", "客户", "报表", "设置"],
-                    periodo: "2025年1月 – 2026年11月",
-                    indicadores: ["总销售额", "单数", "客单价", "领先门店"],
                 },
                 campos: { sucursal: "门店", canal: "渠道", categoria: "类别", fecha: "日期", total: "销售额" },
                 valores: {
@@ -387,8 +375,6 @@ export default {
                 app: {
                     nombre: "仓库管理",
                     menu: ["首页", "库存", "采购", "供应商", "出入库", "设置"],
-                    periodo: "截至 2026年11月28日",
-                    indicadores: ["库存金额", "商品数", "低于最低库存", "仓库数"],
                 },
                 campos: { deposito: "仓库", categoria: "类别", proveedor: "供应商", bajo_minimo: "低于最低库存", existencias: "库存数量", valor: "金额" },
                 valores: {
@@ -412,8 +398,6 @@ export default {
                 app: {
                     nombre: "人事",
                     menu: ["首页", "考勤", "员工档案", "休假", "报表", "设置"],
-                    periodo: "2026年1月 – 9月",
-                    indicadores: ["人数", "平均工时", "迟到次数", "打卡次数"],
                 },
                 campos: { area: "部门", empleado: "人员", entrada: "上班打卡", tarde: "迟到", horas: "工作时长" },
                 valores: {
@@ -436,8 +420,6 @@ export default {
                 app: {
                     nombre: "财务",
                     menu: ["首页", "支出", "预算", "供应商", "报表", "设置"],
-                    periodo: "2025年1月 – 2026年11月",
-                    indicadores: ["总支出", "2026 年支出", "支出最多的中心", "供应商数"],
                 },
                 campos: { centro: "成本中心", cuenta: "科目", proveedor: "供应商", fecha: "日期", monto: "金额" },
                 valores: {
@@ -461,8 +443,6 @@ export default {
                 app: {
                     nombre: "运营",
                     menu: ["首页", "订单", "骑手", "区域", "报表", "设置"],
-                    periodo: "2026年6月 – 11月",
-                    indicadores: ["订单数", "平均分钟数", "高峰时段", "最慢区域"],
                 },
                 campos: { zona: "区域", canal: "渠道", pedido: "订单", minutos: "配送分钟数", importe: "金额" },
                 valores: {
@@ -485,8 +465,6 @@ export default {
                 app: {
                     nombre: "服务台",
                     menu: ["首页", "工单", "客户", "知识库", "报表", "设置"],
-                    periodo: "2026年1月 – 11月",
-                    indicadores: ["工单数", "未解决", "平均小时数", "高优先级"],
                 },
                 campos: { prioridad: "优先级", estado: "状态", etiquetas: "标签", agente: "客服", abierto: "创建时间", horas: "解决用时（小时）" },
                 valores: {
