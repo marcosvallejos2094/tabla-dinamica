@@ -7,6 +7,24 @@ export function escapar(texto) {
     return String(texto).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 }
 
+/**
+ * Título de la portada, palabra por palabra para la entrada animada. Lo que va
+ * después de la última coma (la promesa: «sin dependencias») queda destacado.
+ * El texto sigue siendo el mismo para el lector de pantalla y los buscadores.
+ */
+export function tituloAnimado(texto) {
+    const corte = Math.max(texto.lastIndexOf(","), texto.lastIndexOf("，"));
+    const principio = corte >= 0 ? texto.slice(0, corte + 1) : texto;
+    const final = corte >= 0 ? texto.slice(corte + 1).trim() : "";
+    let indice = 0;
+    const palabras = (parte) => parte.split(/\s+/).filter(Boolean)
+        .map((palabra) => `<span class="palabra" style="--i:${indice++}"><span>${escapar(palabra)}</span></span>`).join(" ");
+    // En orden de lectura: primero el principio, después la promesa.
+    const inicio = palabras(principio);
+    const destacado = final ? ` <span class="destacado">${palabras(final)}</span>` : "";
+    return `<h1 class="titulo-animado">${inicio}${destacado}</h1>`;
+}
+
 /** Comando de instalación de cada gestor de paquetes. */
 export const GESTORES = [
     ["npm", "npm install tabla-dinamica"],

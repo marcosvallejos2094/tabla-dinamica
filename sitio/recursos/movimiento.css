@@ -18,6 +18,48 @@
 :root.con-movimiento .heroe-texto > :nth-child(5) { animation-delay: 320ms; }
 :root.con-movimiento .heroe-texto > :nth-child(6) { animation-delay: 400ms; }
 
+/* Título: el bloque no se mueve entero, entran sus palabras en ola. Cada una
+   sube un poco y se aclara de un desenfoque, como enfocando una cámara. */
+:root.con-movimiento .heroe-texto > .titulo-animado {
+    animation: none;
+}
+
+:root.con-movimiento .titulo-animado .palabra > span {
+    animation: entrar-palabra 1000ms var(--curva-salida) calc(80ms + var(--i) * 65ms) both;
+}
+
+@keyframes entrar-palabra {
+    from {
+        opacity: 0;
+        filter: blur(10px);
+        transform: translateY(0.45em);
+    }
+}
+
+/* Ya entrado el título, un destello cruza la promesa una sola vez. */
+:root.con-movimiento .titulo-animado .destacado .palabra > span {
+    background:
+        linear-gradient(100deg, transparent 35%, oklch(1 0 0 / 0.85) 50%, transparent 65%) no-repeat,
+        linear-gradient(100deg, var(--enlace) 10%, oklch(0.66 0.12 180) 90%);
+    background-size: 250% 100%, 100% 100%;
+    background-position: 160% 0, 0 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation:
+        entrar-palabra 1000ms var(--curva-salida) calc(80ms + var(--i) * 65ms) both,
+        destello 1300ms ease-in-out calc(1100ms + var(--i) * 90ms) both;
+}
+
+@keyframes destello {
+    from {
+        background-position: 160% 0, 0 0;
+    }
+
+    to {
+        background-position: -60% 0, 0 0;
+    }
+}
+
 /* La escena espera a que la tabla esté dibujada (≈ 0,5 s en una PC común; más en
    equipos lentos) y recién ahí llega desde la derecha y un poco más atrás: así
    nunca se ve moviéndose vacía. Si tarda más de 2 s, entra igual (movimiento.js). */

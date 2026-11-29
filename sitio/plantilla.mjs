@@ -4,7 +4,7 @@
 
 import { EJEMPLOS, FRAMEWORKS } from "./codigos.mjs";
 import { ICONO_GITHUB, LOGO, REPO } from "./iconos.mjs";
-import { GESTORES, cafeFlotante, comparacion, escapar, funcionaCon, instalador, pie, senales } from "./partes.mjs";
+import { GESTORES, cafeFlotante, comparacion, escapar, funcionaCon, instalador, pie, senales, tituloAnimado } from "./partes.mjs";
 
 export const IDIOMAS = [
     { codigo: "es", carpeta: "", nombre: "Español" },
@@ -94,7 +94,7 @@ export function pagina(c, idioma) {
     const heroe = `
     <section class="heroe" id="introduccion">
         <div class="heroe-texto">
-            <h1>${escapar(i.titulo)}</h1>
+            ${tituloAnimado(i.titulo)}
             <p class="bajada">${i.bajada}</p>
             <div class="acciones">
                 <a class="boton boton-principal" href="#implementacion">${escapar(i.empezar)}</a>

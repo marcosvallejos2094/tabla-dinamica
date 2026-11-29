@@ -1,5 +1,7 @@
 <div align="center">
 
+**Español** · [English](README.en.md)
+
 <img src="imagenes/logo.svg" height="96" alt="">
 
 # tabla-dinamica
@@ -15,8 +17,8 @@ El cálculo lo hace un núcleo en WebAssembly; vos ponés un elemento HTML.
 
 <a href="https://marcosvallejos2094.github.io/tabla-dinamica/">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="imagenes/portada_oscuro.png">
-    <img src="imagenes/portada_claro.png" alt="La tabla dinámica en la página de documentación: ventas por sucursal y año, con montos abreviados y variación contra el año anterior." width="900">
+    <source media="(prefers-color-scheme: dark)" srcset="imagenes/portada_oscuro.webp">
+    <img src="imagenes/portada_claro.webp" alt="La tabla dinámica en la página de documentación: ventas por sucursal y año, con montos abreviados y variación contra el año anterior." width="900">
   </picture>
 </a>
 
@@ -83,10 +85,32 @@ Cómo usarla en React, Next.js, Vue, Angular, Solid o Node: [Cómo implementar](
 
 ## Instalación
 
-```sh
-npm install tabla-dinamica      # o: pnpm add · yarn add · bun add tabla-dinamica
-deno add npm:tabla-dinamica
+| Gestor | Comando |
+|---|---|
+| npm | `npm install tabla-dinamica` |
+| pnpm | `pnpm add tabla-dinamica` |
+| Yarn | `yarn add tabla-dinamica` |
+| Bun | `bun add tabla-dinamica` |
+| Deno | `deno add npm:tabla-dinamica` |
+
+Todos instalan el mismo paquete del registro de npm. No hace falta configurar el
+empaquetador ni servir un `.wasm`: el núcleo WebAssembly viaja dentro del JS.
+
+**Sin instalar nada**, desde un CDN, en cualquier página HTML:
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tabla-dinamica/dist/tabla_dinamica.css">
+<script type="module" src="https://cdn.jsdelivr.net/npm/tabla-dinamica/dist/tabla_dinamica.js"></script>
 ```
+
+**Qué se importa**
+
+| Importación | Para qué |
+|---|---|
+| `import "tabla-dinamica"` | registra el elemento `<tabla-dinamica>` |
+| `import { MotorTabla } from "tabla-dinamica"` | el motor sin interfaz (Node, workers) |
+| `tabla-dinamica/estilos.css` | los estilos |
+| `tabla-dinamica/capa.css` | los mismos estilos dentro de `@layer tabla-dinamica` |
 
 ## Uso
 

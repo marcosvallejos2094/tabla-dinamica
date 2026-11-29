@@ -34,6 +34,26 @@ main {
     text-wrap: balance;
 }
 
+/* Cada palabra es un bloque en línea: así puede entrar por separado sin
+   cambiar cómo se corta el título en renglones. */
+.titulo-animado .palabra {
+    display: inline-block;
+}
+
+.titulo-animado .palabra > span {
+    display: inline-block;
+}
+
+/* La promesa del título, con el degradé de la marca (azul a turquesa). Va en
+   cada palabra: el recorte al texto no alcanza a hijos que son bloques en línea. */
+.titulo-animado .destacado .palabra > span {
+    padding-bottom: 0.08em;
+    background: linear-gradient(100deg, var(--enlace) 10%, oklch(0.66 0.12 180) 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
 .heroe .bajada {
     margin: 0 0 1.5rem;
     font-size: 1.075rem;

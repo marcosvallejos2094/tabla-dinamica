@@ -1,0 +1,289 @@
+<div align="center">
+
+[Español](README.md) · **English**
+
+<img src="imagenes/logo.svg" height="96" alt="">
+
+# tabla-dinamica
+
+**A pivot table for the web, with zero dependencies.**
+
+Group, compare, filter and export to Excel hundreds of thousands of records, right in the browser.<br>
+A WebAssembly core does the math; you drop in an HTML element.
+
+[**Docs and live examples**](https://marcosvallejos2094.github.io/tabla-dinamica/en/) &nbsp;·&nbsp;
+[Try your data](https://marcosvallejos2094.github.io/tabla-dinamica/en/#probar) &nbsp;·&nbsp;
+[Comparison](https://marcosvallejos2094.github.io/tabla-dinamica/en/#comparacion)
+
+<a href="https://marcosvallejos2094.github.io/tabla-dinamica/en/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="imagenes/portada_en_oscuro.webp">
+    <img src="imagenes/portada_en_claro.webp" alt="The pivot table on the documentation site: sales by branch and year, with compact amounts and change versus the previous year." width="900">
+  </picture>
+</a>
+
+### Works with
+
+<table><tr><td align="center" width="96"><img src="imagenes/frameworks/javascript.svg" width="40" height="40" alt=""><br><sub><b>JavaScript</b></sub></td><td align="center" width="96"><img src="imagenes/frameworks/react.svg" width="40" height="40" alt=""><br><sub><b>React</b></sub></td><td align="center" width="96"><img src="imagenes/frameworks/vue.svg" width="40" height="40" alt=""><br><sub><b>Vue</b></sub></td><td align="center" width="96"><img src="imagenes/frameworks/angular.svg" width="40" height="40" alt=""><br><sub><b>Angular</b></sub></td><td align="center" width="96"><img src="imagenes/frameworks/nextjs.svg" width="40" height="40" alt=""><br><sub><b>Next.js</b></sub></td><td align="center" width="96"><img src="imagenes/frameworks/solid.svg" width="40" height="40" alt=""><br><sub><b>Solid</b></sub></td></tr></table>
+
+Docs in [English](https://marcosvallejos2094.github.io/tabla-dinamica/en/) · [Español](https://marcosvallejos2094.github.io/tabla-dinamica/) · [Português](https://marcosvallejos2094.github.io/tabla-dinamica/pt/) · [中文](https://marcosvallejos2094.github.io/tabla-dinamica/zh/) · [Avañeʼẽ](https://marcosvallejos2094.github.io/tabla-dinamica/gn/) · [Jopara](https://marcosvallejos2094.github.io/tabla-dinamica/jopara/)
+
+</div>
+
+> **About the names.** The library was made in Paraguay and its API is in Spanish:
+> `cargar()` = load, `filas` = rows, `columnas` = columns, `medidas` = measures,
+> `campos` = fields, `datos` = data. The interface itself (buttons, menus, dates
+> and numbers) is fully translated: set `idioma="en-US"`.
+
+## Why
+
+- **Truly free and open.** Apache 2.0 with everything included: no paid tier and no data limit.
+- **Zero dependencies.** A single ≈ 145 KB compressed package with the core inside. No bundler setup, no `.wasm` file to serve.
+- **Fast and private.** Every level is computed in a single pass; 200,000 records on two axes in under 100 ms, and the data never leaves the browser.
+- **Built for business-system data.** Relations by id that keep namesakes apart, selections with their order, multi-value tags and currencies with their rate.
+- **Dates the way analysts think.** Timeline (year, quarter, month, week, day) and parts to compare across years: month, weekday and hour of day.
+- **Show values as.** Percentages, running total, ranking, difference and change vs the previous period, side by side in the same table.
+- **Blends into your design.** Inherits your font, follows your dark mode, picks up Bootstrap variables and abbreviates amounts like Power BI (`4.2K`, `776B`).
+- **In your language.** Spanish, Guarani, Jopara, English, Portuguese and Chinese; `agregarIdioma()` adds more.
+
+## Get started in a minute
+
+```sh
+npm install tabla-dinamica
+```
+
+```html
+<tabla-dinamica filas="branch" columnas="date:anio" medidas="total" idioma="en-US" abreviar></tabla-dinamica>
+
+<script type="module">
+  import "tabla-dinamica";
+  import "tabla-dinamica/estilos.css";
+
+  await document.querySelector("tabla-dinamica").cargar({
+    datos: [
+      { branch: "Downtown", date: "2026-01-05", total: 70000 },
+      { branch: "North", date: "2025-11-20", total: 35000 },
+    ],
+    campos: {
+      branch: { etiqueta: "Branch" },
+      date: { tipo: "fecha", etiqueta: "Date" },
+      total: { tipo: "numero", formato: "moneda", moneda: "USD", etiqueta: "Sales" },
+    },
+  });
+</script>
+```
+
+How to use it in React, Next.js, Vue, Angular, Solid or Node: [How to use it](https://marcosvallejos2094.github.io/tabla-dinamica/en/#implementacion).
+
+## Installation
+
+| Manager | Command |
+|---|---|
+| npm | `npm install tabla-dinamica` |
+| pnpm | `pnpm add tabla-dinamica` |
+| Yarn | `yarn add tabla-dinamica` |
+| Bun | `bun add tabla-dinamica` |
+| Deno | `deno add npm:tabla-dinamica` |
+
+They all install the same package from the npm registry. No bundler setup and no
+`.wasm` to serve: the WebAssembly core ships inside the JS.
+
+**Without installing anything**, from a CDN, in any HTML page:
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tabla-dinamica/dist/tabla_dinamica.css">
+<script type="module" src="https://cdn.jsdelivr.net/npm/tabla-dinamica/dist/tabla_dinamica.js"></script>
+```
+
+**What to import**
+
+| Import | What for |
+|---|---|
+| `import "tabla-dinamica"` | registers the `<tabla-dinamica>` element |
+| `import { MotorTabla } from "tabla-dinamica"` | the headless engine (Node, workers) |
+| `tabla-dinamica/estilos.css` | the styles |
+| `tabla-dinamica/capa.css` | the same styles inside `@layer tabla-dinamica` |
+
+## Features
+
+- Group rows and columns by levels; open and close each group with a click.
+- Relations by id (namesakes numbered «(2)»), booleans, selections and multi-value fields.
+- Dates by year, quarter, month, ISO week or day; date-times also by hour, in any time zone.
+- Measures: sum, average, minimum, maximum, count and distinct count.
+- Currency (with rate conversion), percent and hours formats; optional compact amounts.
+- Filters by values and by ranges, shown as chips; they keep open groups open.
+- State to save and restore (levels, open groups, measures, order, filters), and data reload without losing the view.
+- Sort rows by clicking a measure; swap axes; expand all.
+- Exports `.xlsx` with a title and merged headers.
+- Light and dark themes; everything is adjustable with `--tdin-*` CSS variables.
+
+### Fields
+
+| `tipo` (type) | What for | Options |
+|---|---|---|
+| `texto` (default) | grouping | `etiqueta` (label), `medida` |
+| `relacion` | grouping by id; value `[id, name]` or `{ id, etiqueta }` | `etiqueta`, `medida` (yes by default) |
+| `booleano` | grouping into Yes / No | `etiqueta` |
+| `seleccion` | grouping with a label and order for each option | `opciones: [[value, label], …]` |
+| `etiquetas` | several values per record (many-to-many) | `etiqueta`, `medida` |
+| `fecha` | grouping by period (see below) | `etiqueta` |
+| `fechahora` | also `:hora` and `:dia_hora`; text without zone = UTC | `utc` |
+| `numero` | measuring | `agregador` (`suma`, `promedio`, `minimo`, `maximo`), `decimales`, `formato` (`moneda`, `porcentaje`, `horas`), `moneda`, `campoMoneda` + `tasas` |
+
+Date periods (`field:period`):
+
+| Timeline (with year) | Date parts (no year, to compare across years) |
+|---|---|
+| `anio` Year | `numero_trimestre` Quarter (Q1…Q4) |
+| `trimestre` Quarter and year (Q4 2026) | `numero_mes` Month (January…December) |
+| `mes` Month and year (November 2026), the default | `numero_semana` Week (W1…W53) |
+| `semana` Week and year (W48 2026) | `dia_mes` Day of month (1…31) |
+| `dia` Day (Nov 28, 2026) | `dia_semana` Weekday (Monday…Sunday) |
+| `dia_hora` Day and hour (`fechahora` only) | `hora` Hour of day, 00:00…23:00 (`fechahora` only) |
+
+`__recuento` counts records. A category field with `medida: true` (or a
+`relacion`) shows up under Measures as a distinct count. `false` counts as
+empty, except in `booleano`.
+
+### Styles: make it look like part of your project
+
+The table doesn't impose its look:
+
+- **Inherits the page font**, with a relative size (`0.875em`).
+- **With Bootstrap** on the page, it picks up its variables on its own:
+  `--bs-primary`, `--bs-body-bg`, `--bs-border-color`, `--bs-border-radius`…
+- **Your project's dark mode**: in automatic mode it follows `.dark`,
+  `[data-theme="dark"]`, `[data-bs-theme="dark"]` or `[data-color-scheme="dark"]`
+  (and their light versions); without a marker, the system setting.
+- **`tema="heredar"`** (inherit): blends into its container (text color,
+  background and font). Set `--tdin-fondo-pagina` to the container's real background.
+- **`densidad="compacta" | "normal" | "amplia"`** (compact, normal, comfortable).
+- No `!important`: any project style can override it. The `tdin-*` classes are stable.
+- **CSS layers**: `tabla-dinamica/capa.css` is the same sheet inside `@layer tabla-dinamica`.
+- Menus use `position: fixed`, so an `overflow: hidden` container doesn't clip them,
+  and they still work inside transformed containers (3D cards, animated modals).
+- **Custom icons**: `personalizarIconos({ filtro: "<svg …>" })` before creating tables.
+
+```css
+/* Example: your brand. */
+.my-app tabla-dinamica {
+  --tdin-acento: #0f766e;
+  --tdin-radio: 2px;
+}
+```
+
+### Attributes
+
+`tema` (`auto` | `claro` light | `oscuro` dark | `heredar` inherit), `densidad`,
+`filas`, `columnas`, `medidas` (comma-separated lists), `orden` (`total desc`),
+`recuento`, `titulo`, `zona-horaria` (`America/New_York`), `idioma` (language and
+number format, default `es-PY`), `fuente` (URL of a JSON with `{ campos, datos }`),
+`sin-enlace`, `nombre-archivo` and `abreviar`.
+
+### Compact amounts
+
+Like Power BI: `abreviar` shows `4.2K`, `1.2M` or `776B` (in Spanish `776 mil M`,
+in Portuguese `776 bi`, in Chinese `7760亿`). The exact value appears on hover and
+the xlsx keeps it in full. Percentages, ranking and hours are not abbreviated.
+
+```html
+<tabla-dinamica abreviar></tabla-dinamica>      <!-- the whole table -->
+```
+
+```js
+campos: { total: { tipo: "numero", formato: "moneda", abreviar: true } }   // a single field
+```
+
+### Show values as
+
+Each measure can be shown as its value or relative to another cell, and it can
+appear several times with different modes (side-by-side columns). In the UI:
+Measures → Show values as → the measure.
+
+```js
+motor.medidas(["total", "total:pct_total", "total:var_columna"]);
+```
+
+| Mode | Shows |
+|---|---|
+| `pct_total`, `pct_fila`, `pct_columna`, `pct_padre` | % of the total, of the row, of the column or of the parent group |
+| `acumulado`, `pct_acumulado` | running total (in natural order: chronological for dates) |
+| `ranking` | rank among its siblings (1 = largest; ties share a rank) |
+| `dif_fila`, `var_fila` | difference and % change vs the previous row (month over month) |
+| `dif_columna`, `var_columna` | difference and % change vs the previous column (year over year) |
+
+### Filters, state and reload
+
+```js
+tabla.filtrar([
+  { campo: "branch", valores: ["Downtown", "North"] },
+  { campo: "customer", valores: [7], incluirVacio: true },   // relation ids
+  { campo: "date", desde: "2026-01-01", hasta: "2026-03-31" },
+]);
+
+// Save and restore (in the URL, a database…).
+tabla.addEventListener("cambio", () => localStorage.view = JSON.stringify(tabla.estado));
+tabla.restaurar(JSON.parse(localStorage.view));
+
+// New data without losing levels, open groups, measures, order or filters.
+await tabla.actualizar(newData);
+```
+
+### The `celda` (cell) event
+
+Clicking a value emits `celda` with the filters that define that cell, so your
+app can open the detail:
+
+```js
+tabla.addEventListener("celda", (e) => console.log(e.detail));
+// { filtros: [{ campo: "branch", etiqueta: "Downtown", valor: "Downtown" }, …],
+//   medida: "total", valor: 125000, nuevaVentana: false }
+// nuevaVentana is true with a middle click or Ctrl/Cmd + click.
+```
+
+### Headless
+
+`MotorTabla` does the same without a DOM (works in Node):
+
+```js
+import { MotorTabla } from "tabla-dinamica";
+const motor = await MotorTabla.crear({ datos, campos });
+motor.filas(["branch"]);
+const vista = motor.medidas(["total"]);
+const xlsx = motor.xlsx(); // Uint8Array
+```
+
+## Frameworks
+
+It's a custom element (`<tabla-dinamica>`), so it works in any project:
+
+- **React / Next.js**: pass the data with `ref.current.cargar({ datos, campos })`; in Next, inside a `"use client"` component.
+- **Vue 3**: `compilerOptions.isCustomElement: (tag) => tag === "tabla-dinamica"`, then use it as usual.
+- **Angular**: `schemas: [CUSTOM_ELEMENTS_SCHEMA]` in the component.
+- **Solid**: directly; events with `on:celda`.
+
+Full examples for each one are in the [documentation](https://marcosvallejos2094.github.io/tabla-dinamica/en/#implementacion).
+With server-side rendering the package can be imported safely: the element only
+registers in the browser.
+
+## Development
+
+Requires Rust with the `wasm32-unknown-unknown` target and Node 18 or newer.
+
+```sh
+npm run construir   # builds the core and dist/
+npm run probar      # Node tests against dist/
+cd nucleo && cargo test
+```
+
+## Author and donations
+
+Made by **Marcos Vallejos**, in Paraguay. If it saved you time and you want to
+support it, you can donate with a bank transfer to the Paraguayan alias (SIPAP)
+**vallejosmarcos.py@gmail.com**.
+
+## License
+
+[Apache 2.0](LICENSE). You can use, modify and distribute it, including in
+commercial projects. When redistributing it, or a derivative work, keep the
+attribution notice in [NOTICE](NOTICE): made by Marcos Vallejos, from Paraguay.
