@@ -1,26 +1,85 @@
+<div align="center">
+
+<img src="imagenes/logo.svg" width="64" height="64" alt="">
+
 # tabla-dinamica
 
-Tabla dinámica (pivot) para cualquier página web, **sin dependencias**.
-El cálculo lo hace un núcleo en Rust compilado a WebAssembly que viaja dentro
-del mismo archivo JS: no hay que configurar el empaquetador ni servir un `.wasm`.
+**Tabla dinámica (pivot) para la web, sin dependencias.**
+
+Agrupá, compará, filtrá y exportá a Excel cientos de miles de registros, en el navegador.<br>
+El cálculo lo hace un núcleo en WebAssembly; vos ponés un elemento HTML.
+
+[**Documentación y ejemplos en vivo**](https://marcosvallejos2094.github.io/tabla-dinamica/) &nbsp;·&nbsp;
+[Probá con tus datos](https://marcosvallejos2094.github.io/tabla-dinamica/#probar) &nbsp;·&nbsp;
+[Comparación](https://marcosvallejos2094.github.io/tabla-dinamica/#comparacion)
+
+<a href="https://marcosvallejos2094.github.io/tabla-dinamica/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="imagenes/portada_oscuro.png">
+    <img src="imagenes/portada_claro.png" alt="La tabla dinámica en la página de documentación: ventas por sucursal y año, con montos abreviados y variación contra el año anterior." width="900">
+  </picture>
+</a>
+
+### Funciona con
+
+<table><tr><td align="center" width="96"><img src="imagenes/frameworks/javascript.svg" width="40" height="40" alt=""><br><sub><b>JavaScript</b></sub></td><td align="center" width="96"><img src="imagenes/frameworks/react.svg" width="40" height="40" alt=""><br><sub><b>React</b></sub></td><td align="center" width="96"><img src="imagenes/frameworks/vue.svg" width="40" height="40" alt=""><br><sub><b>Vue</b></sub></td><td align="center" width="96"><img src="imagenes/frameworks/angular.svg" width="40" height="40" alt=""><br><sub><b>Angular</b></sub></td><td align="center" width="96"><img src="imagenes/frameworks/nextjs.svg" width="40" height="40" alt=""><br><sub><b>Next.js</b></sub></td><td align="center" width="96"><img src="imagenes/frameworks/solid.svg" width="40" height="40" alt=""><br><sub><b>Solid</b></sub></td></tr></table>
+
+Documentación en [Español](https://marcosvallejos2094.github.io/tabla-dinamica/) · [Avañeʼẽ](https://marcosvallejos2094.github.io/tabla-dinamica/gn/) · [Jopara](https://marcosvallejos2094.github.io/tabla-dinamica/jopara/) · [English](https://marcosvallejos2094.github.io/tabla-dinamica/en/) · [Português](https://marcosvallejos2094.github.io/tabla-dinamica/pt/) · [中文](https://marcosvallejos2094.github.io/tabla-dinamica/zh/)
+
+</div>
+
+## Por qué
+
+- **Gratis y abierta de verdad.** Apache 2.0 con todo incluido: sin versión paga y sin límite de datos.
+- **Cero dependencias.** Un solo paquete de ≈ 145 KB comprimido, con el núcleo adentro. No hay que configurar el empaquetador ni servir un `.wasm`.
+- **Rápida y privada.** Todos los niveles se calculan en una sola pasada; 200 000 registros en dos ejes en menos de 100 ms, sin que los datos salgan del navegador.
+- **Pensada para datos de un sistema de gestión.** Relaciones por id que no mezclan homónimos, selección con su orden, etiquetas de varios valores y monedas con su tasa.
+- **Fechas como las piensa un analista.** Línea de tiempo (año, trimestre, mes, semana, día) y partes para comparar entre años: mes, día de la semana y hora del día.
+- **Mostrar valores como.** Porcentajes, acumulado, ranking, diferencia y variación con el período anterior, lado a lado en la misma tabla.
+- **Se integra con tu diseño.** Hereda tu fuente, sigue tu modo oscuro, toma las variables de Bootstrap y abrevia montos como Power BI (`4,2 K`, `776 mil M`).
+- **En tu idioma.** Español, guaraní, jopara, inglés, portugués y chino; `agregarIdioma()` suma otros.
+
+## Empezar en un minuto
+
+```sh
+npm install tabla-dinamica
+```
+
+```html
+<tabla-dinamica filas="sucursal" columnas="fecha:anio" medidas="total" abreviar></tabla-dinamica>
+
+<script type="module">
+  import "tabla-dinamica";
+  import "tabla-dinamica/estilos.css";
+
+  await document.querySelector("tabla-dinamica").cargar({
+    datos: [
+      { sucursal: "Centro", fecha: "2026-01-05", total: 70000 },
+      { sucursal: "Norte", fecha: "2025-11-20", total: 35000 },
+    ],
+    campos: {
+      sucursal: { etiqueta: "Sucursal" },
+      fecha: { tipo: "fecha", etiqueta: "Fecha" },
+      total: { tipo: "numero", formato: "moneda", etiqueta: "Venta" },
+    },
+  });
+</script>
+```
+
+Cómo usarla en React, Next.js, Vue, Angular, Solid o Node: [Cómo implementar](https://marcosvallejos2094.github.io/tabla-dinamica/#implementacion).
+
+## Funcionalidades
 
 - Agrupa filas y columnas por niveles; abrir y cerrar cada grupo con un clic.
 - Relaciones por id (homónimos numerados «(2)»), booleanos, selección y campos de varios valores.
 - Fechas por año, trimestre, mes, semana ISO o día; fecha y hora también por hora, en la zona horaria que se pida.
 - Medidas: suma, promedio, mínimo, máximo, recuento y recuento de distintos.
-- Formatos de moneda (con conversión por tasa), porcentaje y horas.
+- Formatos de moneda (con conversión por tasa), porcentaje y horas; montos abreviados opcionales.
 - Filtros por valores y por rangos, con chips; conservan lo abierto.
 - Estado para guardar y restaurar (niveles, abiertos, medidas, orden, filtros), y recarga de datos sin perder la vista.
 - Ordenar filas tocando la medida; invertir ejes; expandir todo.
 - Exporta a `.xlsx` con título y encabezados combinados.
 - Tema claro y oscuro; todo se ajusta con variables CSS `--tdin-*`.
-- En español (por defecto), inglés, portugués y chino; `agregarIdioma()` suma otros.
-- Un elemento HTML estándar: JavaScript puro, React, Next, Vue, Angular, Solid o Node (sin interfaz).
-- 200 000 registros en dos ejes se calculan en menos de 100 ms.
-
-Documentación completa en español, inglés, portugués y chino, con ejemplos en
-vivo y «probá con tus datos»: se genera en `docs/` desde `sitio/`
-(`npm run docs` la arma y la sirve en `http://127.0.0.1:8000/docs/`).
 
 ## Instalación
 

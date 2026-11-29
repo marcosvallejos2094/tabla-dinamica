@@ -104,7 +104,7 @@ export function pie(c, idiomas, raiz) {
     </footer>
     <div class="pie-fijo" aria-hidden="true">
         <span class="hecho-en">${BANDERA_PARAGUAY}<span>tabla-dinamica · Marcos Vallejos</span></span>
-        <a class="pie-fijo-github" href="${GITHUB}" target="_blank" rel="noopener" tabindex="-1">${ICONO_GITHUB}</a>
+        <a class="pie-fijo-github" href="${REPO}" target="_blank" rel="noopener" tabindex="-1">${ICONO_GITHUB}</a>
     </div>`;
 }
 

@@ -3,7 +3,7 @@
 // ejemplos de sitio/codigos.mjs. La usa herramientas/documentacion.mjs.
 
 import { EJEMPLOS, FRAMEWORKS } from "./codigos.mjs";
-import { GITHUB, ICONO_GITHUB, LOGO } from "./iconos.mjs";
+import { ICONO_GITHUB, LOGO, REPO } from "./iconos.mjs";
 import { GESTORES, cafeFlotante, comparacion, escapar, funcionaCon, instalador, pie } from "./partes.mjs";
 
 export const IDIOMAS = [
@@ -85,7 +85,7 @@ export function pagina(c, idioma) {
                 <button type="button" data-tema="light">${escapar(t.tema_claro)}</button>
                 <button type="button" data-tema="dark">${escapar(t.tema_oscuro)}</button>
             </div>
-            <a class="enlace-github" href="${GITHUB}" target="_blank" rel="noopener" aria-label="${escapar(t.github)}" title="${escapar(t.github)}">${ICONO_GITHUB}</a>
+            <a class="enlace-github" href="${REPO}" target="_blank" rel="noopener" aria-label="${escapar(t.github)}" title="${escapar(t.github)}">${ICONO_GITHUB}</a>
             <button type="button" class="boton-menu" aria-expanded="false" aria-controls="indice">${escapar(t.indice)}</button>
         </div>
     </header>`;
