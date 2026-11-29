@@ -267,17 +267,17 @@ body {
     transition: transform 160ms ease-out, bottom 300ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* La taza es más grande que el círculo y asoma por arriba, con el vapor afuera. */
+/* La taza es más grande que el círculo y el corazón de café asoma por arriba. */
 .cafe-flotante svg {
-    width: 2.6rem;
-    height: 2.6rem;
+    width: 2.75rem;
+    height: 2.75rem;
     overflow: visible;
-    transform: translateY(-0.7rem);
+    transform: translateY(-0.85rem);
     transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .cafe-flotante:hover svg {
-    transform: translateY(-0.95rem) rotate(-6deg);
+    transform: translateY(-1.1rem) rotate(-6deg);
 }
 
 .cafe-flotante:active {
@@ -287,10 +287,6 @@ body {
 /* Sin la barra fija, la taza baja a su lugar. */
 :root.pie-a-la-vista .cafe-flotante {
     bottom: 1.25rem;
-}
-
-.cafe-flotante .vapor {
-    stroke: var(--texto-suave);
 }
 
 /* El panel sale de la taza: abajo a la derecha, sobre el botón. */
