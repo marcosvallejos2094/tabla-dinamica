@@ -1,0 +1,13 @@
+// Empaqueta y minifica con esbuild las librerías que no traen un bundle de
+// producción listo (tabla-dinamica en dist/ son módulos sueltos sin minificar).
+// Salida en construido/.
+import { build } from "esbuild";
+import { fileURLToPath } from "node:url";
+
+const aqui = fileURLToPath(new URL(".", import.meta.url));
+
+const comunes = { bundle: true, minify: true, format: "esm", target: "es2022", logLevel: "warning", absWorkingDir: aqui, legalComments: "none" };
+
+await build({ ...comunes, entryPoints: ["entradas/tabla_dinamica.mjs"], outfile: "construido/tabla_dinamica.min.js" });
+await build({ ...comunes, entryPoints: ["../dist/tabla_dinamica.css"], outfile: "construido/tabla_dinamica.min.css", format: undefined });
+console.log("Construido en rendimiento/construido/");

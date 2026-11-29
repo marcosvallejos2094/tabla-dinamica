@@ -1,0 +1,19 @@
+{
+  "name": "tabla-dinamica-rendimiento",
+  "private": true,
+  "type": "module",
+  "description": "Banco de pruebas de peso y tiempo de dibujo de tabla-dinamica contra otras tablas dinámicas web.",
+  "scripts": {
+    "medir": "node medir.mjs"
+  },
+  "dependencies": {
+    "@perspective-dev/client": "5.10.0",
+    "@perspective-dev/server": "5.10.0",
+    "@perspective-dev/viewer": "5.10.0",
+    "@perspective-dev/viewer-datagrid": "5.10.0",
+    "esbuild": "0.28.2",
+    "jquery": "3.8.0",
+    "jquery-ui": "1.14.2",
+    "pivottable": "2.23.0"
+  }
+}

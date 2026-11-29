@@ -17,7 +17,7 @@ const SELECTORES = [
     ".pie-base",
 ];
 
-/** Cuenta desde cero hasta el número del texto («≈ 145 KB» → 0…145). */
+/** Cuenta desde cero hasta el número del texto («≈ 136 KB» → 0…145). */
 function contar(elemento) {
     const original = elemento.textContent;
     const numero = original.match(/\d+/);

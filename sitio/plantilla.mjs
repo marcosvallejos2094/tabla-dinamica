@@ -4,6 +4,7 @@
 
 import { EJEMPLOS, FRAMEWORKS } from "./codigos.mjs";
 import { ICONO_GITHUB, LOGO, REPO } from "./iconos.mjs";
+import { seccionRendimiento } from "./rendimiento.mjs";
 import { GESTORES, cafeFlotante, comparacion, escapar, funcionaCon, instalador, pie, senales, tituloAnimado } from "./partes.mjs";
 
 export const IDIOMAS = [
@@ -55,7 +56,7 @@ function tabla(filas, encabezados) {
     return `<table class="tabla-doc"><thead><tr>${encabezados.map((e) => `<th>${escapar(e)}</th>`).join("")}</tr></thead><tbody>${cuerpo}</tbody></table>`;
 }
 
-export function pagina(c, idioma, version = "") {
+export function pagina(c, idioma, version = "", resultados = null) {
     const raiz = idioma.carpeta ? "../" : "";
     const t = c.ui;
     // Guaraní y jopara no tienen formato propio en Intl: la tabla los resuelve con su paquete.
@@ -120,7 +121,7 @@ export function pagina(c, idioma, version = "") {
         <dl class="cifras">
             <div><dt>${escapar(i.cifras[0])}</dt><dd id="cifra-tiempo">—</dd></div>
             <div><dt>${escapar(i.cifras[1])}</dt><dd>0</dd></div>
-            <div><dt>${escapar(i.cifras[2])}</dt><dd>≈ 145 KB</dd></div>
+            <div><dt>${escapar(i.cifras[2])}</dt><dd>≈ 136 KB</dd></div>
             <div><dt>${escapar(i.cifras[3])}</dt><dd>6</dd></div>
         </dl>
     </section>`;
@@ -242,6 +243,7 @@ export function pagina(c, idioma, version = "") {
                 <ul>
                     ${entrada("introduccion", nav.introduccion)}
                     ${entrada("proposito", nav.proposito)}
+                    ${resultados ? entrada("rendimiento", nav.rendimiento) : ""}
                     ${entrada("funcionalidades", nav.funcionalidades)}
                     ${Object.keys(f).map((id) => entrada(id, f[id].titulo, 2)).join("\n                    ")}
                     ${entrada("implementacion", nav.implementacion)}
@@ -274,6 +276,7 @@ export function pagina(c, idioma, version = "") {
     <link rel="stylesheet" href="${raiz}recursos/codigo.css">
     <link rel="stylesheet" href="${raiz}recursos/portada.css">
     <link rel="stylesheet" href="${raiz}recursos/cierre.css">
+    <link rel="stylesheet" href="${raiz}recursos/rendimiento.css">
     <link rel="stylesheet" href="${raiz}recursos/secciones.css">
     <link rel="stylesheet" href="${raiz}recursos/movimiento.css">
     <link rel="stylesheet" href="${raiz}lib/tabla_dinamica.css">
@@ -286,6 +289,7 @@ export function pagina(c, idioma, version = "") {
         <div class="documento">
             <div class="contenido">
             ${proposito}
+            ${seccionRendimiento(c.rendimiento, resultados, c.locale)}
             ${funcionalidades}
             ${implementacion}
             ${referencia}
@@ -303,6 +307,7 @@ export function pagina(c, idioma, version = "") {
     <script type="module" src="${raiz}recursos/sitio.js"></script>
     <script type="module" src="${raiz}recursos/movimiento.js"></script>
     <script type="module" src="${raiz}recursos/senales.js"></script>
+    <script type="module" src="${raiz}recursos/rendimiento.js"></script>
     <script type="module" src="${raiz}recursos/ejemplos.js"></script>
     <script type="module" src="${raiz}recursos/probar.js"></script>
 </body>

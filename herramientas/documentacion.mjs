@@ -20,11 +20,15 @@ cpSync(ruta("sitio/recursos/"), ruta("docs/recursos/"), { recursive: true });
 
 // La versión del paquete se muestra en la cabecera del sitio.
 const { version } = JSON.parse(readFileSync(ruta("package.json"), "utf8"));
+// Resultados medidos (rendimiento/medir.mjs): si no están, la sección no se muestra.
+const resultados = existsSync(ruta("rendimiento/resultados.json"))
+    ? JSON.parse(readFileSync(ruta("rendimiento/resultados.json"), "utf8"))
+    : null;
 
 for (const idioma of IDIOMAS) {
     const { default: contenido } = await import(new URL(`../sitio/contenido/${idioma.codigo}.mjs`, import.meta.url));
     mkdirSync(ruta(`docs/${idioma.carpeta}`), { recursive: true });
-    writeFileSync(ruta(`docs/${idioma.carpeta}index.html`), pagina(contenido, idioma, version));
+    writeFileSync(ruta(`docs/${idioma.carpeta}index.html`), pagina(contenido, idioma, version, resultados));
 }
 
 // GitHub Pages: sin procesar con Jekyll (carpetas y archivos tal cual).

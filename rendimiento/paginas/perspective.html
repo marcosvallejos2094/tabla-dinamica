@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Banco: Perspective</title>
+<link rel="stylesheet" crossorigin="anonymous" href="../node_modules/@perspective-dev/viewer/dist/css/pro.css">
+<style>body { margin: 0; font: 14px sans-serif; } #tabla { display: block; width: 1400px; height: 800px; }</style>
+</head>
+<body>
+<perspective-viewer id="tabla"></perspective-viewer>
+<script type="module">
+import "../node_modules/@perspective-dev/viewer/dist/cdn/perspective-viewer.js";
+import "../node_modules/@perspective-dev/viewer-datagrid/dist/cdn/perspective-viewer-datagrid.js";
+import perspective from "../node_modules/@perspective-dev/client/dist/cdn/perspective.js";
+import { registrarAdaptador } from "./comun.js";
+
+const esquema = { sucursal: "string", categoria: "string", pago: "string", fecha: "date", total: "integer" };
+
+registrarAdaptador({
+    selectorValores: "td",
+    // El servidor WebAssembly arranca en un worker al primer uso (dentro del tiempo).
+    // El año lo deriva Perspective con una expresión bucket(..., 'Y').
+    dibujar: async (contenedor, datos) => {
+        const worker = await perspective.worker();
+        const tabla = await worker.table(esquema, { name: "ventas" });
+        await tabla.update(datos);
+        await contenedor.load(worker);
+        await contenedor.restore({
+            table: "ventas",
+            plugin: "Datagrid",
+            group_by: ["sucursal", "categoria"],
+            split_by: ["anio"],
+            columns: ["total"],
+            aggregates: { total: "sum" },
+            expressions: { anio: "bucket(\"fecha\", 'Y')" },
+        });
+    },
+});
+</script>
+</body>
+</html>

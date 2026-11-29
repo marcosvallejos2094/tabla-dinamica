@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Banco: PivotTable.js (pivotUI)</title>
+<link rel="stylesheet" href="../node_modules/pivottable/dist/pivot.min.css">
+<style>body { margin: 0; font: 14px sans-serif; } #tabla { width: 1400px; }</style>
+<script src="../node_modules/jquery/dist/jquery.min.js"></script>
+<script src="../node_modules/jquery-ui/dist/jquery-ui.min.js"></script>
+<script src="../node_modules/pivottable/dist/pivot.min.js"></script>
+</head>
+<body>
+<div id="tabla"></div>
+<script type="module">
+import { registrarAdaptador } from "./comun.js";
+
+const $ = window.jQuery;
+
+registrarAdaptador({
+    selectorValores: "#tabla table.pvtTable td",
+    // pivotUI: la misma tabla con la interfaz de arrastrar campos (usa jQuery UI).
+    dibujar: (contenedor, datos) => {
+        $(contenedor).pivotUI(datos, {
+            rows: ["sucursal", "categoria"],
+            cols: ["anio"],
+            aggregatorName: "Integer Sum",
+            vals: ["total"],
+            derivedAttributes: { anio: (registro) => registro.fecha.slice(0, 4) },
+        });
+    },
+});
+</script>
+</body>
+</html>

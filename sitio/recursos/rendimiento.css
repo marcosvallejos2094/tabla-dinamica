@@ -1,0 +1,116 @@
+/* Sección «Medido, no prometido»: barras horizontales de peso y de tiempo.
+   La propia va con el color de la marca; las demás, en gris. */
+
+.graficos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 2.5rem;
+    margin: 1.75rem 0 1rem;
+}
+
+.grafico {
+    margin: 0;
+}
+
+.grafico figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.6rem;
+    align-items: baseline;
+    margin-bottom: 0.9rem;
+    color: var(--texto);
+    font-weight: 600;
+}
+
+.grafico figcaption small {
+    color: var(--texto-suave);
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.selector-tamanio {
+    margin-bottom: 0.9rem;
+}
+
+.barras {
+    display: grid;
+    gap: 0.8rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.barra {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.3rem 0.75rem;
+    align-items: center;
+    max-width: none;
+}
+
+.barra-nombre {
+    color: var(--texto-suave);
+    font-size: 0.8125rem;
+}
+
+.barra-nombre b {
+    color: var(--texto);
+    font-weight: 600;
+}
+
+.barra-nombre small {
+    font-size: 0.75rem;
+}
+
+.barra-valor {
+    grid-row: 1;
+    grid-column: 2;
+    color: var(--texto);
+    font: 600 0.8125rem var(--fuente);
+    font-variant-numeric: tabular-nums;
+}
+
+.barra-pista {
+    grid-column: 1 / -1;
+    height: 0.6rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--fondo-codigo);
+}
+
+.barra-relleno {
+    display: block;
+    width: max(var(--ancho), 0.35rem);
+    height: 100%;
+    border-radius: inherit;
+    background: color-mix(in oklch, var(--texto-suave) 55%, transparent);
+    transition: width 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.barra.propia .barra-relleno {
+    background: linear-gradient(90deg, var(--enlace), oklch(0.66 0.12 180));
+}
+
+.barra.propia .barra-nombre b {
+    color: var(--enlace);
+}
+
+/* Con movimiento: las barras crecen desde cero cuando la sección aparece. */
+:root.con-movimiento [data-rendimiento]:not(.a-la-vista) .barra-relleno {
+    width: 0;
+}
+
+:root.con-movimiento [data-rendimiento].a-la-vista .barra:nth-child(2) .barra-relleno { transition-delay: 80ms; }
+:root.con-movimiento [data-rendimiento].a-la-vista .barra:nth-child(3) .barra-relleno { transition-delay: 160ms; }
+:root.con-movimiento [data-rendimiento].a-la-vista .barra:nth-child(4) .barra-relleno { transition-delay: 240ms; }
+
+.versiones {
+    font-family: var(--fuente-codigo);
+    font-size: 0.75rem;
+}
+
+@media (max-width: 860px) {
+    .graficos {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

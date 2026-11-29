@@ -40,13 +40,32 @@ Docs in [English](https://marcosvallejos2094.github.io/tabla-dinamica/en/) · [E
 ## Why
 
 - **Truly free and open.** Apache 2.0 with everything included: no paid tier and no data limit.
-- **Zero dependencies.** A single ≈ 145 KB compressed package with the core inside. No bundler setup, no `.wasm` file to serve.
+- **Zero dependencies.** A single ≈ 136 KB compressed package with the core inside. No bundler setup, no `.wasm` file to serve.
 - **Fast and private.** Every level is computed in a single pass: 100,000 records on two axes, computed and rendered, in about 130 ms on an ordinary laptop (Core i5), and the data never leaves the browser.
 - **Built for business-system data.** Relations by id that keep namesakes apart, selections with their order, multi-value tags and currencies with their rate.
 - **Dates the way analysts think.** Timeline (year, quarter, month, week, day) and parts to compare across years: month, weekday and hour of day.
 - **Show values as.** Percentages, running total, ranking, difference and change vs the previous period, side by side in the same table.
 - **Blends into your design.** Inherits your font, follows your dark mode, picks up Bootstrap variables and abbreviates amounts like Power BI (`4.2K`, `776B`).
 - **In your language.** Spanish, Guarani, Jopara, English, Portuguese and Chinese; `agregarIdioma()` adds more.
+
+## Performance: measured, not promised
+
+The same table (branch and category by year, summing sales) built with each
+open-source library and measured in real Chrome. Time from data in memory to the
+table drawn; median of 5 runs.
+
+| Library | Size (gzip) | 10,000 records | 100,000 | 500,000 |
+|---|---:|---:|---:|---:|
+| **tabla-dinamica** | 136 KB | 56 ms | 133 ms | 503 ms |
+| PivotTable.js (draws the table only) | 40.3 KB | 23 ms | 59 ms | 227 ms |
+| PivotTable.js (with its UI) | 108 KB | 65 ms | 144 ms | 468 ms |
+| Perspective | 4,738 KB | 429 ms | 766 ms | 2,739 ms |
+
+Measured on November 29, 2026 on an Intel Core i5-1335U laptop with Chrome 158.
+Results vary by machine. PivotTable.js without its UI is lighter and faster, but it
+draws a fixed table and needs jQuery. Only open-source libraries are compared;
+trademarks belong to their owners.
+[How it was measured and how to repeat it](rendimiento/README.md) · [charts on the site](https://marcosvallejos2094.github.io/tabla-dinamica/en/#rendimiento)
 
 ## Get started in a minute
 

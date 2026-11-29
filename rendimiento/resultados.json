@@ -1,0 +1,431 @@
+{
+  "fecha": "2026-11-29T03:10:32.768Z",
+  "maquina": {
+    "cpu": "13th Gen Intel(R) Core(TM) i5-1335U",
+    "hilos": 12,
+    "memoria_gb": 23,
+    "sistema": "linux 7.0.0-44-generic",
+    "chrome": "Chrome/158.0.8127.36",
+    "node": "v22.22.1",
+    "ventana": "1440x900, headless=new, --disable-gpu"
+  },
+  "metodo": {
+    "tamanos": [
+      10000,
+      100000,
+      500000
+    ],
+    "corridas": 5,
+    "datos": "generador.mjs, semilla 20261128: { sucursal (7), categoria (5), pago (4), fecha AAAA-MM-DD 2025-01-01..2026-11-28, total entero 5000..250000 }",
+    "tabla": "filas sucursal > categoria (abiertas), columnas = año de la fecha, medida = suma de total",
+    "tiempo": "performance.now() desde que el arreglo de objetos ya está en memoria hasta que aparece en el DOM la celda con la suma de control (primera sucursal y categoría, 2025) y pasan dos requestAnimationFrame. Pestaña y contexto de navegación nuevos por corrida, caché desactivada, recolección de basura antes de medir. Reloj real (sin virtual time).",
+    "validacion": "Después de medir se comprueba también la celda de 2026; una corrida sin las dos celdas correctas no cuenta.",
+    "peso": "Archivos que el navegador pidió al servidor local durante la primera corrida (sin las páginas del banco ni el generador), comprimidos acá con gzip -9 y brotli calidad 11."
+  },
+  "librerias": [
+    {
+      "id": "tabla_dinamica",
+      "nombre": "tabla-dinamica",
+      "versiones": {
+        "tabla-dinamica": "0.1.0"
+      },
+      "licencia": "Apache-2.0",
+      "publicable": true,
+      "reserva_licencia": null,
+      "notas": [
+        "Empaquetado y minificado con esbuild desde ../dist (un JS con el núcleo WebAssembly embebido en base64 + un CSS)."
+      ],
+      "peso": {
+        "total": {
+          "crudo": 353502,
+          "gzip": 135782,
+          "brotli": 115860
+        },
+        "archivos": [
+          {
+            "ruta": "rendimiento/construido/tabla_dinamica.min.js",
+            "crudo": 342540,
+            "gzip": 133166,
+            "brotli": 113559
+          },
+          {
+            "ruta": "rendimiento/construido/tabla_dinamica.min.css",
+            "crudo": 10962,
+            "gzip": 2616,
+            "brotli": 2301
+          }
+        ],
+        "externos": []
+      },
+      "tiempos": {
+        "10000": {
+          "corridas_ms": [
+            66.7,
+            44.6,
+            56.3,
+            56.9,
+            52.5
+          ],
+          "validas": 5,
+          "mediana_ms": 56.3,
+          "min_ms": 44.6,
+          "max_ms": 66.7,
+          "bytes_json_datos": 1061152,
+          "errores": [],
+          "invalidas": 0
+        },
+        "100000": {
+          "corridas_ms": [
+            143.7,
+            135,
+            130.6,
+            132.7,
+            125
+          ],
+          "validas": 5,
+          "mediana_ms": 132.7,
+          "min_ms": 125,
+          "max_ms": 143.7,
+          "bytes_json_datos": 10611614,
+          "errores": [],
+          "invalidas": 0
+        },
+        "500000": {
+          "corridas_ms": [
+            495.1,
+            502.8,
+            514.7,
+            515,
+            492.9
+          ],
+          "validas": 5,
+          "mediana_ms": 502.8,
+          "min_ms": 492.9,
+          "max_ms": 515,
+          "bytes_json_datos": 53046738,
+          "errores": [],
+          "invalidas": 0
+        }
+      },
+      "tiempo_medido": true,
+      "motivo_sin_tiempo": null,
+      "peso_dist_sin_empaquetar": {
+        "crudo": 413862,
+        "gzip": 155121,
+        "brotli": 133225,
+        "archivos": 20
+      }
+    },
+    {
+      "id": "pivottable",
+      "nombre": "PivotTable.js ($.pivot)",
+      "versiones": {
+        "pivottable": "2.23.0",
+        "jquery": "3.8.0"
+      },
+      "licencia": "MIT",
+      "publicable": true,
+      "reserva_licencia": null,
+      "notas": [
+        "$.pivot dibuja solo la tabla, sin la interfaz de arrastrar campos; no necesita jQuery UI.",
+        "Año derivado por la librería con derivedAttributes (dentro del tiempo)."
+      ],
+      "peso": {
+        "total": {
+          "crudo": 119158,
+          "gzip": 40309,
+          "brotli": 36187
+        },
+        "archivos": [
+          {
+            "ruta": "rendimiento/node_modules/jquery/dist/jquery.min.js",
+            "crudo": 88176,
+            "gzip": 30589,
+            "brotli": 27596
+          },
+          {
+            "ruta": "rendimiento/node_modules/pivottable/dist/pivot.min.js",
+            "crudo": 28913,
+            "gzip": 8934,
+            "brotli": 7974
+          },
+          {
+            "ruta": "rendimiento/node_modules/pivottable/dist/pivot.min.css",
+            "crudo": 2069,
+            "gzip": 786,
+            "brotli": 617
+          }
+        ],
+        "externos": []
+      },
+      "tiempos": {
+        "10000": {
+          "corridas_ms": [
+            22.7,
+            19.5,
+            26.5,
+            32.3,
+            16.2
+          ],
+          "validas": 5,
+          "mediana_ms": 22.7,
+          "min_ms": 16.2,
+          "max_ms": 32.3,
+          "bytes_json_datos": 1061152,
+          "errores": [],
+          "invalidas": 0
+        },
+        "100000": {
+          "corridas_ms": [
+            54.5,
+            59.1,
+            57,
+            62.5,
+            72.6
+          ],
+          "validas": 5,
+          "mediana_ms": 59.1,
+          "min_ms": 54.5,
+          "max_ms": 72.6,
+          "bytes_json_datos": 10611614,
+          "errores": [],
+          "invalidas": 0
+        },
+        "500000": {
+          "corridas_ms": [
+            251.5,
+            233.2,
+            208.6,
+            210.3,
+            226.6
+          ],
+          "validas": 5,
+          "mediana_ms": 226.6,
+          "min_ms": 208.6,
+          "max_ms": 251.5,
+          "bytes_json_datos": 53046738,
+          "errores": [],
+          "invalidas": 0
+        }
+      },
+      "tiempo_medido": true,
+      "motivo_sin_tiempo": null
+    },
+    {
+      "id": "pivottable_ui",
+      "nombre": "PivotTable.js (pivotUI)",
+      "versiones": {
+        "pivottable": "2.23.0",
+        "jquery": "3.8.0",
+        "jquery-ui": "1.14.2"
+      },
+      "licencia": "MIT",
+      "publicable": true,
+      "reserva_licencia": null,
+      "notas": [
+        "pivotUI: la misma tabla con la interfaz de arrastrar campos (requiere jQuery UI)."
+      ],
+      "peso": {
+        "total": {
+          "crudo": 373738,
+          "gzip": 108188,
+          "brotli": 93472
+        },
+        "archivos": [
+          {
+            "ruta": "rendimiento/node_modules/jquery-ui/dist/jquery-ui.min.js",
+            "crudo": 254580,
+            "gzip": 67879,
+            "brotli": 57285
+          },
+          {
+            "ruta": "rendimiento/node_modules/jquery/dist/jquery.min.js",
+            "crudo": 88176,
+            "gzip": 30589,
+            "brotli": 27596
+          },
+          {
+            "ruta": "rendimiento/node_modules/pivottable/dist/pivot.min.js",
+            "crudo": 28913,
+            "gzip": 8934,
+            "brotli": 7974
+          },
+          {
+            "ruta": "rendimiento/node_modules/pivottable/dist/pivot.min.css",
+            "crudo": 2069,
+            "gzip": 786,
+            "brotli": 617
+          }
+        ],
+        "externos": []
+      },
+      "tiempos": {
+        "10000": {
+          "corridas_ms": [
+            64,
+            60.5,
+            65,
+            78.6,
+            68.9
+          ],
+          "validas": 5,
+          "mediana_ms": 65,
+          "min_ms": 60.5,
+          "max_ms": 78.6,
+          "bytes_json_datos": 1061152,
+          "errores": [],
+          "invalidas": 0
+        },
+        "100000": {
+          "corridas_ms": [
+            128.4,
+            144.4,
+            173.9,
+            136.6,
+            154.7
+          ],
+          "validas": 5,
+          "mediana_ms": 144.4,
+          "min_ms": 128.4,
+          "max_ms": 173.9,
+          "bytes_json_datos": 10611614,
+          "errores": [],
+          "invalidas": 0
+        },
+        "500000": {
+          "corridas_ms": [
+            470.2,
+            495.6,
+            467.6,
+            460.6,
+            446.5
+          ],
+          "validas": 5,
+          "mediana_ms": 467.6,
+          "min_ms": 446.5,
+          "max_ms": 495.6,
+          "bytes_json_datos": 53046738,
+          "errores": [],
+          "invalidas": 0
+        }
+      },
+      "tiempo_medido": true,
+      "motivo_sin_tiempo": null
+    },
+    {
+      "id": "perspective",
+      "nombre": "Perspective",
+      "versiones": {
+        "@perspective-dev/viewer": "5.10.0",
+        "@perspective-dev/viewer-datagrid": "5.10.0",
+        "@perspective-dev/client": "5.10.0",
+        "@perspective-dev/server": "5.10.0"
+      },
+      "licencia": "Apache-2.0",
+      "publicable": true,
+      "reserva_licencia": null,
+      "notas": [
+        "Bundles dist/cdn oficiales. El servidor WebAssembly arranca en un worker dentro del tiempo medido.",
+        "Año derivado con la expresión bucket(\"fecha\", 'Y') (dentro del tiempo)."
+      ],
+      "peso": {
+        "total": {
+          "crudo": 5104871,
+          "gzip": 4737616,
+          "brotli": 4705242
+        },
+        "archivos": [
+          {
+            "ruta": "rendimiento/node_modules/@perspective-dev/server/dist/wasm/perspective-server.memory64.wasm",
+            "crudo": 2694123,
+            "gzip": 2659449,
+            "brotli": 2647513
+          },
+          {
+            "ruta": "rendimiento/node_modules/@perspective-dev/viewer/dist/wasm/perspective-viewer.wasm",
+            "crudo": 1982134,
+            "gzip": 1973410,
+            "brotli": 1968427
+          },
+          {
+            "ruta": "rendimiento/node_modules/@perspective-dev/viewer/dist/cdn/perspective-viewer.js",
+            "crudo": 144075,
+            "gzip": 36629,
+            "brotli": 29765
+          },
+          {
+            "ruta": "rendimiento/node_modules/@perspective-dev/viewer-datagrid/dist/cdn/perspective-viewer-datagrid.js",
+            "crudo": 113551,
+            "gzip": 32023,
+            "brotli": 28525
+          },
+          {
+            "ruta": "rendimiento/node_modules/@perspective-dev/viewer/dist/css/pro.css",
+            "crudo": 104138,
+            "gzip": 19982,
+            "brotli": 17070
+          },
+          {
+            "ruta": "rendimiento/node_modules/@perspective-dev/client/dist/cdn/perspective.js",
+            "crudo": 66850,
+            "gzip": 16123,
+            "brotli": 13942
+          }
+        ],
+        "externos": []
+      },
+      "tiempos": {
+        "10000": {
+          "corridas_ms": [
+            438.8,
+            429.4,
+            442.6,
+            419.3,
+            419.7
+          ],
+          "validas": 5,
+          "mediana_ms": 429.4,
+          "min_ms": 419.3,
+          "max_ms": 442.6,
+          "bytes_json_datos": 1061152,
+          "errores": [],
+          "invalidas": 0
+        },
+        "100000": {
+          "corridas_ms": [
+            742.7,
+            762.1,
+            802.2,
+            815.9,
+            765.7
+          ],
+          "validas": 5,
+          "mediana_ms": 765.7,
+          "min_ms": 742.7,
+          "max_ms": 815.9,
+          "bytes_json_datos": 10611614,
+          "errores": [],
+          "invalidas": 0
+        },
+        "500000": {
+          "corridas_ms": [
+            2720.5,
+            2724.8,
+            2834.7,
+            2739.3,
+            2758.4
+          ],
+          "validas": 5,
+          "mediana_ms": 2739.3,
+          "min_ms": 2720.5,
+          "max_ms": 2834.7,
+          "bytes_json_datos": 53046738,
+          "errores": [],
+          "invalidas": 0
+        }
+      },
+      "tiempo_medido": true,
+      "motivo_sin_tiempo": null
+    }
+  ]
+}
