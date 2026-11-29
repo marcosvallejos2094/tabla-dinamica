@@ -278,7 +278,8 @@ main {
         0 1px 1px oklch(0.141 0.005 285.823 / 0.04),
         0 24px 48px -18px oklch(0.141 0.005 285.823 / 0.22),
         0 60px 120px -40px oklch(0.141 0.005 285.823 / 0.32);
-    transform: perspective(2200px) rotateY(-18deg) rotateX(7deg) rotateZ(1deg);
+    /* --avance (0 a 1) lo da el scroll: al bajar, la ventana se va enderezando. */
+    transform: perspective(2200px) rotateY(calc(-18deg * (1 - 0.65 * var(--avance, 0)))) rotateX(calc(7deg * (1 - 0.65 * var(--avance, 0)))) rotateZ(calc(1deg * (1 - var(--avance, 0))));
 }
 
 /* Sin «will-change: transform»: haría que los menús de la tabla (position: fixed)
@@ -288,7 +289,7 @@ main {
 .hoja-fondo {
     background: var(--fondo-suave);
     opacity: 0.75;
-    transform: perspective(2200px) rotateY(-18deg) rotateX(7deg) rotateZ(1deg) translate3d(2.5rem, -2.25rem, -90px);
+    transform: perspective(2200px) rotateY(calc(-18deg * (1 - 0.65 * var(--avance, 0)))) rotateX(calc(7deg * (1 - 0.65 * var(--avance, 0)))) rotateZ(calc(1deg * (1 - var(--avance, 0)))) translate3d(2.5rem, -2.25rem, -90px);
 }
 
 /* Al acercarse se endereza, vuelve al ancho de su columna y deja de fundirse:

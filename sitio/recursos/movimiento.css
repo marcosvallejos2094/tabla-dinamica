@@ -1,0 +1,52 @@
+/* Movimiento del sitio. Todo cuelga de :root.con-movimiento, que la página pone
+   solo si el sistema no pide reducir el movimiento. Curva única para todo el
+   sitio: sale rápido y frena suave, sin rebote. */
+
+:root {
+    --curva-salida: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* --- Portada: título, texto y acciones entran en orden; después la ventana --- */
+
+:root.con-movimiento .heroe-texto > * {
+    animation: entrar-subiendo 900ms var(--curva-salida) both;
+}
+
+:root.con-movimiento .heroe-texto > :nth-child(2) { animation-delay: 80ms; }
+:root.con-movimiento .heroe-texto > :nth-child(3) { animation-delay: 160ms; }
+:root.con-movimiento .heroe-texto > :nth-child(4) { animation-delay: 240ms; }
+:root.con-movimiento .heroe-texto > :nth-child(5) { animation-delay: 320ms; }
+
+/* La escena llega desde la derecha y un poco más atrás, hasta su lugar. */
+:root.con-movimiento .escena {
+    animation: entrar-escena 1400ms var(--curva-salida) 180ms both;
+}
+
+@keyframes entrar-subiendo {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+}
+
+@keyframes entrar-escena {
+    from {
+        opacity: 0;
+        transform: translate3d(70px, 28px, 0) scale(0.96);
+    }
+}
+
+/* --- Bloques que entran al aparecer en pantalla (las clases las pone movimiento.js) --- */
+
+:root.con-movimiento .revelar {
+    opacity: 0;
+    transform: translateY(22px);
+}
+
+:root.con-movimiento .revelar.visto {
+    opacity: 1;
+    transform: none;
+    transition:
+        opacity 700ms var(--curva-salida) var(--retraso, 0ms),
+        transform 900ms var(--curva-salida) var(--retraso, 0ms);
+}

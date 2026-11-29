@@ -258,6 +258,10 @@ export function pagina(c, idioma) {
 <html lang="${c.html_lang}">
 <head>
     <meta charset="utf-8">
+    <script>
+        // Antes de pintar: con movimiento solo si el sistema no pide reducirlo.
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("con-movimiento");
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>${escapar(c.titulo)}</title>
     <meta name="description" content="${escapar(c.descripcion)}">
@@ -267,6 +271,7 @@ export function pagina(c, idioma) {
     <link rel="stylesheet" href="${raiz}recursos/portada.css">
     <link rel="stylesheet" href="${raiz}recursos/cierre.css">
     <link rel="stylesheet" href="${raiz}recursos/secciones.css">
+    <link rel="stylesheet" href="${raiz}recursos/movimiento.css">
     <link rel="stylesheet" href="${raiz}lib/tabla_dinamica.css">
 </head>
 <body>
@@ -292,6 +297,7 @@ export function pagina(c, idioma) {
 
     <script type="application/json" id="textos-sitio">${JSON.stringify(textosSitio).replaceAll("<", "\\u003c")}</script>
     <script type="module" src="${raiz}recursos/sitio.js"></script>
+    <script type="module" src="${raiz}recursos/movimiento.js"></script>
     <script type="module" src="${raiz}recursos/ejemplos.js"></script>
     <script type="module" src="${raiz}recursos/probar.js"></script>
 </body>
