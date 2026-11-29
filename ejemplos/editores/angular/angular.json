@@ -1,7 +1,9 @@
 {
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "version": 1,
-  "cli": { "analytics": false },
+  "cli": {
+    "analytics": false
+  },
   "projects": {
     "tabla-dinamica-angular": {
       "projectType": "application",
@@ -14,12 +16,19 @@
             "browser": "src/main.ts",
             "index": "src/index.html",
             "tsConfig": "tsconfig.json",
-            "styles": ["node_modules/tabla-dinamica/dist/tabla_dinamica.css"]
+            "styles": [
+              "node_modules/tabla-dinamica/dist/tabla_dinamica.css"
+            ]
           }
         },
         "serve": {
           "builder": "@angular/build:dev-server",
-          "options": { "buildTarget": "tabla-dinamica-angular:build" }
+          "options": {
+            "buildTarget": "tabla-dinamica-angular:build",
+            "allowedHosts": [
+              ".csb.app"
+            ]
+          }
         }
       }
     }

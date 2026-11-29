@@ -1,7 +1,7 @@
 {
   "name": "tabla-dinamica-angular",
   "private": true,
-  "scripts": { "start": "ng serve", "dev": "ng serve", "build": "ng build" },
+  "scripts": { "start": "ng serve --host 0.0.0.0", "dev": "ng serve --host 0.0.0.0", "build": "ng build" },
   "dependencies": {
     "@angular/common": "^22.3.0",
     "@angular/compiler": "^22.3.0",

@@ -1,6 +1,8 @@
 import vue from "@vitejs/plugin-vue";
 
-// Que Vue no intente resolver <tabla-dinamica> como un componente propio.
 export default {
+  // Que Vue no intente resolver <tabla-dinamica> como un componente propio.
   plugins: [vue({ template: { compilerOptions: { isCustomElement: (tag) => tag === "tabla-dinamica" } } })],
+  // Escucha fuera de localhost para que CodeSandbox y StackBlitz lleguen al servidor.
+  server: { host: true, allowedHosts: [".csb.app"] },
 };
