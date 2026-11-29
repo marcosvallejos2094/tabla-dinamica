@@ -3,7 +3,7 @@
 // ejemplos de sitio/codigos.mjs. La usa herramientas/documentacion.mjs.
 
 import { EJEMPLOS, FRAMEWORKS } from "./codigos.mjs";
-import { ICONO_GITHUB, LOGO, REPO } from "./iconos.mjs";
+import { ICONO_GITHUB, LOGO, REPO, SITIO } from "./iconos.mjs";
 import { seccionRendimiento } from "./rendimiento.mjs";
 import { GESTORES, cafeFlotante, comparacion, escapar, funcionaCon, instalador, pie, senales, tituloAnimado } from "./partes.mjs";
 
@@ -63,7 +63,29 @@ export function pagina(c, idioma, version = "", resultados = null) {
     const idiomaTabla = ["gn", "jopara"].includes(c.codigo) ? c.codigo : c.locale;
     const f = c.funcionalidades.items;
     const nav = c.nav;
-    const enlacesIdioma = IDIOMAS.map((i) => `<link rel="alternate" hreflang="${i.codigo}" href="${raiz}${i.carpeta}index.html">`).join("\n    ");
+    // Para los buscadores: direcciones absolutas y un código de idioma válido por página
+    // (el jopara no tiene código propio: se lista en el mapa del sitio, no acá).
+    const HREFLANG = { es: "es", gn: "gn", en: "en", pt: "pt", zh: "zh" };
+    const enlacesIdioma = [
+        ...IDIOMAS.filter((i) => HREFLANG[i.codigo]).map((i) => `<link rel="alternate" hreflang="${HREFLANG[i.codigo]}" href="${SITIO}${i.carpeta}">`),
+        `<link rel="alternate" hreflang="x-default" href="${SITIO}">`,
+    ].join("\n    ");
+    const LOCALES_OG = { es: "es_PY", gn: "gn_PY", jopara: "es_PY", en: "en_US", pt: "pt_BR", zh: "zh_CN" };
+    const datosEstructurados = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "SoftwareSourceCode",
+        name: "tabla-dinamica",
+        description: c.descripcion,
+        url: `${SITIO}${idioma.carpeta}`,
+        codeRepository: REPO,
+        programmingLanguage: ["JavaScript", "WebAssembly", "Rust"],
+        runtimePlatform: "Web browser",
+        license: "https://www.apache.org/licenses/LICENSE-2.0",
+        version,
+        author: { "@type": "Person", name: "Marcos Vallejos", url: "https://github.com/marcosvallejos2094", address: "Asunción, Paraguay" },
+        image: `${SITIO}recursos/vista_social.png`,
+        inLanguage: c.html_lang,
+    }).replaceAll("<", "\\u003c");
     const opcionesIdioma = IDIOMAS.map((i) => `<option value="${raiz}${i.carpeta}index.html"${i.codigo === idioma.codigo ? " selected" : ""}>${i.nombre}</option>`).join("");
 
     const cabecera = `
@@ -269,6 +291,18 @@ export function pagina(c, idioma, version = "", resultados = null) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>${escapar(c.titulo)}</title>
     <meta name="description" content="${escapar(c.descripcion)}">
+    <link rel="canonical" href="${SITIO}${idioma.carpeta}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="tabla-dinamica">
+    <meta property="og:title" content="${escapar(c.titulo)}">
+    <meta property="og:description" content="${escapar(c.descripcion)}">
+    <meta property="og:url" content="${SITIO}${idioma.carpeta}">
+    <meta property="og:image" content="${SITIO}recursos/vista_social.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:locale" content="${LOCALES_OG[idioma.codigo] ?? "es_PY"}">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">${datosEstructurados}</script>
     <link rel="icon" href="${raiz}recursos/logo.svg" type="image/svg+xml">
     ${enlacesIdioma}
     <link rel="stylesheet" href="${raiz}recursos/base.css">

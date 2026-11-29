@@ -33,4 +33,11 @@ for (const idioma of IDIOMAS) {
 
 // GitHub Pages: sin procesar con Jekyll (carpetas y archivos tal cual).
 writeFileSync(ruta("docs/.nojekyll"), "");
+
+// Buscadores: qué pueden recorrer y el mapa del sitio con cada idioma.
+const SITIO = "https://marcosvallejos2094.github.io/tabla-dinamica/";
+writeFileSync(ruta("docs/robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${SITIO}sitemap.xml\n`);
+const hoy = new Date().toISOString().slice(0, 10);
+const urls = IDIOMAS.map((i) => `  <url><loc>${SITIO}${i.carpeta}</loc><lastmod>${hoy}</lastmod></url>`).join("\n");
+writeFileSync(ruta("docs/sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
 console.log(`Sitio listo en docs/: ${IDIOMAS.map((i) => `/${i.carpeta}`).join(" ")}`);
