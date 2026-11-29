@@ -2,6 +2,17 @@
 
 ¡Gracias por querer mejorar `tabla-dinamica`! *(English below.)*
 
+## Formar parte de la comunidad
+
+- **Preguntas, ideas y proyectos**: en [Discussions](https://github.com/marcosvallejos2094/tabla-dinamica/discussions).
+  La hoja de ruta sale de lo que se pide ahí.
+- **Tu primera contribución**: las tareas marcadas con
+  [`good first issue`](https://github.com/marcosvallejos2094/tabla-dinamica/labels/good%20first%20issue)
+  están pensadas para empezar; las de
+  [`help wanted`](https://github.com/marcosvallejos2094/tabla-dinamica/labels/help%20wanted) son más grandes.
+- **Sin programar también se ayuda**: revisando traducciones (guaraní, jopara, portugués,
+  chino), probando la librería en tu framework y contando cómo te fue, o escribiendo un ejemplo.
+
 ## Antes de empezar
 
 - **Errores y pedidos**: abrí un [issue](https://github.com/marcosvallejos2094/tabla-dinamica/issues/new/choose)
@@ -43,7 +54,9 @@ guaraní y jopara) son muy bienvenidas.
 
 ## Contributing (English)
 
-Thanks for helping! Open an [issue](https://github.com/marcosvallejos2094/tabla-dinamica/issues/new/choose)
+Thanks for helping! Join the conversation in
+[Discussions](https://github.com/marcosvallejos2094/tabla-dinamica/discussions) and look for
+`good first issue` tasks to get started. Open an [issue](https://github.com/marcosvallejos2094/tabla-dinamica/issues/new/choose)
 for bugs and requests (a minimal example helps), discuss big changes first, and report
 security issues privately as described in [SECURITY.md](SECURITY.md).
 
