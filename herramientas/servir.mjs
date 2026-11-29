@@ -37,6 +37,9 @@ createServer((pedido, respuesta) => {
     respuesta.writeHead(200, {
         "Content-Type": TIPOS[extname(archivo)] ?? "application/octet-stream",
         "Cache-Control": "no-store",
+        // Como GitHub Pages: el editor corre el código en un iframe aislado
+        // (origen opaco) que importa la librería desde el sitio.
+        "Access-Control-Allow-Origin": "*",
     });
     createReadStream(archivo).pipe(respuesta);
 }).listen(puerto, "127.0.0.1", () => {

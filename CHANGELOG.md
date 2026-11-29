@@ -11,6 +11,14 @@ Todas las versiones de `tabla-dinamica`. El formato sigue
 - Versión ligera `tabla-dinamica/ligera`: la misma API, con el núcleo WebAssembly
   como archivo `.wasm` aparte que se compila mientras se descarga.
 
+### Documentación
+
+- Ejemplos en seis casos reales (ventas, stock, asistencia, gastos, delivery y mesa
+  de ayuda), cada uno con la tabla funcionando, qué se gana y el código exacto.
+- Editor en el navegador: el código corre aislado del sitio, se ve al instante y se
+  comparte con un enlace (el código viaja comprimido en la dirección).
+- Publicación automática en npm desde GitHub, con firma de origen (provenance).
+
 ### Corregido
 
 - Los menús funcionan cuando la tabla está dentro de un Shadow DOM (Lit, Stencil y

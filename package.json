@@ -6,6 +6,8 @@
   "main": "./dist/tabla_dinamica.js",
   "module": "./dist/tabla_dinamica.js",
   "types": "./dist/tabla_dinamica.d.ts",
+  "unpkg": "./dist/tabla_dinamica.js",
+  "jsdelivr": "./dist/tabla_dinamica.js",
   "exports": {
     ".": {
       "types": "./dist/tabla_dinamica.d.ts",
@@ -82,5 +84,8 @@
   },
   "engines": {
     "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

@@ -134,7 +134,12 @@ export function comparacion(k) {
  * Pie completo (se ve al llegar al final) y barra fija mínima (se ve mientras tanto).
  * `idiomas` es la lista de la plantilla, con la carpeta de cada página.
  */
-export function pie(c, idiomas, raiz) {
+/**
+ * `inicio` es la página principal del idioma vista desde la página actual
+ * ("" en la propia principal): los enlaces a sus secciones lo llevan delante.
+ * `base` es la carpeta del idioma vista desde la página actual ("" o "../").
+ */
+export function pie(c, idiomas, raiz, inicio = "", base = "") {
     const k = c.pie;
     const nav = c.nav;
     const enlace = (href, texto, externo = false) =>
@@ -144,7 +149,7 @@ export function pie(c, idiomas, raiz) {
     <footer class="pie" id="creditos" aria-label="${escapar(nav.creditos)}">
         <div class="pie-columnas">
             <div class="pie-marca">
-                <a class="marca" href="#introduccion">${LOGO}<span>tabla-dinamica</span></a>
+                <a class="marca" href="${inicio}#introduccion">${LOGO}<span>tabla-dinamica</span></a>
                 <p>${escapar(c.introduccion.titulo)}</p>
                 <p class="pie-autor">${k.autor}</p>
                 <a class="autor-github" href="${GITHUB}" target="_blank" rel="noopener">${ICONO_GITHUB}<span>marcosvallejos2094</span></a>
@@ -152,11 +157,13 @@ export function pie(c, idiomas, raiz) {
             <nav aria-label="${escapar(k.documentacion)}">
                 <h2>${escapar(k.documentacion)}</h2>
                 <ul>
-                    ${enlace("#funcionalidades", nav.funcionalidades)}
-                    ${enlace("#implementacion", nav.implementacion)}
-                    ${enlace("#referencia", nav.referencia)}
-                    ${enlace("#comparacion", nav.comparacion)}
-                    ${enlace("#probar", nav.probar)}
+                    ${enlace(`${inicio}#funcionalidades`, nav.funcionalidades)}
+                    ${enlace(`${inicio}#implementacion`, nav.implementacion)}
+                    ${enlace(`${inicio}#referencia`, nav.referencia)}
+                    ${enlace(`${inicio}#comparacion`, nav.comparacion)}
+                    ${enlace(`${inicio}#probar`, nav.probar)}
+                    ${enlace(`${base}ejemplos/index.html`, nav.ejemplos)}
+                    ${enlace(`${base}editor/index.html`, nav.editor)}
                 </ul>
             </nav>
             <nav aria-label="${escapar(k.proyecto)}">

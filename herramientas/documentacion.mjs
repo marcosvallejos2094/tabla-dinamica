@@ -5,6 +5,8 @@
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 
 import { IDIOMAS, pagina } from "../sitio/plantilla.mjs";
+import { paginaCaso, paginaEditor, paginaGaleria } from "../sitio/paginas.mjs";
+import { CASOS } from "../sitio/recursos/casos_datos.js";
 
 const raiz = new URL("../", import.meta.url);
 const ruta = (relativa) => new URL(relativa, raiz);
@@ -29,6 +31,14 @@ for (const idioma of IDIOMAS) {
     const { default: contenido } = await import(new URL(`../sitio/contenido/${idioma.codigo}.mjs`, import.meta.url));
     mkdirSync(ruta(`docs/${idioma.carpeta}`), { recursive: true });
     writeFileSync(ruta(`docs/${idioma.carpeta}index.html`), pagina(contenido, idioma, version, resultados));
+    // Ejemplos en casos reales y el editor, en la carpeta del idioma.
+    mkdirSync(ruta(`docs/${idioma.carpeta}ejemplos/`), { recursive: true });
+    mkdirSync(ruta(`docs/${idioma.carpeta}editor/`), { recursive: true });
+    writeFileSync(ruta(`docs/${idioma.carpeta}ejemplos/index.html`), paginaGaleria(contenido, idioma, IDIOMAS, version));
+    for (const caso of CASOS) {
+        writeFileSync(ruta(`docs/${idioma.carpeta}ejemplos/${caso.id}.html`), paginaCaso(contenido, idioma, IDIOMAS, version, caso));
+    }
+    writeFileSync(ruta(`docs/${idioma.carpeta}editor/index.html`), paginaEditor(contenido, idioma, IDIOMAS, version));
 }
 
 // GitHub Pages: sin procesar con Jekyll (carpetas y archivos tal cual).
@@ -38,6 +48,7 @@ writeFileSync(ruta("docs/.nojekyll"), "");
 const SITIO = "https://marcosvallejos2094.github.io/tabla-dinamica/";
 writeFileSync(ruta("docs/robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${SITIO}sitemap.xml\n`);
 const hoy = new Date().toISOString().slice(0, 10);
-const urls = IDIOMAS.map((i) => `  <url><loc>${SITIO}${i.carpeta}</loc><lastmod>${hoy}</lastmod></url>`).join("\n");
+const paginas = ["", "ejemplos/", ...CASOS.map((c) => `ejemplos/${c.id}.html`), "editor/"];
+const urls = IDIOMAS.flatMap((i) => paginas.map((p) => `  <url><loc>${SITIO}${i.carpeta}${p}</loc><lastmod>${hoy}</lastmod></url>`)).join("\n");
 writeFileSync(ruta("docs/sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
 console.log(`Sitio listo en docs/: ${IDIOMAS.map((i) => `/${i.carpeta}`).join(" ")}`);

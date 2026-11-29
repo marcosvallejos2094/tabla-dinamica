@@ -99,6 +99,8 @@ export function pagina(c, idioma, version = "", resultados = null) {
             <a href="#referencia">${escapar(nav.referencia)}</a>
             <a href="#comparacion">${escapar(nav.comparacion)}</a>
             <a href="#probar">${escapar(nav.probar)}</a>
+            <a href="ejemplos/index.html">${escapar(nav.ejemplos)}</a>
+            <a href="editor/index.html">${escapar(nav.editor)}</a>
         </nav>
         <div class="cabecera-derecha">
             <label class="selector-idioma">
