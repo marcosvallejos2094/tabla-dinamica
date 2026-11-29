@@ -1,7 +1,6 @@
 //! «Mostrar valores como»: cada medida activa puede verse como su valor o
 //! relativa a otra celda (porcentajes, acumulado, ranking, diferencia con la
-//! fila o la columna anterior). Es lo que Odoo ofrece solo en su hoja de
-//! cálculo; acá va en la misma tabla.
+//! fila o la columna anterior), en la misma tabla.
 //!
 //! No cambia el cálculo: transforma los valores ya agregados. Con todas las
 //! medidas en `Valor`, la salida es idéntica a la de siempre.

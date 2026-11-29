@@ -248,7 +248,7 @@ export default {
         aviso: "Aviso de autoría",
         autor: "Ojapo <b>Marcos Vallejos</b>.",
         licencia: "Código ijurujáva licencia Apache 2.0 reheve: eiporu, emoambue ha emoherakuã, proyecto ñemu reheguápe avei, akóinte emomandu'ávo autor réra.",
-        hecho: "Ojejapo Paraguáipe, chipa ha tereré mbaretépe.",
+        hecho: "Ojeprograma Paraguáipe.",
         bandera: "Paraguái poyvi",
     },
     demo: {

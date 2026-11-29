@@ -308,7 +308,7 @@ fn fecha_y_hora_por_hora() {
             },
         })
         .unwrap();
-    // Hora del día: junta las 9 de días y años distintos, como `hour_number` de Odoo.
+    // Hora del día: junta las 9 de días y años distintos.
     tabla.definir_niveles(Eje::Filas, "momento:hora").unwrap();
     tabla.definir_medidas("__recuento").unwrap();
     let vista = tabla.vista();

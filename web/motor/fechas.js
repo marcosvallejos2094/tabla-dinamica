@@ -68,8 +68,8 @@ export function crearRelojLocal(zonaHoraria) {
  * Convierte un valor de fecha y hora en minutos de reloj local.
  * - `Date` o número (ms): instante exacto, se pasa a la zona.
  * - Texto con `Z` o con desplazamiento: instante exacto.
- * - Texto sin zona (`2026-11-28 14:30:00`): se toma como UTC, como lo entrega
- *   Odoo; con `utc: false` en el campo se toma como hora local ya hecha.
+ * - Texto sin zona (`2026-11-28 14:30:00`): se toma como UTC, como lo entregan
+ *   muchos ERP; con `utc: false` en el campo se toma como hora local ya hecha.
  * - Texto solo con fecha: medianoche de ese día.
  */
 export function aMinutos(valor, relojLocal, sinZonaEsUtc) {

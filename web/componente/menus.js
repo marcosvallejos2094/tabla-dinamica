@@ -1,6 +1,6 @@
 /**
  * Menús flotantes del componente: un menú anclado a un botón o encabezado y,
- * opcionalmente, un submenú al costado (como los `Dropdown` anidados de Odoo).
+ * opcionalmente, un submenú al costado.
  * Se encarga de abrir, ubicar, cerrar y del teclado; qué va adentro lo decide
  * quien lo usa.
  *
@@ -162,7 +162,7 @@ export class MenusFlotantes {
         this.#submenu.elemento.querySelector(".tdin-opcion")?.focus({ preventScroll: true });
     }
 
-    /** Con el mouse, el submenú sigue al ítem que se señala, como en Odoo. */
+    /** Con el mouse, el submenú sigue al ítem que se señala. */
     seguirMouse(evento, armarSubmenu) {
         if (!this.#menu) return;
         const opcion = evento.target.closest?.(".tdin-opcion");

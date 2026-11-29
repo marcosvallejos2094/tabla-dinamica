@@ -60,7 +60,7 @@ impl Tabla {
         salida.push_str("]}");
     }
 
-    /// Estado para guardar y restaurar (como un favorito de Odoo): niveles,
+    /// Estado para guardar y restaurar (una vista favorita): niveles,
     /// grupos abiertos por etiqueta, medidas y orden. Por etiqueta y no por
     /// código, para que sirva también con datos nuevos.
     pub fn estado(&self) -> String {

@@ -66,7 +66,7 @@ const CASOS = {
         m.columnas(["fecha:anio"]);
         return m.medidas(["monto", "cantidad"]);
     },
-    tipos_odoo: (m) => {
+    tipos_reales: (m) => {
         m.filas(["cliente", "estado"]);
         m.columnas(["pagado"]);
         return m.medidas(["cliente", MEDIDA_RECUENTO]);

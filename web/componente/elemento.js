@@ -122,13 +122,13 @@ export class ElementoTablaDinamica extends ClaseBase {
                 motor.columnas(columnas ?? listaAtributo(this, "columnas") ?? []);
 
                 const activas = [...(medidas ?? listaAtributo(this, "medidas") ?? [])];
-                // Como `display_quantity` de Odoo: el recuento va primero si se pide o si no hay otra medida.
+                // El recuento va primero si se pide o si no hay otra medida.
                 const conRecuento = recuento ?? this.hasAttribute("recuento");
                 if ((conRecuento || activas.length === 0) && !activas.includes(MEDIDA_RECUENTO)) {
                     activas.unshift(MEDIDA_RECUENTO);
                 }
                 let vista = motor.medidas(activas);
-                // Como `default_order` de Odoo: ordena las filas por la columna total.
+                // Orden inicial: ordena las filas por la columna total.
                 const ordenInicial = leerOrden(orden ?? this.getAttribute("orden"));
                 if (ordenInicial && activas.includes(ordenInicial[0])) {
                     vista = motor.ordenar(0, ordenInicial[0], ordenInicial[1]);
@@ -140,7 +140,7 @@ export class ElementoTablaDinamica extends ClaseBase {
 
     /**
      * Reemplaza los datos y conserva la vista: niveles, grupos abiertos,
-     * medidas, orden y filtros (como Odoo al recargar con otro filtro).
+     * medidas, orden y filtros.
      */
     async actualizar(datos) {
         if (!this.#motor) {
@@ -307,7 +307,7 @@ export class ElementoTablaDinamica extends ClaseBase {
         const chips = this.querySelector(".tdin-chips");
         chips.hidden = filtros.length === 0;
         chips.innerHTML = this.#motor ? htmlChips(filtros, this.#motor, this.#textos) : "";
-        // Como en Odoo: sin datos ni medidas no hay nada que invertir, expandir ni descargar.
+        // Sin datos ni medidas no hay nada que invertir, expandir ni descargar.
         const hayDatos = this.#hayDatos();
         for (const accion of ["invertir", "expandir", "descargar"]) {
             this.querySelector(`[data-accion="${accion}"]`).disabled = !hayDatos;
@@ -372,7 +372,7 @@ export class ElementoTablaDinamica extends ClaseBase {
         }
         const valor = objetivo.closest(".tdin-valor");
         if (valor) {
-            // Ctrl o Cmd + clic: pedir el detalle en otra ventana, como en Odoo.
+            // Ctrl o Cmd + clic: pedir el detalle en otra ventana.
             this.#emitirCelda(valor, evento.ctrlKey || evento.metaKey);
         }
     }
@@ -438,7 +438,7 @@ export class ElementoTablaDinamica extends ClaseBase {
         const hoja = celda.dataset.hoja === "true";
         const plegado = celda.dataset.plegado === "true";
         if (hoja && !plegado) {
-            // Hoja sin nivel siguiente: se elige el campo, como en Odoo.
+            // Hoja sin nivel siguiente: se elige el campo.
             const menu = this.#menus.alternar(celda, () => htmlMenuAgrupar(this.#motor.campos, this.#textos), eje === "f");
             if (menu) menu.destino = { eje, nodo };
         } else if (hoja) {

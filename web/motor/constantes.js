@@ -4,8 +4,8 @@
 export const MEDIDA_RECUENTO = "__recuento";
 
 /**
- * Maneras de agrupar una fecha: `[clave, etiqueta, grupo]`. Siguen al pivot de
- * la hoja de cálculo de Odoo traducido: el grupo 1 es la línea de tiempo (cada
+ * Maneras de agrupar una fecha: `[clave, etiqueta, grupo]`. Dos grupos:
+ * el grupo 1 es la línea de tiempo (cada
  * período con su año: `mes` = «noviembre 2026»); el grupo 2 son partes de la
  * fecha sin año, para comparar entre años (`numero_mes` = «noviembre» de todos
  * los años).
@@ -23,12 +23,12 @@ export const PERIODOS = [
     ["dia_semana", "Día de la semana", 2],
 ];
 
-/** Una fecha con hora suma la hora del día (`hora`, como `hour_number` de Odoo) y día con hora. */
+/** Una fecha con hora suma la hora del día (`hora`, sin la fecha) y día con hora. */
 export const PERIODOS_CON_HORA = [...PERIODOS, ["dia_hora", "Día y hora", 3], ["hora", "Hora", 3]];
 
 /**
  * «Mostrar valores como»: `[clave, texto, grupo]`. Una medida puede verse con
- * varios a la vez (columnas lado a lado). Odoo los tiene solo en su hoja de cálculo.
+ * varios a la vez (columnas lado a lado).
  */
 export const MODOS = [
     ["valor", "Valor", 1],
@@ -60,7 +60,7 @@ export function tipoDe(definicion) {
     return definicion?.tipo ?? "texto";
 }
 
-/** Un relacional de Odoo usado como medida cuenta distintos, como en Odoo. */
+/** Una relación usada como medida cuenta valores distintos. */
 export function esMedida(definicion) {
     const tipo = tipoDe(definicion);
     if (tipo === "numero") return true;

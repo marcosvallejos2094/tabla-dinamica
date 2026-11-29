@@ -1,8 +1,8 @@
-/** Formato de los valores de cada medida (los widgets de Odoo: moneda, porcentaje, horas). */
+/** Formato de los valores de cada medida: número, moneda, porcentaje u horas. */
 
 import { tipoDe } from "../motor/constantes.js";
 
-/** 1,5 → «01:30», como el widget `float_time` de Odoo. */
+/** 1,5 → «01:30»: horas con decimales como hh:mm. */
 export function formatearHoras(valor) {
     const signo = valor < 0 ? "-" : "";
     let horas = Math.floor(Math.abs(valor));

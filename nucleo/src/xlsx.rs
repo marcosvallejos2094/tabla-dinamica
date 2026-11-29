@@ -6,7 +6,7 @@ use std::fmt::Write;
 use crate::modelo::{CeldaEncabezado, Modo, Vista};
 
 const DECIMALES_MAXIMOS: u32 = 6;
-// Como Odoo: encabezados y títulos de fila con fondo gris; en negrita solo
+// Encabezados y títulos de fila con fondo gris; en negrita solo
 // las medidas de la columna total y los valores de los totales.
 const ESTILO_ENCABEZADO: u32 = 1;
 const ESTILO_ENCABEZADO_NEGRITA: u32 = 2;

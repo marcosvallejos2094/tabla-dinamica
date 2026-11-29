@@ -248,7 +248,7 @@ export default {
         aviso: "Attribution notice",
         autor: "Created by <b>Marcos Vallejos</b>.",
         licencia: "Open source under the Apache 2.0 license: use it, change it and share it, also in commercial projects, always crediting the author.",
-        hecho: "Coded in Paraguay, fueled by chipa and tereré.",
+        hecho: "Coded in Paraguay.",
         bandera: "Flag of Paraguay",
     },
     demo: {

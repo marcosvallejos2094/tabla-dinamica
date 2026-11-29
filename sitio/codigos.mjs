@@ -158,7 +158,7 @@ writeFileSync("ventas.xlsx", motor.xlsx("Ventas"));`,
   estado:   { tipo: "seleccion", opciones: [["borrador", "Borrador"], ["hecho", "Hecho"]] },
   etiquetas:{ tipo: "etiquetas" },                           // lista de valores
   fecha:    { tipo: "fecha" },                               // "2026-11-28"
-  momento:  { tipo: "fechahora" },                           // ISO o UTC de Odoo
+  momento:  { tipo: "fechahora" },                           // ISO, o UTC sin zona
   total:    { tipo: "numero", decimales: 0, formato: "moneda", moneda: "PYG" },
 };`,
 };

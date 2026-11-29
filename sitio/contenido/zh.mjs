@@ -248,7 +248,7 @@ export default {
         aviso: "署名声明",
         autor: "作者 <b>Marcos Vallejos</b>。",
         licencia: "开源，Apache 2.0 许可证：可使用、修改和分享，包括商业项目，但须注明作者。",
-        hecho: "在巴拉圭编写，靠 chipa 和 tereré 撑起来。",
+        hecho: "在巴拉圭编写。",
         bandera: "巴拉圭国旗",
     },
     demo: {

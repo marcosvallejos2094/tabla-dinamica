@@ -1,4 +1,4 @@
-// Tipos de campo con el comportamiento de Odoo: relaciones por id, booleanos,
+// Tipos de campo de un sistema de gestión: relaciones por id, booleanos,
 // selección, varios valores, recuento distinto, fecha y hora, monedas.
 
 import assert from "node:assert/strict";
@@ -9,7 +9,7 @@ import { MEDIDA_RECUENTO, MotorTabla } from "../dist/tabla_dinamica.js";
 const titulos = (vista) => vista.filas.map((f) => f.titulo);
 const valores = (vista, columna = 0) => vista.filas.map((f) => f.valores[columna]);
 
-test("relación: agrupa por id y numera homónimos como Odoo", async () => {
+test("relación: agrupa por id y numera homónimos", async () => {
     const datos = [
         { cliente: [7, "Juan Pérez"], monto: 10 },
         { cliente: [3, "Juan Pérez"], monto: 20 },
@@ -106,7 +106,7 @@ test("recuento distinto: relacional como medida, igual que count_distinct", asyn
     assert.deepEqual(valores(vista, 1), [5, 3, 2]);
 });
 
-test("fecha y hora: UTC de Odoo pasado a la zona pedida, agrupado por hora y día", async () => {
+test("fecha y hora: UTC pasado a la zona pedida, agrupado por hora y día", async () => {
     const datos = [
         // 2026-11-28 02:30 UTC = 27-nov 23:30 en Asunción (UTC−3).
         { momento: "2026-11-28 02:30:00" },
@@ -133,7 +133,7 @@ test("fecha y hora: UTC de Odoo pasado a la zona pedida, agrupado por hora y dí
         { campo: "momento", etiqueta: "28 nov 2026 09:00", granularidad: "dia_hora", desde: "2026-11-28T09:00", antes: "2026-11-28T10:00" },
     ]);
 
-    // «Hora» es la hora del día, sin fecha, como `hour_number` de Odoo.
+    // «Hora» es la hora del día, sin fecha.
     vista = motor.filas(["momento:hora"]);
     assert.deepEqual(titulos(vista), ["Total", "09:00", "23:00", "Ninguno"]);
     const lasNueve = vista.filas.find((f) => f.titulo === "09:00");

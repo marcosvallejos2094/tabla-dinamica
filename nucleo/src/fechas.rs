@@ -3,7 +3,7 @@
 //! Se trabaja con días enteros (o minutos de reloj local) y no con marcas de
 //! tiempo para que el agrupamiento no dependa de la zona horaria.
 //!
-//! Hay dos maneras de agrupar, como en el pivot de la hoja de cálculo de Odoo:
+//! Hay dos maneras de agrupar una fecha:
 //! - **Línea de tiempo**: el período lleva su año (`mes` = «noviembre 2026»).
 //! - **Parte de la fecha**: sin año, para comparar entre años
 //!   (`numero_mes` = «noviembre» de todos los años; `hora` = 14:00 de todos los días).
@@ -17,8 +17,8 @@ pub const DIA_NULO: i32 = i32::MIN;
 pub const MINUTO_NULO: i32 = i32::MIN;
 const MINUTOS_POR_DIA: i64 = 1440;
 
-/// Cómo se agrupa una fecha. Los nombres de texto siguen a Odoo traducido:
-/// `mes` es el `month` de Odoo («Mes y año») y `numero_mes` su `month_number` («Mes»).
+/// Cómo se agrupa una fecha: `mes` es «Mes y año» (línea de tiempo) y
+/// `numero_mes` es «Mes» (el mismo mes de todos los años).
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Granularidad {
     // Línea de tiempo.
@@ -339,7 +339,7 @@ mod pruebas {
         let (desde, antes) = rango_minutos(dia_hora, Granularidad::DiaHora).unwrap();
         assert_eq!((iso_minutos(desde), iso_minutos(antes)), ("2026-11-28T14:00".into(), "2026-11-28T15:00".into()));
 
-        // La hora del día junta las 14 de todos los días, como `hour_number` de Odoo.
+        // La hora del día junta las 14 de todos los días, sin importar la fecha.
         let otro_dia = (dias_desde_civil(2025, 3, 2) * 1440 + 14 * 60 + 5) as i32;
         assert_eq!(clave_minutos(minutos, Granularidad::Hora), 14);
         assert_eq!(clave_minutos(otro_dia, Granularidad::Hora), 14);

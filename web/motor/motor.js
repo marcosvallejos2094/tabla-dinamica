@@ -265,7 +265,7 @@ export class MotorTabla {
                 if (codigo >= 0) codigos.push(codigo);
             }
             if (filtro.incluirVacio) codigos.push("n");
-            // Sin ningún valor conocido, la condición no deja pasar nada (como en Odoo).
+            // Sin ningún valor conocido, la condición no deja pasar nada.
             return `${filtro.campo}|valores|${codigos.join(",")}`;
         }
         let desde = filtro.desde;
@@ -305,7 +305,7 @@ export class MotorTabla {
     }
 
     /**
-     * Estado para guardar y restaurar (como un favorito de Odoo): niveles,
+     * Estado para guardar y restaurar (una vista favorita): niveles,
      * grupos abiertos, medidas, orden y filtros.
      */
     estado() {

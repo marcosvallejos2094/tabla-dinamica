@@ -1,5 +1,5 @@
 //! Filtros: condiciones por valores o por rango, y la reconstrucción de los
-//! ejes conservando lo abierto (el `_pruneTree` de Odoo).
+//! ejes conservando lo abierto.
 
 use std::collections::HashSet;
 

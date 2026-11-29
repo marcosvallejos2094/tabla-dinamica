@@ -57,7 +57,7 @@ const RAIZ: usize = 0;
 enum MedidaActiva {
     Recuento,
     Campo(usize),
-    /// Cantidad de valores distintos de una dimensión (el `count_distinct` de Odoo).
+    /// Cantidad de valores distintos de una dimensión (recuento de distintos).
     Distintos(usize),
 }
 

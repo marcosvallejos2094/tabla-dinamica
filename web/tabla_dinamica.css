@@ -3,7 +3,7 @@
  *
  * Pensado para integrarse en el proyecto que lo use, no para imponerse:
  * - Hereda la fuente y escala con el tamaño de letra de la página.
- * - Si la página usa Bootstrap (y Odoo lo usa), toma sus colores, bordes y radios.
+ * - Si la página usa Bootstrap, toma sus colores, bordes y radios.
  * - Todo se ajusta con variables --tdin-* (lista completa en el README).
  * - Sin !important: cualquier estilo del proyecto lo puede pisar.
  *

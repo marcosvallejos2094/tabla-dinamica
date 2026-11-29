@@ -4,7 +4,7 @@ Tabla dinámica (pivot) para cualquier página web, **sin dependencias**.
 El cálculo lo hace un núcleo en Rust compilado a WebAssembly que viaja dentro
 del mismo archivo JS: no hay que configurar el empaquetador ni servir un `.wasm`.
 
-- Agrupa filas y columnas por niveles; abrir y cerrar cada grupo, como el pivot de Odoo.
+- Agrupa filas y columnas por niveles; abrir y cerrar cada grupo con un clic.
 - Relaciones por id (homónimos numerados «(2)»), booleanos, selección y campos de varios valores.
 - Fechas por año, trimestre, mes, semana ISO o día; fecha y hora también por hora, en la zona horaria que se pida.
 - Medidas: suma, promedio, mínimo, máximo, recuento y recuento de distintos.
@@ -62,10 +62,10 @@ deno add npm:tabla-dinamica
 | `seleccion` | agrupar con etiqueta y orden de cada opción | `opciones: [[valor, etiqueta], …]` |
 | `etiquetas` | varios valores por registro (many2many) | `etiqueta`, `medida` |
 | `fecha` | agrupar por período (ver abajo) | `etiqueta` |
-| `fechahora` | además `:hora` y `:dia_hora`; texto sin zona = UTC (como Odoo) | `utc` |
+| `fechahora` | además `:hora` y `:dia_hora`; texto sin zona = UTC | `utc` |
 | `numero` | medir | `agregador` (`suma`, `promedio`, `minimo`, `maximo`), `decimales`, `formato` (`moneda`, `porcentaje`, `horas`), `moneda`, `campoMoneda` + `tasas` |
 
-Períodos de fecha (`campo:periodo`), con los nombres de Odoo traducidos:
+Períodos de fecha (`campo:periodo`):
 
 | Línea de tiempo (con año) | Partes de la fecha (sin año, para comparar entre años) |
 |---|---|
@@ -85,7 +85,7 @@ vacío, salvo en `booleano`.
 La tabla no impone su aspecto:
 
 - **Hereda la fuente** de la página y su tamaño es relativo (`0.875em`).
-- **Con Bootstrap** en la página (Odoo también lo usa), toma solas sus
+- **Con Bootstrap** en la página, toma solas sus
   variables: `--bs-primary`, `--bs-body-bg`, `--bs-border-color`, `--bs-border-radius`…
 - **Modo oscuro del proyecto**: en automático sigue a `.dark`, `[data-theme="dark"]`,
   `[data-bs-theme="dark"]` o `[data-color-scheme="dark"]` (y sus versiones claras);

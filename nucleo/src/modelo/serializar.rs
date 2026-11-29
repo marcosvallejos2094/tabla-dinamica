@@ -6,7 +6,7 @@ use super::*;
 
 impl Tabla {
     /// Condiciones que definen una celda, para que la aplicación filtre sus
-    /// propios registros (el equivalente al dominio de Odoo al tocar una celda).
+    /// propios registros (lo que abre el detalle al tocar una celda).
     pub fn filtro(&self, fila: usize, columna: usize) -> Result<String, String> {
         Self::validar_nodo(&self.filas, fila)?;
         Self::validar_nodo(&self.columnas, columna)?;

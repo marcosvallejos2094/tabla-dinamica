@@ -155,7 +155,7 @@ impl Activos {
 }
 
 /// Deja cerrado en `nuevo` lo que estaba cerrado en `viejo`, y cerrados los
-/// grupos que no existían: el `_pruneTree` de Odoo, comparando por clave.
+/// grupos que no existían, comparando por clave.
 pub(super) fn podar_como(nuevo: &mut Arbol, nodo_nuevo: usize, viejo: &Arbol, nodo_viejo: usize) {
     if viejo.nodos[nodo_viejo].hijos.is_empty() {
         nuevo.nodos[nodo_nuevo].hijos.clear();

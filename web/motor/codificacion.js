@@ -1,6 +1,6 @@
 /**
  * Lleva los datos de entrada a los arreglos que entiende el núcleo:
- * categorías por diccionario (con el orden y las etiquetas de Odoo) y números.
+ * categorías por diccionario (con su orden y sus etiquetas) y números.
  */
 
 import { CODIGO_NULO, tipoDe } from "./constantes.js";
@@ -8,7 +8,7 @@ import { CODIGO_NULO, tipoDe } from "./constantes.js";
 
 /**
  * Lleva un valor de categoría a `{ clave, etiqueta, original, orden }`, o null
- * si está vacío. Acepta texto, número, `[id, nombre]` (como lo entrega Odoo)
+ * si está vacío. Acepta texto, número, `[id, nombre]` (como lo entrega un ERP)
  * y `{ id, etiqueta }` (también `nombre`, `name` o `display_name`).
  */
 function normalizarCategoria(valor, tipo, opciones, booleanos) {
@@ -17,7 +17,7 @@ function normalizarCategoria(valor, tipo, opciones, booleanos) {
         const si = Boolean(valor);
         return { clave: si ? "s" : "n", etiqueta: si ? booleanos.si : booleanos.no, original: si, orden: si ? 1 : 0 };
     }
-    // En Odoo, false es «vacío» en todo lo que no sea booleano.
+    // false es «vacío» en todo lo que no sea booleano (así lo entregan los ERP).
     if (valor === false || valor === "") return null;
     if (Array.isArray(valor) && valor.length === 2) {
         return { clave: `i:${valor[0]}`, etiqueta: String(valor[1] ?? valor[0]), original: valor[0] };
@@ -39,8 +39,8 @@ function normalizarCategoria(valor, tipo, opciones, booleanos) {
 }
 
 /**
- * Codifica un campo de categoría por diccionario. Ordena los grupos como
- * Odoo: booleanos No/Sí, selección en el orden de sus opciones y lo demás
+ * Codifica un campo de categoría por diccionario. Ordena los grupos así:
+ * booleanos No/Sí, selección en el orden de sus opciones y lo demás
  * alfabético; dos registros distintos con el mismo nombre se numeran «(2)».
  */
 export function codificarCategoria(datos, nombre, definicion, booleanos = { si: "Sí", no: "No" }, idioma = "es") {
@@ -118,7 +118,7 @@ export function leerNumeros(datos, nombre, definicion) {
         const valor = datos[i][nombre];
         let numero = valor === null || valor === undefined || valor === false || valor === "" ? NaN : Number(valor);
         if (campoMoneda && !Number.isNaN(numero)) {
-            // Conversión a una sola moneda, como el `sum_currency` de Odoo.
+            // Conversión a una sola moneda con la tasa de cada registro.
             let moneda = datos[i][campoMoneda];
             if (Array.isArray(moneda)) moneda = moneda[1];
             else if (moneda && typeof moneda === "object") moneda = moneda.nombre ?? moneda.name ?? moneda.id;

@@ -248,7 +248,7 @@ export default {
         aviso: "Aviso de autoría",
         autor: "Creada por <b>Marcos Vallejos</b>.",
         licencia: "Código abierto con licencia Apache 2.0: usala, cambiala y compartila, también en proyectos comerciales, siempre mencionando al autor.",
-        hecho: "Programada en Paraguay, a pura chipa y tereré.",
+        hecho: "Programada en Paraguay.",
         bandera: "Bandera de Paraguay",
     },
     demo: {

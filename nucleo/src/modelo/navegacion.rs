@@ -112,7 +112,7 @@ impl Tabla {
     }
 
     /// Ordena las filas por una columna de medida. Sin `sentido`, cada llamada
-    /// alterna (como el clic en Odoo); con `sentido` queda fijo (`default_order`).
+    /// alterna con cada clic; con `sentido` queda fijo (orden inicial).
     pub fn ordenar(
         &mut self,
         nodo_columna: usize,

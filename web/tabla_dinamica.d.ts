@@ -11,8 +11,8 @@ export const PERIODOS: ReadonlyArray<readonly [Periodo, string, 1 | 2]>;
 export const PERIODOS_CON_HORA: ReadonlyArray<readonly [Periodo, string, 1 | 2 | 3]>;
 
 /**
- * Como en Odoo: `mes` es «Mes y año» (`month`) y `numero_mes` es «Mes»
- * (`month_number`, el mismo mes de todos los años). Igual con trimestre y semana.
+ * `mes` es «Mes y año» y `numero_mes` es «Mes»
+ * (el mismo mes de todos los años). Igual con trimestre y semana.
  */
 export type Periodo =
     | "anio" | "trimestre" | "mes" | "semana" | "dia" | "dia_hora"
@@ -80,7 +80,7 @@ export type DefinicionCampo =
     | (CampoCategoria & { tipo: "etiquetas" })
     | (CampoBase & { tipo: "fecha" })
     /**
-     * Fecha y hora. Un texto sin zona se toma como UTC (como lo entrega Odoo);
+     * Fecha y hora. Un texto sin zona se toma como UTC (como lo entregan muchos ERP);
      * con `utc: false`, como hora local ya hecha.
      */
     | (CampoBase & { tipo: "fechahora"; utc?: boolean })
@@ -185,7 +185,7 @@ export interface EstadoEje {
     abiertos: string[][];
 }
 
-/** Lo que guarda un favorito de Odoo, y además los grupos abiertos. */
+/** Una vista guardada: niveles, medidas, orden, filtros y grupos abiertos. */
 export interface EstadoTabla {
     filas: EstadoEje;
     columnas: EstadoEje;

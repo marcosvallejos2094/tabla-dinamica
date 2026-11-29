@@ -148,7 +148,7 @@ function etiquetaMedida(campos, nombre, t) {
 }
 
 /**
- * Menú de medidas: alfabético, con «Recuento» al final, como en Odoo. Debajo,
+ * Menú de medidas: alfabético, con «Recuento» al final. Debajo,
  * «Mostrar como» con un submenú por cada medida activa (`activas`, en orden).
  */
 export function htmlMenuMedidas(campos, activas, idioma, t) {
@@ -186,7 +186,7 @@ export function htmlSubmenuModos(nombre, claves, t) {
 }
 
 /**
- * Campos para agrupar una hoja. Como en Odoo, cada fecha es un solo ítem que
+ * Campos para agrupar una hoja. Cada fecha es un solo ítem que
  * abre un submenú con sus períodos, en vez de una lista plana.
  */
 export function htmlMenuAgrupar(campos, t) {
