@@ -1,5 +1,4 @@
-// Páginas aparte de la principal: la galería de ejemplos, una página por
-// escenario y el editor. Comparten cabecera, pie, idiomas y temas con la
+// Páginas aparte de la principal: una demo por escenario y el editor. Comparten cabecera, pie, idiomas y temas con la
 // principal; los textos salen de `casos` y `editor` en sitio/contenido/.
 
 import { CASOS } from "./recursos/casos_datos.js";
@@ -173,23 +172,6 @@ function idiomaDeTabla(c) {
 }
 
 const formatoCantidad = (n, locale) => n.toLocaleString(locale);
-
-/** «/ejemplos/» no tiene lista: lleva directo a la primera demo. */
-export function paginaGaleria(c) {
-    const primera = CASOS[0].id;
-    return `<!doctype html>
-<html lang="${c.html_lang}">
-<head>
-<meta charset="utf-8">
-<title>${escapar(c.casos.titulo)} — tabla-dinamica</title>
-<meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0; url=${primera}.html">
-<link rel="canonical" href="${primera}.html">
-</head>
-<body><a href="${primera}.html">${escapar(c.casos.items[primera].titulo)}</a></body>
-</html>
-`;
-}
 
 /**
  * Un escenario como lo vería el usuario dentro de su sistema: un encabezado

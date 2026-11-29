@@ -1,111 +1,12 @@
-/* Páginas aparte: galería de ejemplos, cada escenario y el editor. Toman los
-   tokens de base.css; sin tarjetas: filas con línea fina, como el resto del sitio. */
+/* Páginas aparte de la principal (hoy, el editor). Toman los tokens de base.css. */
 
 .pagina-aparte {
     padding: 0 1.5rem 6rem;
 }
 
-.pagina-angosta,
-.pagina-ancha {
-    margin: 0 auto;
-}
-
-.pagina-angosta {
-    max-width: 52rem;
-}
-
-.pagina-ancha {
-    max-width: var(--ancho);
-}
-
-.pagina-encabezado {
-    padding: 3.5rem 0 1.5rem;
-}
-
-.pagina-encabezado h1 {
-    margin: 0 0 0.6rem;
-    font-size: clamp(2rem, 4vw, 2.75rem);
-    font-weight: 750;
-    letter-spacing: -0.03em;
-    line-height: 1.08;
-}
-
-.pagina-encabezado .bajada {
-    margin: 0;
-}
-
 .nav-principal a[aria-current="page"] {
     color: var(--texto);
     font-weight: 600;
-}
-
-/* --- Galería ---------------------------------------------------------------------------- */
-
-.lista-casos {
-    margin: 0;
-    padding: 0;
-    border-top: 1px solid var(--borde);
-    list-style: none;
-}
-
-.lista-casos li {
-    max-width: none;
-    border-bottom: 1px solid var(--borde);
-}
-
-.lista-casos a {
-    display: grid;
-    grid-template-columns: 12rem minmax(0, 1fr) auto;
-    gap: 0.25rem 1.5rem;
-    align-items: baseline;
-    padding: 1.25rem 0.5rem;
-    color: var(--texto);
-    transition: background-color 120ms ease-out;
-}
-
-.lista-casos a:hover {
-    background: var(--fondo-suave);
-    text-decoration: none;
-}
-
-.caso-sector {
-    grid-row: span 2;
-    color: var(--texto-suave);
-    font-size: 0.8125rem;
-}
-
-.caso-titulo {
-    font-size: 1.125rem;
-    font-weight: 650;
-    letter-spacing: -0.01em;
-}
-
-.caso-resumen {
-    grid-column: 2;
-    color: var(--texto-suave);
-    font-size: 0.9375rem;
-}
-
-.caso-registros {
-    grid-row: 1;
-    grid-column: 3;
-    color: var(--texto-suave);
-    font-size: 0.8125rem;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-}
-
-@media (max-width: 40rem) {
-    .lista-casos a {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .caso-sector,
-    .caso-resumen,
-    .caso-registros {
-        grid-row: auto;
-        grid-column: auto;
-    }
 }
 
 /* --- Editor ------------------------------------------------------------------------------ */

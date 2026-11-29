@@ -5,7 +5,7 @@
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 
 import { IDIOMAS, pagina } from "../sitio/plantilla.mjs";
-import { paginaCaso, paginaEditor, paginaGaleria } from "../sitio/paginas.mjs";
+import { paginaCaso, paginaEditor } from "../sitio/paginas.mjs";
 import { CASOS } from "../sitio/recursos/casos_datos.js";
 import { versionesDelChangelog } from "../sitio/partes.mjs";
 
@@ -37,7 +37,6 @@ for (const idioma of IDIOMAS) {
     // Ejemplos en casos reales y el editor, en la carpeta del idioma.
     mkdirSync(ruta(`docs/${idioma.carpeta}ejemplos/`), { recursive: true });
     mkdirSync(ruta(`docs/${idioma.carpeta}editor/`), { recursive: true });
-    writeFileSync(ruta(`docs/${idioma.carpeta}ejemplos/index.html`), paginaGaleria(contenido));
     for (const caso of CASOS) {
         writeFileSync(ruta(`docs/${idioma.carpeta}ejemplos/${caso.id}.html`), paginaCaso(contenido, idioma, IDIOMAS, version, caso, versiones));
     }
