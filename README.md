@@ -245,11 +245,11 @@ agregarIdioma("fr", { medidas: "Mesures", si: "Oui", nucleo: { total: "Total", n
 Lo que falte de un idioma nuevo se toma del español. Con la opción `textos` de
 `cargar()` se pisan textos sueltos.
 
-## Autor y café
+## Autor y donaciones
 
 Creada por **Marcos Vallejos**, desde Paraguay. Si te ahorró tiempo y querés
-invitarle un café, podés transferir al alias de Paraguay (SIPAP)
-**vallejosmarcos.py@gmail.com**.
+apoyar que siga creciendo, podés hacer una donación por transferencia al alias
+de Paraguay (SIPAP) **vallejosmarcos.py@gmail.com**.
 
 ## Licencia
 

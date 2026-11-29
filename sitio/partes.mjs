@@ -28,7 +28,8 @@ export function instalador(t) {
 
 /** «Funciona con» y los íconos de cada framework, debajo del título. */
 export function funcionaCon(etiqueta) {
-    const iconos = FRAMEWORKS_ICONOS.map(([nombre, svg]) => `<li title="${escapar(nombre)}">${svg}<span>${escapar(nombre)}</span></li>`).join("");
+    // Solo los íconos, en un renglón; el nombre queda para el lector de pantalla y el mouse.
+    const iconos = FRAMEWORKS_ICONOS.map(([nombre, svg]) => `<li title="${escapar(nombre)}">${svg}<span class="oculto">${escapar(nombre)}</span></li>`).join("");
     return `<div class="funciona-con"><p>${escapar(etiqueta)}</p><ul>${iconos}</ul></div>`;
 }
 
@@ -41,6 +42,10 @@ export function comparacion(k) {
             <section id="comparacion">
                 <h2>${escapar(k.titulo)}</h2>
                 <p class="bajada">${escapar(k.bajada)}</p>
+                <h3>${escapar(k.virtudes_titulo)}</h3>
+                <ul class="virtudes">
+                    ${k.virtudes.map(([titulo, texto]) => `<li><strong>${escapar(titulo)}</strong><span>${escapar(texto)}</span></li>`).join("\n                    ")}
+                </ul>
                 <div class="comparacion-marco"><table class="comparacion"><thead><tr>${encabezado}</tr></thead><tbody>${filas}</tbody></table></div>
                 <p class="texto-suave nota-chica">${escapar(k.nota)}</p>
             </section>`;
