@@ -20,7 +20,7 @@ export const CASOS = [
     {
         id: "ventas",
         registros: 60000,
-        atributos: { filas: "sucursal", columnas: "fecha:anio", medidas: "total,total:pct_total" },
+        atributos: { filas: "sucursal", columnas: "fecha:anio,fecha:numero_mes", medidas: "total,total:pct_total" },
         campos: (e, v) => ({
             sucursal: { etiqueta: e.sucursal },
             canal: { etiqueta: e.canal },
@@ -52,7 +52,7 @@ export const CASOS = [
     {
         id: "inventario",
         registros: 6000,
-        atributos: { filas: "deposito,categoria", columnas: "bajo_minimo", medidas: "valor" },
+        atributos: { filas: "deposito,categoria", columnas: "bajo_minimo,proveedor", medidas: "valor" },
         campos: (e, v) => ({
             deposito: { etiqueta: e.deposito },
             categoria: { etiqueta: e.categoria },
@@ -84,7 +84,7 @@ export const CASOS = [
     {
         id: "asistencia",
         registros: 24000,
-        atributos: { filas: "area", columnas: "entrada:dia_semana", medidas: "horas" },
+        atributos: { filas: "area", columnas: "entrada:mes,entrada:dia_semana", medidas: "horas" },
         campos: (e) => ({
             area: { etiqueta: e.area },
             empleado: { tipo: "relacion", etiqueta: e.empleado },
@@ -128,7 +128,7 @@ export const CASOS = [
     {
         id: "gastos",
         registros: 25000,
-        atributos: { filas: "centro", columnas: "fecha:trimestre", medidas: "monto,monto:var_columna" },
+        atributos: { filas: "centro", columnas: "fecha:anio,fecha:trimestre", medidas: "monto,monto:var_columna" },
         campos: (e, v) => ({
             centro: { etiqueta: e.centro },
             cuenta: { etiqueta: e.cuenta },
@@ -160,7 +160,7 @@ export const CASOS = [
     {
         id: "delivery",
         registros: 80000,
-        atributos: { filas: "zona", columnas: "pedido:hora", medidas: "minutos" },
+        atributos: { filas: "zona", columnas: "canal,pedido:hora", medidas: "minutos" },
         campos: (e, v) => ({
             zona: { etiqueta: e.zona },
             canal: { etiqueta: e.canal },
@@ -194,7 +194,7 @@ export const CASOS = [
     {
         id: "soporte",
         registros: 15000,
-        atributos: { filas: "etiquetas", columnas: "prioridad", medidas: "__recuento,horas" },
+        atributos: { filas: "etiquetas", columnas: "prioridad,estado", medidas: "__recuento,horas" },
         campos: (e, v) => ({
             prioridad: { tipo: "seleccion", etiqueta: e.prioridad, opciones: v.prioridades },
             estado: { tipo: "seleccion", etiqueta: e.estado, opciones: v.estados },
