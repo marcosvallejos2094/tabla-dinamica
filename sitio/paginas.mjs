@@ -3,6 +3,8 @@
 // sitio/contenido/.
 
 import { CASOS } from "./recursos/casos_datos.js";
+import { ICONOS } from "../web/componente/utilidades.js";
+import { textosPara } from "../web/idiomas.js";
 import { ICONO_GITHUB, LOGO, REPO, SITIO } from "./iconos.mjs";
 import { cafeFlotante, escapar, pie, selectorVersion } from "./partes.mjs";
 
@@ -175,6 +177,45 @@ function idiomaDeTabla(c) {
 const formatoCantidad = (n, locale) => n.toLocaleString(locale);
 
 /**
+ * Guía lateral de las demos: qué herramientas tiene la tabla y cómo se usan.
+ * Los nombres de los botones salen del paquete de idioma de la librería
+ * (`tabla`), así dicen exactamente lo mismo que la barra de la tabla.
+ */
+function guiaHerramientas(g, tabla, a) {
+    const icono = (svg) => `<span class="guia-icono" aria-hidden="true">${svg}</span>`;
+    const item = (marca, nombre, texto) =>
+        `<li>${marca}<div><b>${escapar(nombre)}</b><p>${escapar(texto)}</p></div></li>`;
+    const barra = [
+        item(`<span class="guia-icono guia-texto" aria-hidden="true">${ICONOS.flecha}</span>`, tabla.medidas, g.medidas),
+        item(icono(ICONOS.filtro), tabla.filtros, g.filtros),
+        item(icono(ICONOS.invertir), tabla.invertir, g.invertir),
+        item(icono(ICONOS.expandir), tabla.expandir, g.expandir),
+        item(icono(ICONOS.descargar), tabla.descargar, g.descargar),
+    ].join("");
+    const enTabla = [
+        item(`<span class="guia-icono" aria-hidden="true">${ICONOS.mas}</span>`, ...g.grupos),
+        item(icono(ICONOS.submenu), ...g.nivel),
+        item(icono(ICONOS.flecha), ...g.ordenar),
+        item(`<span class="guia-icono guia-numero" aria-hidden="true">123</span>`, ...g.celda),
+        item(`<span class="guia-icono guia-numero" aria-hidden="true">Esc</span>`, ...g.teclado),
+    ].join("");
+    return `<aside class="app-guia" id="app-guia" aria-labelledby="guia-titulo">
+        <div class="guia-cabecera">
+            <h2 id="guia-titulo">${escapar(g.titulo)}</h2>
+            <button type="button" class="guia-cerrar" data-alternar-guia aria-label="${escapar(g.cerrar)}" title="${escapar(g.cerrar)}">${ICONOS.cerrar}</button>
+        </div>
+        <h3>${escapar(g.barra)}</h3>
+        <ul class="guia-lista">${barra}</ul>
+        <h3>${escapar(g.tabla)}</h3>
+        <ul class="guia-lista">${enTabla}</ul>
+        <div class="guia-pie">
+            <button type="button" class="boton" data-explicar="ganas">${escapar(a.que_ganas)}</button>
+            <button type="button" class="boton" data-explicar="codigo">${escapar(a.ver_codigo)}</button>
+        </div>
+    </aside>`;
+}
+
+/**
  * Un escenario como lo vería el usuario dentro de su sistema: un encabezado
  * simple y la tabla a todo el ancho y alto de la pantalla. «Qué se gana» y el
  * código se abren en un panel, sin tapar la aplicación.
@@ -189,6 +230,9 @@ export function paginaCaso(c, idioma, idiomas, version, caso, versiones = []) {
     const ejemplos = CASOS.map((otro) =>
         `<a href="${otro.id}.html"${otro.id === caso.id ? ' aria-current="page"' : ""}>${escapar(k.items[otro.id].app.menu[1])}</a>`).join("");
     const ui = c.ui;
+    const opcionesIdioma = idiomas.map((i) =>
+        `<option value="${raiz}${i.carpeta}ejemplos/${caso.id}.html"${i.codigo === idioma.codigo ? " selected" : ""}>${i.nombre}</option>`).join("");
+    const guia = guiaHerramientas(k.guia, textosPara(c.codigo), a);
     const textosApp = { ui: c.ui, locale: c.locale, caso: { id: caso.id, campos: t.campos, valores: t.valores } };
     return `<!doctype html>
 <html lang="${c.html_lang}">
@@ -199,10 +243,15 @@ ${cabeza({
 <body class="cuerpo-app">
     <header class="app-cabecera">
         <a class="app-marca" href="../index.html" title="tabla-dinamica">${LOGO}<span class="oculto">tabla-dinamica</span></a>
+        <button type="button" class="app-guia-boton" data-alternar-guia aria-controls="app-guia" aria-expanded="true">${escapar(k.guia.boton)}</button>
         <nav class="app-secciones" aria-label="${escapar(k.titulo)}">${ejemplos}</nav>
         <div class="app-ejemplo">
             <button type="button" data-explicar="ganas">${escapar(a.que_ganas)}</button>
             <button type="button" data-explicar="codigo">${escapar(a.ver_codigo)}</button>
+            <label class="selector-idioma">
+                <span class="oculto">${escapar(ui.idioma)}</span>
+                <select data-selector-idioma>${opcionesIdioma}</select>
+            </label>
             <div class="selector-tema" role="group" aria-label="${escapar(ui.tema)}">
                 <button type="button" data-tema="auto">${escapar(ui.tema_auto)}</button>
                 <button type="button" data-tema="light">${escapar(ui.tema_claro)}</button>
@@ -210,6 +259,8 @@ ${cabeza({
             </div>
         </div>
     </header>
+    <div class="app-cuerpo">
+    ${guia}
     <main class="app-contenido" id="contenido">
         <div class="app-titulo">
             <h1>${escapar(t.titulo)}</h1>
@@ -217,6 +268,7 @@ ${cabeza({
         </div>
         <tabla-dinamica data-caso="${caso.id}"${atributosHtml(atributosCaso(caso, idiomaTabla))} abreviar></tabla-dinamica>
     </main>
+    </div>
 
     <dialog class="explicacion" aria-labelledby="explicacion-titulo">
         <div class="explicacion-cabecera">
