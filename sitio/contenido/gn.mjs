@@ -231,7 +231,7 @@ export default {
         menos: "Sa'ive iporãve",
         solo_tabla: "ohai tabla añónte, interfaz'ỹre",
         con_interfaz: "interfaz ndive ojeity hag̃ua campo",
-        nota: "Ojeha'ãmbáva {fecha}-pe peteĩ notebook {cpu} ha {navegador} ndive: 5 jeha'ã mbytegua, peteĩ pestaña pyahúpe, mba'ekuaarã oĩ guive memoria-pe tabla ojehai peve. Oñemoambue equipo rupive. Ojejoguaha librería código abierto añónte, peteĩteĩ versión ndive. Marca kuéra ijára mba'e.",
+        nota: "Ojeha'ãmbáva {fecha}-pe peteĩ notebook {cpu} ha {navegador} ndive: {corridas} jeha'ã mbytegua, peteĩ pestaña pyahúpe, mba'ekuaarã oĩ guive memoria-pe tabla ojehai peve. Oñemoambue equipo rupive. Ojejoguaha librería código abierto añónte, peteĩteĩ versión ndive. Marca kuéra ijára mba'e.",
         como: "Mba'éichapa ojeha'ãmbáva ha mba'éichapa ojejapo jey",
     },
     comparacion: {

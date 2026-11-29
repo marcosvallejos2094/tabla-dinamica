@@ -207,6 +207,16 @@ export class MotorTabla {
     readonly textos: TextosIdioma;
     readonly campos: Record<string, DefinicionCampo>;
     tabla(): Vista;
+    /**
+     * Filas, columnas, medidas y orden inicial con un solo cálculo (lo mismo que
+     * llamar a `filas`, `columnas`, `medidas` y `ordenar(0, …)` seguidos).
+     */
+    configurar(configuracion?: {
+        filas?: string[];
+        columnas?: string[];
+        medidas?: string[];
+        orden?: [medida: string, sentido?: "asc" | "desc"];
+    }): Vista;
     filas(niveles?: string[]): Vista;
     columnas(niveles?: string[]): Vista;
     medidas(nombres?: string[]): Vista;

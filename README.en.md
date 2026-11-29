@@ -41,7 +41,7 @@ Docs in [English](https://marcosvallejos2094.github.io/tabla-dinamica/en/) · [E
 
 - **Truly free and open.** Apache 2.0 with everything included: no paid tier and no data limit.
 - **Zero dependencies.** A single ≈ 136 KB compressed package with the core inside. No bundler setup, no `.wasm` file to serve.
-- **Fast and private.** Every level is computed in a single pass: 100,000 records on two axes, computed and rendered, in about 130 ms on an ordinary laptop (Core i5), and the data never leaves the browser.
+- **Fast and private.** Every level is computed in a single pass: 100,000 records on two axes, computed and rendered, in about 70 ms on an ordinary laptop (Core i5), and the data never leaves the browser.
 - **Built for business-system data.** Relations by id that keep namesakes apart, selections with their order, multi-value tags and currencies with their rate.
 - **Dates the way analysts think.** Timeline (year, quarter, month, week, day) and parts to compare across years: month, weekday and hour of day.
 - **Show values as.** Percentages, running total, ranking, difference and change vs the previous period, side by side in the same table.
@@ -52,14 +52,14 @@ Docs in [English](https://marcosvallejos2094.github.io/tabla-dinamica/en/) · [E
 
 The same table (branch and category by year, summing sales) built with each
 open-source library and measured in real Chrome. Time from data in memory to the
-table drawn; median of 5 runs.
+table drawn; median of 7 runs.
 
 | Library | Size (gzip) | 10,000 records | 100,000 | 500,000 |
 |---|---:|---:|---:|---:|
-| **tabla-dinamica** | 136 KB | 56 ms | 133 ms | 503 ms |
-| PivotTable.js (draws the table only) | 40.3 KB | 23 ms | 59 ms | 227 ms |
-| PivotTable.js (with its UI) | 108 KB | 65 ms | 144 ms | 468 ms |
-| Perspective | 4,738 KB | 429 ms | 766 ms | 2,739 ms |
+| **tabla-dinamica** | 136 KB | 38 ms | 66 ms | 224 ms |
+| PivotTable.js (draws the table only) | 40.3 KB | 23 ms | 62 ms | 214 ms |
+| PivotTable.js (with its UI) | 108 KB | 71 ms | 143 ms | 481 ms |
+| Perspective | 4,738 KB | 424 ms | 818 ms | 2,807 ms |
 
 Measured on November 29, 2026 on an Intel Core i5-1335U laptop with Chrome 158.
 Results vary by machine. PivotTable.js without its UI is lighter and faster, but it

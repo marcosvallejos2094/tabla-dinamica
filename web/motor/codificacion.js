@@ -39,6 +39,20 @@ function normalizarCategoria(valor, tipo, opciones, booleanos) {
 }
 
 /**
+ * Comparador alfabético por idioma. Crear un Intl.Collator cuesta varios
+ * milisegundos: se crea uno por idioma y se reusa en cada campo y cada tabla.
+ */
+const coladores = new Map();
+export function coladorPara(idioma) {
+    let colador = coladores.get(idioma);
+    if (!colador) {
+        colador = new Intl.Collator(idioma, { numeric: true, sensitivity: "base" });
+        coladores.set(idioma, colador);
+    }
+    return colador;
+}
+
+/**
  * Codifica un campo de categoría por diccionario. Ordena los grupos así:
  * booleanos No/Sí, selección en el orden de sus opciones y lo demás
  * alfabético; dos registros distintos con el mismo nombre se numeran «(2)».
@@ -53,7 +67,15 @@ export function codificarCategoria(datos, nombre, definicion, booleanos = { si: 
           }
         : null;
     const entradas = new Map();
-    const porRegistro = new Array(datos.length);
+    // Valores de una sola categoría: se guarda un número provisorio por registro
+    // (-1 = vacío) en lugar de la clave, y cada valor simple (texto, número,
+    // booleano) se normaliza una sola vez: con 100 000 registros y pocos valores
+    // distintos, evita crear 100 000 objetos y claves de texto.
+    const provisorios = multiple ? null : new Int32Array(datos.length);
+    const porRegistro = multiple ? new Array(datos.length) : null;
+    const listaEntradas = [];
+    const numeroDeClave = new Map();
+    const numeroDeValorSimple = new Map();
 
     const registrar = (valor) => {
         const normal = normalizarCategoria(valor, tipo, opciones, booleanos);
@@ -61,19 +83,38 @@ export function codificarCategoria(datos, nombre, definicion, booleanos = { si: 
         if (!entradas.has(normal.clave)) entradas.set(normal.clave, normal);
         return normal.clave;
     };
+    const numerar = (valor) => {
+        const clave = registrar(valor);
+        if (clave === null) return -1;
+        let numero = numeroDeClave.get(clave);
+        if (numero === undefined) {
+            numero = listaEntradas.length;
+            listaEntradas.push(clave);
+            numeroDeClave.set(clave, numero);
+        }
+        return numero;
+    };
 
     for (let i = 0; i < datos.length; i++) {
         const valor = datos[i][nombre];
         if (multiple) {
             const lista = Array.isArray(valor) ? valor : valor === null || valor === undefined || valor === false ? [] : [valor];
             porRegistro[i] = [...new Set(lista.map(registrar).filter((c) => c !== null))];
+        } else if (valor !== null && typeof valor === "object") {
+            // Relaciones ([id, nombre] u objeto): cada registro trae su propio objeto.
+            provisorios[i] = numerar(valor);
         } else {
-            porRegistro[i] = registrar(valor);
+            let numero = numeroDeValorSimple.get(valor);
+            if (numero === undefined) {
+                numero = numerar(valor);
+                numeroDeValorSimple.set(valor, numero);
+            }
+            provisorios[i] = numero;
         }
     }
 
     // El orden alfabético depende del idioma (en chino, por pinyin).
-    const colador = new Intl.Collator(idioma, { numeric: true, sensitivity: "base" });
+    const colador = coladorPara(idioma);
     const ordenadas = [...entradas.values()].sort((a, b) =>
         (a.orden ?? 0) - (b.orden ?? 0)
         || colador.compare(a.etiqueta, b.etiqueta)
@@ -103,9 +144,13 @@ export function codificarCategoria(datos, nombre, definicion, booleanos = { si: 
         }
         codigos = Uint32Array.from(lista);
     } else {
+        // Del número provisorio al código final (el de la posición ordenada).
+        const finalDe = new Uint32Array(listaEntradas.length);
+        for (let numero = 0; numero < listaEntradas.length; numero++) finalDe[numero] = codigoDe.get(listaEntradas[numero]);
         codigos = new Uint32Array(datos.length);
         for (let i = 0; i < datos.length; i++) {
-            codigos[i] = porRegistro[i] === null ? CODIGO_NULO : codigoDe.get(porRegistro[i]);
+            const numero = provisorios[i];
+            codigos[i] = numero < 0 ? CODIGO_NULO : finalDe[numero];
         }
     }
     return { codigos, inicios, etiquetas, originales };

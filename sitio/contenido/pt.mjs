@@ -231,7 +231,7 @@ export default {
         menos: "Menor é melhor",
         solo_tabla: "só desenha a tabela, sem interface para mudá-la",
         con_interfaz: "com sua interface de arrastar campos",
-        nota: "Medido em {fecha} em um notebook {cpu} com {navegador}: mediana de 5 execuções em uma aba nova, dos dados em memória até a tabela desenhada. Os resultados variam conforme o equipamento. Só se comparam bibliotecas de código aberto, na versão indicada em cada uma. As marcas pertencem aos seus donos.",
+        nota: "Medido em {fecha} em um notebook {cpu} com {navegador}: mediana de {corridas} execuções em uma aba nova, dos dados em memória até a tabela desenhada. Os resultados variam conforme o equipamento. Só se comparam bibliotecas de código aberto, na versão indicada em cada uma. As marcas pertencem aos seus donos.",
         como: "Como foi medido e como repetir",
     },
     comparacion: {

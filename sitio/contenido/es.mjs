@@ -231,7 +231,7 @@ export default {
         menos: "Menos es mejor",
         solo_tabla: "solo dibuja la tabla, sin interfaz para cambiarla",
         con_interfaz: "con su interfaz para arrastrar campos",
-        nota: "Medido el {fecha} en una notebook {cpu} con {navegador}: mediana de 5 corridas en una pestaña nueva, desde los datos en memoria hasta la tabla dibujada. Los resultados cambian según el equipo. Solo se comparan librerías de código abierto, con la versión indicada en cada una. Las marcas son de sus dueños.",
+        nota: "Medido el {fecha} en una notebook {cpu} con {navegador}: mediana de {corridas} corridas en una pestaña nueva, desde los datos en memoria hasta la tabla dibujada. Los resultados cambian según el equipo. Solo se comparan librerías de código abierto, con la versión indicada en cada una. Las marcas son de sus dueños.",
         como: "Cómo se midió y cómo repetirlo",
     },
     comparacion: {

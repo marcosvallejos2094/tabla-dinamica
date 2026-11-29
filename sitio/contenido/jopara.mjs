@@ -231,7 +231,7 @@ export default {
         menos: "Michĩve, iporãve",
         solo_tabla: "dibuja la tabla-nte, sin interfaz",
         con_interfaz: "con su interfaz para arrastrar campos",
-        nota: "Medido el {fecha} en una notebook {cpu} con {navegador}: mediana de 5 corridas en una pestaña nueva, desde los datos en memoria hasta la tabla dibujada. Oñemoambue según el equipo. Se comparan librerías de código abierto-nte, con la versión de cada una. Las marcas son de sus dueños.",
+        nota: "Medido el {fecha} en una notebook {cpu} con {navegador}: mediana de {corridas} corridas en una pestaña nueva, desde los datos en memoria hasta la tabla dibujada. Oñemoambue según el equipo. Se comparan librerías de código abierto-nte, con la versión de cada una. Las marcas son de sus dueños.",
         como: "Cómo se midió ha cómo repetirlo",
     },
     comparacion: {

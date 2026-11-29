@@ -118,22 +118,21 @@ export class ElementoTablaDinamica extends ClaseBase {
                 this.#usarTextos(motor.textos);
                 this.#titulo = titulo ?? this.getAttribute("titulo") ?? "";
                 this.#formatos.clear();
-                motor.filas(filas ?? listaAtributo(this, "filas") ?? []);
-                motor.columnas(columnas ?? listaAtributo(this, "columnas") ?? []);
-
                 const activas = [...(medidas ?? listaAtributo(this, "medidas") ?? [])];
                 // El recuento va primero si se pide o si no hay otra medida.
                 const conRecuento = recuento ?? this.hasAttribute("recuento");
                 if ((conRecuento || activas.length === 0) && !activas.includes(MEDIDA_RECUENTO)) {
                     activas.unshift(MEDIDA_RECUENTO);
                 }
-                let vista = motor.medidas(activas);
                 // Orden inicial: ordena las filas por la columna total.
                 const ordenInicial = leerOrden(orden ?? this.getAttribute("orden"));
-                if (ordenInicial && activas.includes(ordenInicial[0])) {
-                    vista = motor.ordenar(0, ordenInicial[0], ordenInicial[1]);
-                }
-                return vista;
+                // Todo en un solo cálculo (antes eran tres o cuatro).
+                return motor.configurar({
+                    filas: filas ?? listaAtributo(this, "filas") ?? [],
+                    columnas: columnas ?? listaAtributo(this, "columnas") ?? [],
+                    medidas: activas,
+                    orden: ordenInicial && activas.includes(ordenInicial[0]) ? ordenInicial : undefined,
+                });
             };
         });
     }

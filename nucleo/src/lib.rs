@@ -221,6 +221,22 @@ fn ejecutar_comando(tabla: &mut Tabla, comando: &str) -> Result<Vec<u8>, String>
         "filas" => tabla.definir_niveles(Eje::Filas, argumento(1)?)?,
         "columnas" => tabla.definir_niveles(Eje::Columnas, argumento(1)?)?,
         "medidas" => tabla.definir_medidas(argumento(1)?)?,
+        // Todo junto al cargar: filas, columnas, medidas y orden inicial con un
+        // solo cálculo y una sola vista (antes eran tres o cuatro).
+        // configurar \t filas \t columnas \t medidas [\t medida de orden \t asc|desc]
+        "configurar" => {
+            tabla.definir_niveles(Eje::Filas, argumento(1)?)?;
+            tabla.definir_niveles(Eje::Columnas, argumento(2)?)?;
+            tabla.definir_medidas(argumento(3)?)?;
+            if let Some(medida) = partes.get(4).copied().filter(|m| !m.is_empty()) {
+                let sentido = match partes.get(5).copied() {
+                    Some("asc") => Some(true),
+                    Some("desc") => Some(false),
+                    _ => None,
+                };
+                tabla.ordenar(0, medida, sentido)?;
+            }
+        }
         "expandir" => tabla.expandir(Eje::desde_texto(argumento(1)?)?, numero(2)?)?,
         "agrupar" => tabla.agrupar(Eje::desde_texto(argumento(1)?)?, numero(2)?, argumento(3)?)?,
         "cerrar" => tabla.cerrar(Eje::desde_texto(argumento(1)?)?, numero(2)?)?,
@@ -329,5 +345,55 @@ mod pruebas {
         let (estado, _) = correr("xlsx");
         assert_eq!(estado, 0);
         assert_eq!(SALIDA.with_borrow(|s| s[..2].to_vec()), b"PK");
+    }
+
+    /// Carga zona × canal con un monto, en el estado global de la interfaz.
+    fn cargar_zona_canal() {
+        iniciar(4);
+        for (nombre, codigos, diccionario) in [
+            ("zona\0Zona", [0u32, 1, 0, 1], "Este\0Oeste\0"),
+            ("canal\0Canal", [0u32, 0, 1, 1], "Local\0Web\0"),
+        ] {
+            let estado = unsafe {
+                agregar_texto(
+                    nombre.as_ptr(),
+                    nombre.len(),
+                    codigos.as_ptr(),
+                    codigos.len(),
+                    std::ptr::null(),
+                    0,
+                    diccionario.as_ptr(),
+                    diccionario.len(),
+                )
+            };
+            assert_eq!(estado, 0);
+        }
+        let nombre = "monto\0Monto";
+        let valores = [5.0f64, 7.0, 11.0, 2.0];
+        assert_eq!(unsafe { agregar_medida(nombre.as_ptr(), nombre.len(), valores.as_ptr(), 0, 2) }, 0);
+    }
+
+    #[test]
+    fn configurar_da_la_misma_vista_que_los_comandos_sueltos() {
+        cargar_zona_canal();
+        correr("filas\tzona");
+        correr("columnas\tcanal");
+        correr("medidas\tmonto,__recuento");
+        let (estado, sueltos) = correr("ordenar\t0\tmonto\tdesc");
+        assert_eq!(estado, 0);
+
+        cargar_zona_canal();
+        let (estado, junto) = correr("configurar\tzona\tcanal\tmonto,__recuento\tmonto\tdesc");
+        assert_eq!(estado, 0, "{junto}");
+        assert_eq!(junto, sueltos);
+
+        // Sin orden también coincide.
+        cargar_zona_canal();
+        correr("filas\tzona");
+        correr("columnas\t");
+        let (_, sueltos) = correr("medidas\tmonto");
+        cargar_zona_canal();
+        let (_, junto) = correr("configurar\tzona\t\tmonto");
+        assert_eq!(junto, sueltos);
     }
 }

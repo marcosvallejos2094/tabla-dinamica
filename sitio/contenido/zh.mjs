@@ -231,7 +231,7 @@ export default {
         menos: "越低越好",
         solo_tabla: "只绘制表格，没有调整界面",
         con_interfaz: "带拖拽字段的界面",
-        nota: "{fecha} 在一台 {cpu} 笔记本上使用 {navegador} 测量：在新标签页中运行 5 次取中位数，从数据已在内存到表格绘制完成。结果因设备而异。只比较开源库，版本见各项。商标归其所有者。",
+        nota: "{fecha} 在一台 {cpu} 笔记本上使用 {navegador} 测量：在新标签页中运行 {corridas} 次取中位数，从数据已在内存到表格绘制完成。结果因设备而异。只比较开源库，版本见各项。商标归其所有者。",
         como: "测量方法与重现步骤",
     },
     comparacion: {

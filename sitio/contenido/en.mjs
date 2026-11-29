@@ -231,7 +231,7 @@ export default {
         menos: "Lower is better",
         solo_tabla: "draws the table only, no UI to change it",
         con_interfaz: "with its drag-and-drop field UI",
-        nota: "Measured on {fecha} on a {cpu} laptop with {navegador}: median of 5 runs in a fresh tab, from data in memory to the table drawn. Results vary by machine. Only open-source libraries are compared, at the version shown for each. Trademarks belong to their owners.",
+        nota: "Measured on {fecha} on a {cpu} laptop with {navegador}: median of {corridas} runs in a fresh tab, from data in memory to the table drawn. Results vary by machine. Only open-source libraries are compared, at the version shown for each. Trademarks belong to their owners.",
         como: "How it was measured and how to repeat it",
     },
     comparacion: {

@@ -61,7 +61,7 @@ Después se comprueba también la celda de 2026. Una corrida que no tenga las do
 
 Todo lo que la librería hace al llamarla entra en el tiempo: compilar su WebAssembly, arrancar un worker, procesar los datos y dibujar. La descarga y la evaluación de los scripts quedan afuera, porque ocurren al cargar la página.
 
-**Corridas.** Son 5 por librería y tamaño. Cada una usa una pestaña nueva en un contexto de navegación nuevo, sin caché ni código compilado de antes. Antes de medir se fuerza una recolección de basura.
+**Corridas.** Son 7 por librería y tamaño. Cada una usa una pestaña nueva en un contexto de navegación nuevo, sin caché ni código compilado de antes. Antes de medir se fuerza una recolección de basura.
 
 Las rondas van intercaladas, una vez por cada librería, para que el calor del equipo no castigue siempre a la misma. Se informa la mediana, el mínimo y el máximo.
 

@@ -2,6 +2,30 @@
 
 import { tipoDe } from "../motor/constantes.js";
 
+/**
+ * Intl.NumberFormat por idioma y opciones, creado una sola vez: construirlo
+ * cuesta milisegundos y una página puede tener varias tablas y medidas.
+ */
+const formatosNumericos = new Map();
+function numeros(idioma, opciones) {
+    const clave = `${idioma}|${JSON.stringify(opciones)}`;
+    let formato = formatosNumericos.get(clave);
+    if (!formato) {
+        formato = new Intl.NumberFormat(idioma, opciones);
+        formatosNumericos.set(clave, formato);
+    }
+    return formato;
+}
+
+/**
+ * Deja listo el formato de números más usado de un idioma. Lo llama la
+ * librería en segundo plano (ver tabla_dinamica.js) para que la primera tabla
+ * no pague la carga de los datos del idioma.
+ */
+export function precalentarNumeros(idioma) {
+    numeros(idioma, { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+}
+
 /** 1,5 → «01:30»: horas con decimales como hh:mm. */
 export function formatearHoras(valor) {
     const signo = valor < 0 ? "-" : "";
@@ -39,7 +63,7 @@ function abreviado(formato, idioma) {
     if (!(formato instanceof Intl.NumberFormat)) return formato;
     const { style, currency, currencyDisplay, signDisplay } = formato.resolvedOptions();
     if (style === "percent") return formato;
-    const corto = new Intl.NumberFormat(idioma, {
+    const corto = numeros(idioma, {
         style,
         ...(currency ? { currency, currencyDisplay } : {}),
         signDisplay,
@@ -61,30 +85,30 @@ function crearFormatoSinAbreviar(definicion, medida, idioma) {
     // Las variaciones muestran el signo: +12,5 % / −3,0 %.
     const signo = modo.startsWith("dif_") || modo.startsWith("var_") ? { signDisplay: "exceptZero" } : {};
     if (medida.porcentaje) {
-        return new Intl.NumberFormat(idioma, { style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1, ...signo });
+        return numeros(idioma, { style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1, ...signo });
     }
     if (modo === "ranking") {
-        return new Intl.NumberFormat(idioma, { maximumFractionDigits: 0 });
+        return numeros(idioma, { maximumFractionDigits: 0 });
     }
     const formato = crearFormatoValor(definicion, medida, idioma);
     if (!signo.signDisplay || !(formato instanceof Intl.NumberFormat)) return formato;
-    return new Intl.NumberFormat(idioma, { ...formato.resolvedOptions(), ...signo });
+    return numeros(idioma, { ...formato.resolvedOptions(), ...signo });
 }
 
 function crearFormatoValor(definicion, medida, idioma) {
     const decimales = medida.decimales;
     const base = { minimumFractionDigits: decimales, maximumFractionDigits: decimales };
     if (tipoDe(definicion) !== "numero") {
-        return new Intl.NumberFormat(idioma, { maximumFractionDigits: 0 });
+        return numeros(idioma, { maximumFractionDigits: 0 });
     }
     switch (definicion.formato) {
         case "moneda":
-            return new Intl.NumberFormat(idioma, { ...base, style: "currency", currency: definicion.moneda ?? "PYG" });
+            return numeros(idioma, { ...base, style: "currency", currency: definicion.moneda ?? "PYG" });
         case "porcentaje":
-            return new Intl.NumberFormat(idioma, { ...base, style: "percent" });
+            return numeros(idioma, { ...base, style: "percent" });
         case "horas":
             return { format: formatearHoras };
         default:
-            return new Intl.NumberFormat(idioma, base);
+            return numeros(idioma, base);
     }
 }

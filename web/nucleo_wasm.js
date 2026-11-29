@@ -24,3 +24,14 @@ export function obtenerModulo() {
     moduloPromesa ??= WebAssembly.compile(decodificarBase64(WASM_BASE64));
     return moduloPromesa;
 }
+
+// En el navegador, el núcleo empieza a compilarse apenas se importa la librería
+// (en segundo plano): cuando la aplicación llama a cargar() ya está listo y el
+// usuario no espera la compilación. En Node o al renderizar en el servidor no
+// se adelanta, para no gastar memoria si nunca se usa.
+if (typeof window !== "undefined" && typeof document !== "undefined") {
+    queueMicrotask(() => obtenerModulo().catch(() => {
+        // Si falla, el error aparece igual cuando se intente cargar una tabla.
+        moduloPromesa = null;
+    }));
+}

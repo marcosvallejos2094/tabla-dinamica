@@ -60,7 +60,8 @@ export function seccionRendimiento(k, resultados, locale) {
     const fecha = new Date(resultados.fecha).toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric", timeZone: "America/Asuncion" });
     const cpu = resultados.maquina.cpu.replace(/^\d+th Gen /, "").replace(/\(R\)|\(TM\)/g, "").replace(/\s+/g, " ").trim();
     const navegador = resultados.maquina.chrome.replace("/", " ").replace(/^(Chrome \d+)\..*$/, "$1");
-    const nota = k.nota.replace("{fecha}", fecha).replace("{cpu}", cpu).replace("{navegador}", navegador);
+    const nota = k.nota.replace("{fecha}", fecha).replace("{cpu}", cpu).replace("{navegador}", navegador)
+        .replace("{corridas}", resultados.metodo.corridas);
     const versiones = versionesDe(librerias);
 
     return `

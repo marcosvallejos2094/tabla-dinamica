@@ -116,8 +116,21 @@ export class MotorTabla {
                 );
             } else if (tipo === "fecha") {
                 const dias = new Int32Array(cantidad);
+                // Cada texto de fecha distinto se convierte una sola vez: en
+                // 100 000 ventas suele haber apenas unos cientos de días.
+                const diasDeTexto = new Map();
                 for (let i = 0; i < cantidad; i++) {
-                    dias[i] = aDias(datos[i][nombre]);
+                    const valor = datos[i][nombre];
+                    if (typeof valor === "string") {
+                        let convertido = diasDeTexto.get(valor);
+                        if (convertido === undefined) {
+                            convertido = aDias(valor);
+                            diasDeTexto.set(valor, convertido);
+                        }
+                        dias[i] = convertido;
+                    } else {
+                        dias[i] = aDias(valor);
+                    }
                 }
                 this.#llamar((n, d) => exp.agregar_fecha(n, nombreBytes.byteLength, d), nombreBytes, dias);
             } else if (tipo === "fechahora") {
@@ -182,6 +195,18 @@ export class MotorTabla {
      */
     medidas(nombres = []) {
         return this.#vista("medidas", nombres.join(","));
+    }
+
+    /**
+     * Fija filas, columnas, medidas y (opcional) el orden inicial con un solo
+     * cálculo. Da lo mismo que llamar a `filas`, `columnas`, `medidas` y
+     * `ordenar(0, …)` seguidos, pero calcula la tabla una vez en vez de cuatro.
+     * @param {{ filas?: string[], columnas?: string[], medidas?: string[], orden?: [string, ("asc"|"desc")?] }} configuracion
+     */
+    configurar({ filas = [], columnas = [], medidas = [], orden } = {}) {
+        const partes = ["configurar", filas.join(","), columnas.join(","), medidas.join(",")];
+        if (orden) partes.push(orden[0], orden[1] ?? "");
+        return this.#vista(...partes);
     }
 
     /** Abre un grupo plegado con el campo que ya tiene su nivel. */

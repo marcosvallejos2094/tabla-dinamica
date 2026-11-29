@@ -7,7 +7,7 @@
  *   node rendimiento/medir.mjs --librerias=tabla_dinamica,pivottable --tamanos=10000 --corridas=3
  *
  * Con los valores por defecto (todas las librerías, 10.000/100.000/500.000
- * registros, 5 corridas) escribe rendimiento/resultados.json; con opciones
+ * registros, 7 corridas) escribe rendimiento/resultados.json; con opciones
  * parciales escribe rendimiento/resultados_parcial.json.
  */
 
@@ -74,7 +74,7 @@ const opciones = Object.fromEntries(process.argv.slice(2).filter((a) => a.starts
     return [clave, valor];
 }));
 const TAMANOS = (opciones.tamanos ?? "10000,100000,500000").split(",").map(Number);
-const CORRIDAS = Number(opciones.corridas ?? 5);
+const CORRIDAS = Number(opciones.corridas ?? 7);
 const elegidas = opciones.librerias ? opciones.librerias.split(",") : LIBRERIAS.map((l) => l.id);
 const completo = !opciones.librerias && !opciones.tamanos && !opciones.corridas;
 const LIMITE_CORRIDA_MS = 240000;
