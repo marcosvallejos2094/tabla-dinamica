@@ -3,6 +3,7 @@
 
 use std::fmt::Write;
 
+use crate::decimal;
 use crate::modelo::{CeldaEncabezado, Modo, Vista};
 
 const DECIMALES_MAXIMOS: u32 = 6;
@@ -175,7 +176,9 @@ fn hoja(vista: &Vista) -> String {
                 );
             }
             Valor::Numero(numero) => {
-                let _ = write!(xml, r#"<c r="{posicion}" s="{}"><v>{numero}</v></c>"#, celda.estilo);
+                let _ = write!(xml, r#"<c r="{posicion}" s="{}"><v>"#, celda.estilo);
+                decimal::escribir(&mut xml, *numero);
+                xml.push_str("</v></c>");
             }
         }
     }

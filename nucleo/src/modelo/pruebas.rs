@@ -389,6 +389,11 @@ fn filtrar_conserva_lo_abierto_y_lo_cerrado() {
     assert_eq!(tabla.vista().registros, 1);
     tabla.filtrar(&["monto|rango|15|"]).unwrap();
     assert_eq!(fila(&tabla.vista(), "Total").valores, [Some(90.0), Some(3.0)]);
+    // Con decimales, el límite viaja como los bits del f64 (exacto).
+    tabla.filtrar(&[&format!("monto|rango|x{:016x}|", 14.5f64.to_bits())]).unwrap();
+    assert_eq!(fila(&tabla.vista(), "Total").valores, [Some(90.0), Some(3.0)]);
+    assert!(tabla.filtrar(&["monto|rango|14.5|"]).is_err());
+    assert!(tabla.filtrar(&["monto|rango|x40|"]).is_err());
 
     // Sin condiciones vuelve todo.
     tabla.filtrar(&[]).unwrap();
@@ -463,4 +468,47 @@ fn textos_en_otro_idioma() {
     // Un texto mal formado no deja la tabla a medias.
     assert!(tabla.definir_textos(&["meses=a|b"]).is_err());
     assert_eq!(tabla.vista().filas[1].titulo, "January 2026");
+}
+
+/// El camino guardado al armar el árbol da exactamente lo mismo que bajar por
+/// el árbol registro por registro, con y sin filtros.
+#[test]
+fn camino_guardado_igual_que_recorrer() {
+    let valores = |tabla: &mut Tabla| -> Vec<(String, Vec<Option<f64>>)> {
+        tabla.vista().filas.iter().map(|f| (f.titulo.clone(), f.valores.clone())).collect()
+    };
+    let comparar = |tabla: &mut Tabla, con_camino: bool| {
+        tabla.calculo = None;
+        assert_eq!(tabla.filas.hojas_de_registro.is_some(), con_camino);
+        let rapido = valores(tabla);
+        tabla.filas.hojas_de_registro = None;
+        tabla.columnas.hojas_de_registro = None;
+        tabla.calculo = None;
+        assert_eq!(rapido, valores(tabla));
+    };
+
+    let mut tabla = tabla_de_prueba();
+    tabla.definir_niveles(Eje::Filas, "sucursal,producto").unwrap();
+    tabla.definir_niveles(Eje::Columnas, "fecha:mes").unwrap();
+    tabla.definir_medidas("monto,__recuento").unwrap();
+    comparar(&mut tabla, true);
+
+    tabla.filtrar(&["monto|rango|15|"]).unwrap();
+    tabla.expandir_todo();
+    comparar(&mut tabla, true);
+
+    // Al cerrar un grupo el camino guardado deja de valer.
+    tabla.cerrar(Eje::Filas, 1).unwrap();
+    assert!(tabla.filas.hojas_de_registro.is_none());
+
+    // Con un campo de varios valores no hay un solo camino por registro.
+    let mut tabla = tabla_de_prueba();
+    con_etiquetas(&mut tabla);
+    tabla.definir_niveles(Eje::Filas, "etiquetas").unwrap();
+    tabla.definir_niveles(Eje::Columnas, "sucursal").unwrap();
+    tabla.definir_medidas("monto").unwrap();
+    comparar(&mut tabla, false);
+    tabla.definir_niveles(Eje::Filas, "producto").unwrap();
+    tabla.definir_niveles(Eje::Columnas, "etiquetas").unwrap();
+    comparar(&mut tabla, true);
 }

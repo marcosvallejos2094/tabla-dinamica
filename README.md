@@ -36,7 +36,7 @@ Documentación en [Español](https://marcosvallejos2094.github.io/tabla-dinamica
 
 - **Gratis y abierta de verdad.** Apache 2.0 con todo incluido: sin versión paga y sin límite de datos.
 - **Cero dependencias.** Un solo paquete de ≈ 136 KB comprimido, con el núcleo adentro. No hay que configurar el empaquetador ni servir un `.wasm`.
-- **Rápida y privada.** Todos los niveles se calculan en una sola pasada: 100 000 registros en dos ejes, calculados y dibujados, en menos de 80 ms en una notebook común (Core i5), sin que los datos salgan del navegador.
+- **Rápida y privada.** Todos los niveles se calculan en una sola pasada: 100 000 registros en dos ejes, calculados y dibujados, en menos de 70 ms en una notebook común (Core i5), sin que los datos salgan del navegador.
 - **Pensada para datos de un sistema de gestión.** Relaciones por id que no mezclan homónimos, selección con su orden, etiquetas de varios valores y monedas con su tasa.
 - **Fechas como las piensa un analista.** Línea de tiempo (año, trimestre, mes, semana, día) y partes para comparar entre años: mes, día de la semana y hora del día.
 - **Mostrar valores como.** Porcentajes, acumulado, ranking, diferencia y variación con el período anterior, lado a lado en la misma tabla.
@@ -51,11 +51,11 @@ hasta la tabla dibujada; mediana de 7 corridas.
 
 | Librería | Peso (gzip) | 10.000 registros | 100.000 | 500.000 |
 |---|---:|---:|---:|---:|
-| **tabla-dinamica** (núcleo incluido) | 137 KB | 38 ms | 76 ms | 214 ms |
-| **tabla-dinamica/ligera** (núcleo aparte) | 107 KB | 40 ms | 82 ms | 225 ms |
-| PivotTable.js (solo dibuja la tabla) | 40,3 KB | 26 ms | 64 ms | 206 ms |
-| PivotTable.js (con su interfaz) | 108 KB | 74 ms | 138 ms | 447 ms |
-| Perspective | 4.738 KB | 391 ms | 734 ms | 2.676 ms |
+| **tabla-dinamica** (núcleo incluido) | 111 KB | 32 ms | 66 ms | 129 ms |
+| **tabla-dinamica/ligera** (núcleo aparte) | 85,0 KB | 34 ms | 58 ms | 139 ms |
+| PivotTable.js (solo dibuja la tabla) | 40,3 KB | 25 ms | 72 ms | 218 ms |
+| PivotTable.js (con su interfaz) | 108 KB | 80 ms | 140 ms | 484 ms |
+| Perspective | 4.738 KB | 396 ms | 793 ms | 2.809 ms |
 
 Medido el 29 de noviembre de 2026 en una notebook Intel Core i5-1335U con Chrome 158.
 Los resultados cambian según el equipo. PivotTable.js sin interfaz es más liviano y

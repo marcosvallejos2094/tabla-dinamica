@@ -1,7 +1,7 @@
 //! Árbol de grupos de un eje: cómo se arma con los registros, cómo se
 //! recorre y cómo se poda para conservar lo abierto.
 
-use std::collections::HashMap;
+use crate::hash::MapaRapido;
 
 use super::*;
 
@@ -10,34 +10,44 @@ pub(super) struct Nodo {
     pub(super) clave: i64,
     pub(super) padre: usize,
     pub(super) hijos: Vec<usize>,
-    pub(super) por_clave: HashMap<i64, usize>,
+    pub(super) por_clave: MapaRapido<i64, usize>,
 }
 
 impl Nodo {
     pub(super) fn nuevo(nivel: usize, clave: i64, padre: usize) -> Self {
-        Self { nivel, clave, padre, hijos: Vec::new(), por_clave: HashMap::new() }
+        Self { nivel, clave, padre, hijos: Vec::new(), por_clave: MapaRapido::default() }
     }
 }
 
 pub(super) struct Arbol {
+    /// Quien cambie hijos de un nodo desde afuera tiene que llamar después a
+    /// `compactar` (así lo hacen cerrar, podar y restaurar): eso descarta
+    /// también `hojas_de_registro`.
     pub(super) nodos: Vec<Nodo>,
     pub(super) niveles: Vec<Agrupacion>,
+    /// Nodo al que llega cada registro (por número de registro), guardado al
+    /// armar el árbol entero. El cálculo lo usa para no volver a bajar por el
+    /// árbol con cada registro. Solo existe si cada registro llega a un único
+    /// nodo (sin campos de varios valores) y mientras el árbol no cambie.
+    pub(super) hojas_de_registro: Option<Vec<u32>>,
 }
 
 impl Arbol {
     pub(super) fn nuevo() -> Self {
-        Self { nodos: vec![Nodo::nuevo(0, CLAVE_NULA, RAIZ)], niveles: Vec::new() }
+        Self { nodos: vec![Nodo::nuevo(0, CLAVE_NULA, RAIZ)], niveles: Vec::new(), hojas_de_registro: None }
     }
 
     pub(super) fn vaciar(&mut self) {
         self.nodos.clear();
         self.nodos.push(Nodo::nuevo(0, CLAVE_NULA, RAIZ));
+        self.hojas_de_registro = None;
     }
 
     pub(super) fn agregar_hijo(&mut self, padre: usize, clave: i64) -> usize {
         if let Some(&hijo) = self.nodos[padre].por_clave.get(&clave) {
             return hijo;
         }
+        self.hojas_de_registro = None;
         let id = self.nodos.len();
         let nivel = self.nodos[padre].nivel + 1;
         self.nodos.push(Nodo::nuevo(nivel, clave, padre));
@@ -114,6 +124,7 @@ impl Arbol {
             }
             id
         }
+        self.hojas_de_registro = None;
         let viejos = std::mem::take(&mut self.nodos);
         let mut nuevos = Vec::with_capacity(viejos.len());
         copiar(&viejos, RAIZ, RAIZ, &mut nuevos);
@@ -177,9 +188,30 @@ pub(super) fn podar_como(nuevo: &mut Arbol, nodo_nuevo: usize, viejo: &Arbol, no
 /// Arma el árbol abierto en todos sus niveles, como al cargar la vista.
 pub(super) fn construir(arbol: &mut Arbol, dimensiones: &[Dimension], activos: &Activos) {
     arbol.vaciar();
-    for registro in activos.iter() {
-        insertar(arbol, dimensiones, registro, RAIZ);
+    let un_valor = arbol.niveles.iter().all(|nivel| {
+        !matches!(dimensiones[nivel.dimension].columna, Columna::Texto { inicios: Some(_), .. })
+    });
+    if un_valor {
+        // Cada registro baja por un solo camino: se arma iterando y se anota
+        // dónde termina.
+        let mut hojas = vec![u32::MAX; activos.registros];
+        for registro in activos.iter() {
+            let mut nodo = RAIZ;
+            for nivel in 0..arbol.niveles.len() {
+                let agrupacion = arbol.niveles[nivel];
+                let mut clave = CLAVE_NULA;
+                para_cada_clave(dimensiones, registro, agrupacion, |k| clave = k);
+                nodo = arbol.agregar_hijo(nodo, clave);
+            }
+            hojas[registro] = nodo as u32;
+        }
+        arbol.hojas_de_registro = Some(hojas);
+    } else {
+        for registro in activos.iter() {
+            insertar(arbol, dimensiones, registro, RAIZ);
+        }
     }
+    // Ordenar cambia el orden de los hijos, no los números de nodo.
     for nodo in 0..arbol.nodos.len() {
         arbol.ordenar_hijos(nodo);
     }

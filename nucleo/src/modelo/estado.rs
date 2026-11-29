@@ -1,7 +1,7 @@
 //! Estado para guardar y restaurar: niveles, grupos abiertos por etiqueta,
 //! medidas y orden. Por etiqueta, para que sirva con datos nuevos.
 
-use std::collections::HashSet;
+use crate::hash::ConjuntoRapido;
 
 use crate::json;
 
@@ -108,7 +108,7 @@ impl Tabla {
 
     /// Cierra todo grupo cuya ruta de etiquetas no figure entre `abiertos`.
     pub fn podar(&mut self, eje: Eje, abiertos: &[Vec<String>]) {
-        let abiertos: HashSet<&[String]> = abiertos.iter().map(Vec::as_slice).collect();
+        let abiertos: ConjuntoRapido<&[String]> = abiertos.iter().map(Vec::as_slice).collect();
         let arbol = match eje {
             Eje::Filas => &self.filas,
             Eje::Columnas => &self.columnas,

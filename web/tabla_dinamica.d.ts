@@ -195,6 +195,11 @@ export interface EstadoTabla {
 }
 
 export class MotorTabla {
+    /**
+     * Los campos de categoría y fecha que la vista todavía no usa se leen de
+     * `datos` más tarde: no modifiques el arreglo después; para datos nuevos,
+     * otro `crear` (o `cargar` en el elemento).
+     */
     static crear(opciones: {
         datos: Array<Record<string, unknown>>;
         campos: Record<string, DefinicionCampo>;
@@ -268,6 +273,7 @@ export interface DetalleCelda {
 export class ElementoTablaDinamica extends HTMLElement {
     readonly motor: MotorTabla | null;
     readonly vista: Vista | null;
+    /** Para datos nuevos, otro `cargar` con el arreglo nuevo (no modifiques el anterior). */
     cargar(opciones?: OpcionesCarga): Promise<void>;
     /** Datos nuevos conservando niveles, abiertos, medidas, orden y filtros. */
     actualizar(datos: Array<Record<string, unknown>>): Promise<void>;

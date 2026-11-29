@@ -1,13 +1,13 @@
 //! Filtros: condiciones por valores o por rango, y la reconstrucción de los
 //! ejes conservando lo abierto.
 
-use std::collections::HashSet;
+use crate::hash::ConjuntoRapido;
 
 use super::*;
 
 pub(super) enum Condicion {
     /// El registro tiene alguno de estos códigos (o está vacío, si `con_vacio`).
-    Valores { dimension: usize, codigos: HashSet<u32>, con_vacio: bool },
+    Valores { dimension: usize, codigos: ConjuntoRapido<u32>, con_vacio: bool },
     /// El valor está entre `minimo` y `maximo`, ambos incluidos.
     Rango { fuente: Fuente, minimo: f64, maximo: f64 },
 }
@@ -16,6 +16,18 @@ pub(super) enum Fuente {
     Numero(usize),
     Dias(usize),
     Minutos(usize),
+}
+
+/// Un límite de rango llega como entero decimal (días, minutos o números sin
+/// decimales) o como los bits del `f64` en hexadecimal con «x» delante, exacto
+/// y sin redondeos. Así el núcleo no carga el lector de decimales de la
+/// biblioteca estándar, que pesaba más de 10 KB.
+fn leer_limite(texto: &str) -> Option<f64> {
+    match texto.strip_prefix('x') {
+        Some(bits) if bits.len() == 16 => u64::from_str_radix(bits, 16).ok().map(f64::from_bits),
+        Some(_) => None,
+        None => texto.parse::<i64>().ok().map(|n| n as f64),
+    }
 }
 
 pub(super) fn entero_o_nan(valor: i32) -> f64 {
@@ -34,7 +46,7 @@ impl Tabla {
                     .iter()
                     .position(|d| d.nombre == nombre && matches!(d.columna, Columna::Texto { .. }))
                     .ok_or_else(|| format!("No se puede filtrar por valores en «{nombre}»."))?;
-                let mut codigos = HashSet::new();
+                let mut codigos = ConjuntoRapido::default();
                 let mut con_vacio = false;
                 for token in partes.get(2).copied().unwrap_or("").split(',').filter(|t| !t.is_empty()) {
                     if token == "n" {
@@ -49,7 +61,7 @@ impl Tabla {
                 let limite = |i: usize, defecto: f64| -> Result<f64, String> {
                     match partes.get(i).copied() {
                         None | Some("") => Ok(defecto),
-                        Some(t) => t.parse::<f64>().map_err(|_| error()),
+                        Some(t) => leer_limite(t).ok_or_else(error),
                     }
                 };
                 let minimo = limite(2, f64::NEG_INFINITY)?;
@@ -118,7 +130,11 @@ impl Tabla {
         for eje in [Eje::Filas, Eje::Columnas] {
             let activos = self.activos.clone();
             let (arbol, dimensiones) = self.partes(eje);
-            let viejo = Arbol { nodos: std::mem::take(&mut arbol.nodos), niveles: arbol.niveles.clone() };
+            let viejo = Arbol {
+                nodos: std::mem::take(&mut arbol.nodos),
+                niveles: arbol.niveles.clone(),
+                hojas_de_registro: None,
+            };
             construir(arbol, dimensiones, &activos);
             podar_como(arbol, RAIZ, &viejo, RAIZ);
             arbol.compactar();

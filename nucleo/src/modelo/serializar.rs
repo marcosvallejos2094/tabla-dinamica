@@ -86,7 +86,33 @@ fn escribir_periodo(salida: &mut String, clave: i64, granularidad: Granularidad,
     json::cadena_opcional(salida, rango.as_ref().map(|r| r.1.as_str()));
 }
 
-pub fn vista_json(vista: &Vista) -> String {
+/// La vista viaja en dos partes: el JSON de la estructura y, aparte, los
+/// valores de las filas como `f64` crudos (fila por fila; `NaN` es vacío). Así
+/// el núcleo no convierte decimales a texto (ese código pesaba más de 20 KB) y
+/// JavaScript los lee directo de la memoria, sin volver a interpretarlos.
+///
+/// Formato: `[largo del JSON: u32][valores por fila: u32][JSON][relleno][f64…]`,
+/// todo en little-endian; el relleno deja los `f64` alineados a 8 bytes.
+pub fn vista_bytes(vista: &Vista) -> Vec<u8> {
+    let json = vista_json(vista);
+    let ancho = vista.filas.first().map_or(0, |f| f.valores.len());
+    let inicio = (8 + json.len()).next_multiple_of(8);
+    let mut bytes = Vec::with_capacity(inicio + vista.filas.len() * ancho * 8);
+    bytes.extend_from_slice(&(json.len() as u32).to_le_bytes());
+    bytes.extend_from_slice(&(ancho as u32).to_le_bytes());
+    bytes.extend_from_slice(json.as_bytes());
+    bytes.resize(inicio, 0);
+    for fila in &vista.filas {
+        debug_assert_eq!(fila.valores.len(), ancho);
+        for valor in &fila.valores {
+            bytes.extend_from_slice(&valor.unwrap_or(f64::NAN).to_le_bytes());
+        }
+    }
+    bytes
+}
+
+/// Estructura de la vista en JSON, sin los valores de las filas.
+fn vista_json(vista: &Vista) -> String {
     let mut s = String::with_capacity(4096);
     s.push('{');
     json::clave(&mut s, "registros");
@@ -259,16 +285,6 @@ pub fn vista_json(vista: &Vista) -> String {
         s.push(',');
         json::clave(&mut s, "plegado");
         json::logico(&mut s, fila.plegado);
-        s.push(',');
-        json::clave(&mut s, "valores");
-        s.push('[');
-        for (j, valor) in fila.valores.iter().enumerate() {
-            if j > 0 {
-                s.push(',');
-            }
-            json::numero(&mut s, *valor);
-        }
-        s.push(']');
         s.push('}');
     }
     s.push(']');

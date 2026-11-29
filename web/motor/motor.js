@@ -12,6 +12,51 @@ import { paresNucleo, textosPara } from "../idiomas.js";
 
 const codificador = new TextEncoder();
 const decodificador = new TextDecoder();
+const bitsDeNumero = new DataView(new ArrayBuffer(8));
+/** Margen para que la primera tabla se pinte antes de seguir con los campos pendientes. */
+const ESPERA_ANTES_DE_LIBRE_MS = 300;
+
+/**
+ * Límite de un filtro de rango para el núcleo: los enteros van tal cual y el
+ * resto como los bits del número en hexadecimal («x…»), exactos. El núcleo no
+ * lee decimales escritos: ese código de Rust pesaba más de 10 KB.
+ * @param {number|""} valor
+ * @returns {string}
+ */
+function textoDeLimite(valor) {
+    if (valor === "" || Number.isSafeInteger(valor)) return String(valor);
+    bitsDeNumero.setFloat64(0, valor);
+    const alto = bitsDeNumero.getUint32(0).toString(16).padStart(8, "0");
+    const bajo = bitsDeNumero.getUint32(4).toString(16).padStart(8, "0");
+    return `x${alto}${bajo}`;
+}
+
+/**
+ * Arma la vista con lo que devuelve el núcleo: un JSON con la estructura y,
+ * detrás, los valores de las filas como `f64` crudos (`NaN` es vacío). Leerlos
+ * directo de los bytes es más rápido que pasarlos por texto.
+ * Formato: [largo del JSON: u32][valores por fila: u32][JSON][relleno][f64…].
+ * @param {Uint8Array} bytes copia propia, empieza en el byte 0 de su búfer
+ * @returns {Vista}
+ */
+function leerVista(bytes) {
+    const cabecera = new DataView(bytes.buffer, bytes.byteOffset, 8);
+    const largo = cabecera.getUint32(0, true);
+    const ancho = cabecera.getUint32(4, true);
+    const vista = JSON.parse(decodificador.decode(bytes.subarray(8, 8 + largo)));
+    const inicio = Math.ceil((8 + largo) / 8) * 8;
+    const numeros = new Float64Array(bytes.buffer, bytes.byteOffset + inicio, vista.filas.length * ancho);
+    let k = 0;
+    for (const fila of vista.filas) {
+        const valores = new Array(ancho);
+        for (let j = 0; j < ancho; j++) {
+            const valor = numeros[k++];
+            valores[j] = Number.isFinite(valor) ? valor : null;
+        }
+        fila.valores = valores;
+    }
+    return vista;
+}
 
 /**
  * Tabla dinámica sin interfaz. Guarda el estado (qué está abierto, el orden,
@@ -23,11 +68,20 @@ export class MotorTabla {
     #originales = new Map();
     #etiquetas = new Map();
     #relojLocal = null;
+    #zonaHoraria;
+    /** Campos de categoría y fecha que todavía no se pasaron al núcleo. */
+    #pendientes = new Map();
+    /** Los datos, solo mientras quede algún campo pendiente. */
+    #datos = null;
+    #cantidad = 0;
     #filtros = [];
     #textos = textosPara();
     #idioma = "es";
 
     /**
+     * Los campos de categoría y fecha que la vista no usa todavía se leen de
+     * `datos` más tarde (cuando se piden o, en el navegador, cuando queda
+     * libre): no modifiques el arreglo después; para datos nuevos, otro `crear`.
      * @param {{ datos: object[], campos: Record<string, DefinicionCampo>, zonaHoraria?: string }} opciones
      * @returns {Promise<MotorTabla>}
      */
@@ -92,16 +146,81 @@ export class MotorTabla {
         return this.#textos;
     }
 
+    /**
+     * Pasa los números al núcleo y deja anotados los campos de categoría y de
+     * fecha: esos se codifican recién cuando una vista los usa, o cuando el
+     * navegador queda libre. Con muchos campos y pocos a la vista, la primera
+     * tabla sale mucho antes. Los errores de definición saltan acá igual.
+     */
     #cargar(datos, zonaHoraria) {
-        const exp = this.#exportes;
-        const cantidad = datos.length;
-        exp.iniciar(cantidad);
-
+        this.#cantidad = datos.length;
+        this.#zonaHoraria = zonaHoraria;
+        this.#exportes.iniciar(this.#cantidad);
         for (const [nombre, definicion] of Object.entries(this.#campos)) {
-            const etiqueta = definicion.etiqueta ?? nombre;
-            const nombreBytes = codificador.encode(`${nombre}\0${etiqueta}`);
             const tipo = tipoDe(definicion);
+            if (TIPOS_CATEGORIA.has(tipo) || tipo === "fecha" || tipo === "fechahora") {
+                // La zona horaria inválida tiene que fallar al crear, no después.
+                if (tipo === "fechahora") this.#relojLocal ??= crearRelojLocal(zonaHoraria);
+                this.#pendientes.set(nombre, definicion);
+            } else if (tipo === "numero") {
+                this.#cargarCampo(nombre, definicion, datos);
+            } else {
+                throw new Error(`Tipo de campo desconocido en «${nombre}»: ${tipo}.`);
+            }
+        }
+        if (this.#pendientes.size > 0) {
+            this.#datos = datos;
+            this.#cargarCuandoEsteLibre();
+        }
+        // El núcleo dibuja total, vacío, meses y modos en el idioma pedido.
+        this.#ejecutar("textos", ...paresNucleo(this.#textos.nucleo));
+    }
 
+    /**
+     * Asegura que los campos nombrados estén en el núcleo. Acepta las formas
+     * de los niveles y medidas (`fecha:mes`, `total:pct_total`).
+     * @param {Iterable<string>} nombres
+     */
+    #asegurar(nombres) {
+        if (this.#pendientes.size === 0) return;
+        for (const texto of [...nombres]) {
+            const nombre = String(texto).split(":")[0];
+            const definicion = this.#pendientes.get(nombre);
+            if (definicion) this.#cargarPendiente(nombre, definicion);
+        }
+    }
+
+    #cargarPendiente(nombre, definicion) {
+        this.#pendientes.delete(nombre);
+        const datos = this.#datos;
+        if (this.#pendientes.size === 0) this.#datos = null;
+        this.#cargarCampo(nombre, definicion, datos);
+    }
+
+    /**
+     * En el navegador, los campos pendientes se codifican de a uno en los ratos
+     * libres, después de que la primera tabla ya se pintó (los ratos libres
+     * entre cuadros llegan antes, y un campo grande demoraría ese cuadro).
+     */
+    #cargarCuandoEsteLibre() {
+        if (typeof window === "undefined") return;
+        const programar = window.requestIdleCallback ?? ((tarea) => setTimeout(tarea, 50));
+        const siguiente = () => {
+            const [primero] = this.#pendientes;
+            if (!primero) return;
+            this.#cargarPendiente(...primero);
+            if (this.#pendientes.size > 0) programar(siguiente);
+        };
+        setTimeout(() => programar(siguiente), ESPERA_ANTES_DE_LIBRE_MS);
+    }
+
+    #cargarCampo(nombre, definicion, datos) {
+        const exp = this.#exportes;
+        const cantidad = this.#cantidad;
+        const etiqueta = definicion.etiqueta ?? nombre;
+        const nombreBytes = codificador.encode(`${nombre}\0${etiqueta}`);
+        const tipo = tipoDe(definicion);
+        {
             if (TIPOS_CATEGORIA.has(tipo)) {
                 const { codigos, inicios, etiquetas, originales } = codificarCategoria(datos, nombre, definicion, this.#textos, this.#idioma);
                 this.#originales.set(nombre, originales);
@@ -134,7 +253,7 @@ export class MotorTabla {
                 }
                 this.#llamar((n, d) => exp.agregar_fecha(n, nombreBytes.byteLength, d), nombreBytes, dias);
             } else if (tipo === "fechahora") {
-                this.#relojLocal ??= crearRelojLocal(zonaHoraria);
+                this.#relojLocal ??= crearRelojLocal(this.#zonaHoraria);
                 const sinZonaEsUtc = definicion.utc ?? true;
                 const minutos = new Int32Array(cantidad);
                 for (let i = 0; i < cantidad; i++) {
@@ -153,12 +272,8 @@ export class MotorTabla {
                     nombreBytes,
                     valores,
                 );
-            } else {
-                throw new Error(`Tipo de campo desconocido en «${nombre}»: ${tipo}.`);
             }
         }
-        // El núcleo dibuja total, vacío, meses y modos en el idioma pedido.
-        this.ejecutar("textos", ...paresNucleo(this.#textos.nucleo));
     }
 
     /**
@@ -167,12 +282,18 @@ export class MotorTabla {
      * @returns {Uint8Array}
      */
     ejecutar(...partes) {
+        // Comando a mano: puede nombrar cualquier campo, así que van todos.
+        this.#asegurar(this.#pendientes.keys());
+        return this.#ejecutar(...partes);
+    }
+
+    #ejecutar(...partes) {
         const comando = codificador.encode(partes.join("\t"));
         return this.#llamar((p) => this.#exportes.ejecutar(p, comando.byteLength), comando);
     }
 
     #vista(...partes) {
-        return JSON.parse(decodificador.decode(this.ejecutar(...partes)));
+        return leerVista(this.#ejecutar(...partes));
     }
 
     /** @returns {Vista} */
@@ -182,10 +303,12 @@ export class MotorTabla {
 
     /** Niveles de filas, p. ej. `["sucursal", "fecha:mes"]`. Abre todo. */
     filas(niveles = []) {
+        this.#asegurar(niveles);
         return this.#vista("filas", niveles.join(","));
     }
 
     columnas(niveles = []) {
+        this.#asegurar(niveles);
         return this.#vista("columnas", niveles.join(","));
     }
 
@@ -194,6 +317,7 @@ export class MotorTabla {
      * distintos), con `:modo` opcional para «mostrar como» (`total:pct_total`).
      */
     medidas(nombres = []) {
+        this.#asegurar(nombres);
         return this.#vista("medidas", nombres.join(","));
     }
 
@@ -204,6 +328,7 @@ export class MotorTabla {
      * @param {{ filas?: string[], columnas?: string[], medidas?: string[], orden?: [string, ("asc"|"desc")?] }} configuracion
      */
     configurar({ filas = [], columnas = [], medidas = [], orden } = {}) {
+        this.#asegurar([...filas, ...columnas, ...medidas]);
         const partes = ["configurar", filas.join(","), columnas.join(","), medidas.join(",")];
         if (orden) partes.push(orden[0], orden[1] ?? "");
         return this.#vista(...partes);
@@ -216,6 +341,7 @@ export class MotorTabla {
 
     /** Abre una hoja agregando un nivel con `campo` (admite `fecha:mes`). */
     agrupar(eje, nodo, campo) {
+        this.#asegurar([campo]);
         return this.#vista("agrupar", eje, nodo, campo);
     }
 
@@ -244,7 +370,7 @@ export class MotorTabla {
      * categoría, `valor` es el original: el id de una relación, el texto, el booleano…
      */
     filtro(nodoFila, nodoColumna) {
-        const filtros = JSON.parse(decodificador.decode(this.ejecutar("filtro", nodoFila, nodoColumna)));
+        const filtros = JSON.parse(decodificador.decode(this.#ejecutar("filtro", nodoFila, nodoColumna)));
         return filtros.map(({ codigo, ...filtro }) => {
             if (codigo === undefined) return filtro;
             const originales = this.#originales.get(filtro.campo);
@@ -254,7 +380,7 @@ export class MotorTabla {
 
     /** Bytes de un `.xlsx` con la tabla tal como se ve. */
     xlsx(titulo = "") {
-        return this.ejecutar("xlsx", String(titulo).replaceAll("\t", " "));
+        return this.#ejecutar("xlsx", String(titulo).replaceAll("\t", " "));
     }
 
     /**
@@ -262,6 +388,7 @@ export class MotorTabla {
      * `[{ etiqueta, valor }]`, donde `valor` es el original.
      */
     valoresDe(campo) {
+        this.#asegurar([campo]);
         const etiquetas = this.#etiquetas.get(campo);
         if (!etiquetas) return [];
         const originales = this.#originales.get(campo);
@@ -276,6 +403,7 @@ export class MotorTabla {
     #condicion(filtro) {
         const definicion = this.#campos[filtro.campo];
         if (!definicion) throw new Error(`No existe el campo «${filtro.campo}».`);
+        this.#asegurar([filtro.campo]);
         const tipo = tipoDe(definicion);
         if (TIPOS_CATEGORIA.has(tipo)) {
             const originales = this.#originales.get(filtro.campo);
@@ -312,7 +440,7 @@ export class MotorTabla {
         if (desde === ENTERO_NULO || hasta === ENTERO_NULO) {
             throw new Error(`Fecha inválida en el filtro de «${filtro.campo}».`);
         }
-        return `${filtro.campo}|rango|${desde}|${hasta}`;
+        return `${filtro.campo}|rango|${textoDeLimite(desde)}|${textoDeLimite(hasta)}`;
     }
 
     /**
@@ -334,7 +462,7 @@ export class MotorTabla {
      * grupos abiertos, medidas, orden y filtros.
      */
     estado() {
-        const estado = JSON.parse(decodificador.decode(this.ejecutar("estado")));
+        const estado = JSON.parse(decodificador.decode(this.#ejecutar("estado")));
         estado.filtros = this.#filtros.map((c) => ({ ...c }));
         return estado;
     }
@@ -345,6 +473,7 @@ export class MotorTabla {
         for (const [eje, clave] of [["f", "filas"], ["c", "columnas"]]) {
             const parte = estado[clave];
             if (!parte) continue;
+            this.#asegurar(parte.niveles);
             this.#vista(clave, parte.niveles.join(","));
             const rutas = parte.abiertos.map((ruta) => ruta.join("\x1f"));
             this.#vista("podar", eje, rutas.length, ...rutas);

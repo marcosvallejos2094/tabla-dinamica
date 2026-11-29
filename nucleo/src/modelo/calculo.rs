@@ -2,7 +2,7 @@
 //! suma en los grupos de fila que atraviesa cruzados con sus hojas de columna
 //! y el total (la idea de `GROUPING SETS`, en memoria).
 
-use std::collections::HashSet;
+use crate::hash::ConjuntoRapido;
 
 use super::*;
 
@@ -54,7 +54,7 @@ pub(super) struct Calculo {
     pub(super) ranura_distintos: Vec<usize>,
     pub(super) cantidad_ranuras: usize,
     /// Valores distintos vistos por celda, solo para esas medidas.
-    pub(super) distintos: Vec<HashSet<u32>>,
+    pub(super) distintos: Vec<ConjuntoRapido<u32>>,
 }
 
 impl Calculo {
@@ -114,16 +114,34 @@ impl Tabla {
                 cantidad_ranuras += 1;
             }
         }
-        let mut distintos = vec![HashSet::new(); celdas * cantidad_ranuras];
+        let mut distintos = vec![ConjuntoRapido::default(); celdas * cantidad_ranuras];
 
         let mut filas_registro = Vec::new();
         let mut hojas_registro = Vec::new();
         let mut destinos = Vec::new();
+        let mut numeros_registro: Vec<(usize, f64)> = Vec::with_capacity(activas);
+        // Con el árbol recién armado, cada registro ya sabe a qué nodo llega:
+        // sus filas son ese nodo y sus antecesores. Si no, se baja por el árbol.
+        let hojas_filas = self.filas.hojas_de_registro.as_deref();
+        let hojas_columnas = self.columnas.hojas_de_registro.as_deref();
         for registro in self.activos.iter() {
             filas_registro.clear();
-            recorrer(&self.filas, &self.dimensiones, registro, RAIZ, false, &mut filas_registro);
+            match hojas_filas {
+                Some(hojas) => {
+                    let mut nodo = hojas[registro] as usize;
+                    while nodo != RAIZ {
+                        filas_registro.push(nodo);
+                        nodo = self.filas.nodos[nodo].padre;
+                    }
+                    filas_registro.push(RAIZ);
+                }
+                None => recorrer(&self.filas, &self.dimensiones, registro, RAIZ, false, &mut filas_registro),
+            }
             hojas_registro.clear();
-            recorrer(&self.columnas, &self.dimensiones, registro, RAIZ, true, &mut hojas_registro);
+            match hojas_columnas {
+                Some(hojas) => hojas_registro.push(hojas[registro] as usize),
+                None => recorrer(&self.columnas, &self.dimensiones, registro, RAIZ, true, &mut hojas_registro),
+            }
             destinos.clear();
             destinos.extend(
                 hojas_registro.iter().map(|&h| posicion_columna[h]).filter(|&p| p != SIN_POSICION),
@@ -133,20 +151,27 @@ impl Tabla {
                 destinos.push(posicion_total);
             }
 
+            // Lo que aporta el registro se lee una vez y se suma en cada celda.
+            numeros_registro.clear();
+            for (posicion, activa) in self.activas.iter().enumerate() {
+                if let MedidaActiva::Campo(indice) = *activa {
+                    let valor = self.medidas[indice].valores[registro];
+                    if !valor.is_nan() {
+                        numeros_registro.push((posicion, valor));
+                    }
+                }
+            }
             for &fila in &filas_registro {
                 for &columna in &destinos {
                     let celda = fila * total_columnas + columna;
                     recuento[celda] += 1;
-                    for (posicion, activa) in self.activas.iter().enumerate() {
-                        match *activa {
-                            MedidaActiva::Recuento => {}
-                            MedidaActiva::Campo(indice) => {
-                                let valor = self.medidas[indice].valores[registro];
-                                if !valor.is_nan() {
-                                    acumulados[celda * activas + posicion].sumar(valor);
-                                }
-                            }
-                            MedidaActiva::Distintos(dimension) => {
+                    let base = celda * activas;
+                    for &(posicion, valor) in &numeros_registro {
+                        acumulados[base + posicion].sumar(valor);
+                    }
+                    if cantidad_ranuras > 0 {
+                        for (posicion, activa) in self.activas.iter().enumerate() {
+                            if let MedidaActiva::Distintos(dimension) = *activa {
                                 let conjunto = &mut distintos
                                     [celda * cantidad_ranuras + ranura_distintos[posicion]];
                                 conjunto.extend(codigos_de(&self.dimensiones[dimension].columna, registro));

@@ -51,6 +51,14 @@ test("filtrar por valores originales, vacío y rangos", async () => {
     vista = motor.filtrar([{ campo: "monto", desde: 30, hasta: 60 }]);
     assert.equal(total(vista), 80);
 
+    // Con decimales el límite llega exacto al núcleo, también escrito como texto.
+    vista = motor.filtrar([{ campo: "monto", desde: 29.5, hasta: "50.000000001" }]);
+    assert.equal(total(vista), 80);
+    vista = motor.filtrar([{ campo: "monto", desde: 30.000000001, hasta: 1e300 }]);
+    assert.equal(total(vista), 150);
+    vista = motor.filtrar([{ campo: "monto", desde: -0.5, hasta: 49.999999999 }]);
+    assert.equal(total(vista), 37);
+
     // Un valor que no existe no deja pasar nada; la vista lo dice con registros = 0.
     vista = motor.filtrar([{ campo: "sucursal", valores: ["Marte"] }]);
     assert.equal(vista.registros, 0);

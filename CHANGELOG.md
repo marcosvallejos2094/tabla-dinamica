@@ -37,8 +37,9 @@ en la documentación.
 ### Rendimiento
 
 Medido con el banco público (`rendimiento/`), mediana de 7 corridas en Chrome:
-100 000 registros pasan de 133 ms a 76 ms y 500 000, de 503 ms a 214 ms. La versión
-ligera pesa 107 KB comprimido (la de siempre, 137 KB) con la misma velocidad.
+100 000 registros pasan de 133 ms a 66 ms y 500 000, de 503 ms a 129 ms. El paquete
+pasa de 137 KB a 111 KB comprimido, y la versión ligera pesa 85 KB, con la misma
+velocidad.
 
 - La tabla se calcula una sola vez al cargar (antes, tres o cuatro): nuevo
   método `MotorTabla.configurar({ filas, columnas, medidas, orden })` y comando
@@ -48,6 +49,26 @@ ligera pesa 107 KB comprimido (la de siempre, 137 KB) con la misma velocidad.
 - El comparador alfabético y los formatos de números se crean una vez por idioma.
 - En el navegador, el núcleo empieza a compilarse al importar la librería y los
   datos del idioma se preparan cuando el navegador está libre.
+- El núcleo pesa un 25 % menos (de 88 KB a 66 KB comprimido): ya no lleva el código
+  de Rust que escribe y lee decimales como texto. Los valores de la vista llegan a
+  JavaScript como números binarios, sin pasar por texto, y los límites de los
+  filtros de rango viajan exactos.
+- Hash propio y rápido en los mapas del núcleo, en lugar de SipHash (pensado contra
+  ataques de colisiones, que acá no aplican: las claves las arma la librería).
+- Al armar la tabla, cada registro guarda a qué grupo llega, y el cálculo ya no
+  vuelve a recorrer el árbol de grupos registro por registro.
+- Los campos de categoría y fecha que la primera vista no usa se codifican después:
+  cuando algo los pide (agrupar, filtrar, listar valores) o cuando el navegador
+  queda libre tras pintar la tabla. Con muchos campos y pocos a la vista, la
+  primera tabla sale mucho antes.
+
+### Cambiado
+
+- Al exportar a Excel, los números se escriben con 15 cifras significativas, la
+  precisión con la que Excel los guarda y los muestra (antes, hasta 17).
+- Los datos que se pasan a `cargar` o `MotorTabla.crear` se siguen leyendo hasta
+  que todos los campos están en el núcleo (en el navegador, enseguida después de
+  pintar). Para cambiar los datos, se vuelve a llamar a `cargar` con el arreglo nuevo.
 
 ## [0.1.0] - 2026-11-29
 

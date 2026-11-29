@@ -27,16 +27,6 @@ pub fn cadena_opcional(salida: &mut String, texto: Option<&str>) {
     }
 }
 
-/// JSON no tiene NaN ni infinito: esos valores viajan como `null`.
-pub fn numero(salida: &mut String, valor: Option<f64>) {
-    match valor {
-        Some(v) if v.is_finite() => {
-            let _ = write!(salida, "{v}");
-        }
-        _ => salida.push_str("null"),
-    }
-}
-
 pub fn entero(salida: &mut String, valor: usize) {
     let _ = write!(salida, "{valor}");
 }
@@ -60,16 +50,5 @@ mod pruebas {
         let mut s = String::new();
         cadena(&mut s, "a\"b\\c\nd\u{1}é");
         assert_eq!(s, r#""a\"b\\c\nd\u0001é""#);
-    }
-
-    #[test]
-    fn numeros_no_finitos_son_null() {
-        let mut s = String::new();
-        numero(&mut s, Some(f64::NAN));
-        s.push(',');
-        numero(&mut s, Some(1.5));
-        s.push(',');
-        numero(&mut s, None);
-        assert_eq!(s, "null,1.5,null");
     }
 }

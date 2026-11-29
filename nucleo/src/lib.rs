@@ -2,14 +2,17 @@
 //!
 //! El intercambio es a mano y por memoria compartida:
 //! 1. JS pide memoria con [`reservar`], copia ahí los datos y llama a la función.
-//! 2. La respuesta (JSON, bytes del xlsx o texto de error) queda en un búfer
-//!    que JS lee con [`salida_ptr`] y [`salida_len`].
+//! 2. La respuesta (la vista, bytes del xlsx o texto de error) queda en un búfer
+//!    que JS lee con [`salida_ptr`] y [`salida_len`]. La vista es JSON más sus
+//!    valores como `f64` crudos (ver [`modelo::vista_bytes`]).
 //! 3. JS devuelve la memoria con [`liberar`].
 //!
 //! Cada instancia de WebAssembly guarda una sola tabla: la capa web crea una
 //! instancia por tabla y así cada una libera su memoria al descartarse.
 
+pub mod decimal;
 pub mod fechas;
+pub mod hash;
 pub mod json;
 pub mod modelo;
 pub mod textos;
@@ -18,7 +21,7 @@ pub mod xlsx;
 use std::alloc::{Layout, alloc, dealloc};
 use std::cell::RefCell;
 
-use modelo::{Agregador, Columna, Dimension, Eje, Medida, Tabla, vista_json};
+use modelo::{Agregador, Columna, Dimension, Eje, Medida, Tabla, vista_bytes};
 
 /// Alineación de 8 bytes: alcanza para leer `f64`, `i32` y `u32` directamente.
 const ALINEACION: usize = 8;
@@ -284,7 +287,7 @@ fn ejecutar_comando(tabla: &mut Tabla, comando: &str) -> Result<Vec<u8>, String>
         }
         otro => return Err(format!("Comando desconocido: «{otro}».")),
     }
-    Ok(vista_json(&tabla.vista()).into_bytes())
+    Ok(vista_bytes(&tabla.vista()))
 }
 
 /// Ejecuta un comando de texto separado por tabuladores. Los que cambian la
@@ -336,7 +339,14 @@ mod pruebas {
         let (estado, vista) = correr("medidas\tmonto");
         assert_eq!(estado, 0);
         assert!(vista.contains(r#""titulo":"Oeste""#), "{vista}");
-        assert!(vista.contains(r#""valores":[12]"#), "{vista}");
+        // Los valores van aparte, como f64 crudos después del JSON (y alineados a 8).
+        let numeros = SALIDA.with_borrow(|s| {
+            let largo = u32::from_le_bytes(s[..4].try_into().unwrap()) as usize;
+            assert_eq!(u32::from_le_bytes(s[4..8].try_into().unwrap()), 1);
+            let inicio = (8 + largo).next_multiple_of(8);
+            s[inicio..].chunks(8).map(|b| f64::from_le_bytes(b.try_into().unwrap())).collect::<Vec<_>>()
+        });
+        assert_eq!(numeros, [12.0, 7.0, 5.0]); // Total, Este, Oeste
 
         let (estado, error) = correr("volar");
         assert_eq!(estado, 1);

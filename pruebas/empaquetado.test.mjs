@@ -11,7 +11,15 @@ const raiz = new URL("../", import.meta.url);
 const paquete = JSON.parse(readFileSync(new URL("package.json", raiz), "utf8"));
 
 /** Señales de código que corre al importar el módulo, fuera de funciones. */
-const EFECTOS = [/customElements\.define\(/, /^definirFuenteDelNucleo\(/m, /^adelantarCompilacion\(/m, /requestIdleCallback/];
+const EFECTOS = [
+    /customElements\.define\(/,
+    /^definirFuenteDelNucleo\(/m,
+    /^adelantarCompilacion\(/m,
+    // Un bloque sin sangría que mira el navegador corre al importar
+    // (un requestIdleCallback dentro de un método, no).
+    /^if \(typeof window/m,
+    /^\S.*requestIdleCallback/m,
+];
 
 function archivosJs(carpeta, base = "") {
     return readdirSync(new URL(carpeta, raiz), { withFileTypes: true }).flatMap((entrada) =>

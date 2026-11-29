@@ -40,7 +40,7 @@ use datos::{codigos_de, para_cada_clave, tiene_clave};
 pub use arbol::Activos;
 pub use datos::{Agregador, Agrupacion, Columna, Dimension, Eje, Medida};
 pub use mostrar_como::{MODOS, Modo};
-pub use serializar::vista_json;
+pub use serializar::vista_bytes;
 pub use vista::{CeldaEncabezado, ColumnaVista, FilaVista, MedidaVista, Vista};
 
 /// Clave de un valor vacío. Al ser la mayor posible, los vacíos quedan al final.
