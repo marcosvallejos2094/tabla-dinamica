@@ -1,0 +1,1093 @@
+{
+ "registros": 3000,
+ "totalRegistros": 3000,
+ "niveles": {
+  "filas": [
+   "sucursal",
+   "fecha:trimestre"
+  ],
+  "columnas": [
+   "fecha:anio"
+  ]
+ },
+ "medidas": [
+  {
+   "nombre": "monto",
+   "etiqueta": "monto",
+   "decimales": 0
+  },
+  {
+   "nombre": "cantidad",
+   "etiqueta": "cantidad",
+   "decimales": 2
+  }
+ ],
+ "encabezados": [
+  [
+   {
+    "tipo": "vacia",
+    "ancho": 1,
+    "alto": 3
+   },
+   {
+    "tipo": "grupo",
+    "nodo": 0,
+    "titulo": "Total",
+    "campo": null,
+    "ancho": 6,
+    "alto": 1,
+    "hoja": false,
+    "plegado": false
+   },
+   {
+    "tipo": "vacia",
+    "ancho": 2,
+    "alto": 2
+   }
+  ],
+  [
+   {
+    "tipo": "grupo",
+    "nodo": 1,
+    "titulo": "2025",
+    "campo": "fecha",
+    "ancho": 2,
+    "alto": 1,
+    "hoja": true,
+    "plegado": false
+   },
+   {
+    "tipo": "grupo",
+    "nodo": 2,
+    "titulo": "2026",
+    "campo": "fecha",
+    "ancho": 2,
+    "alto": 1,
+    "hoja": true,
+    "plegado": false
+   },
+   {
+    "tipo": "grupo",
+    "nodo": 3,
+    "titulo": "Ninguno",
+    "campo": "fecha",
+    "ancho": 2,
+    "alto": 1,
+    "hoja": true,
+    "plegado": false
+   }
+  ],
+  [
+   {
+    "tipo": "medida",
+    "nodo": 1,
+    "medida": "monto",
+    "titulo": "monto",
+    "orden": null
+   },
+   {
+    "tipo": "medida",
+    "nodo": 1,
+    "medida": "cantidad",
+    "titulo": "cantidad",
+    "orden": null
+   },
+   {
+    "tipo": "medida",
+    "nodo": 2,
+    "medida": "monto",
+    "titulo": "monto",
+    "orden": null
+   },
+   {
+    "tipo": "medida",
+    "nodo": 2,
+    "medida": "cantidad",
+    "titulo": "cantidad",
+    "orden": null
+   },
+   {
+    "tipo": "medida",
+    "nodo": 3,
+    "medida": "monto",
+    "titulo": "monto",
+    "orden": null
+   },
+   {
+    "tipo": "medida",
+    "nodo": 3,
+    "medida": "cantidad",
+    "titulo": "cantidad",
+    "orden": null
+   },
+   {
+    "tipo": "medida",
+    "nodo": 0,
+    "medida": "monto",
+    "titulo": "monto",
+    "orden": null
+   },
+   {
+    "tipo": "medida",
+    "nodo": 0,
+    "medida": "cantidad",
+    "titulo": "cantidad",
+    "orden": null
+   }
+  ]
+ ],
+ "columnas": [
+  {
+   "nodo": 1,
+   "medida": 0
+  },
+  {
+   "nodo": 1,
+   "medida": 1
+  },
+  {
+   "nodo": 2,
+   "medida": 0
+  },
+  {
+   "nodo": 2,
+   "medida": 1
+  },
+  {
+   "nodo": 3,
+   "medida": 0
+  },
+  {
+   "nodo": 3,
+   "medida": 1
+  },
+  {
+   "nodo": 0,
+   "medida": 0
+  },
+  {
+   "nodo": 0,
+   "medida": 1
+  }
+ ],
+ "filas": [
+  {
+   "nodo": 0,
+   "titulo": "Total",
+   "campo": null,
+   "nivel": 0,
+   "hoja": false,
+   "plegado": false,
+   "valores": [
+    69362019,
+    3.040549828178694,
+    72110808,
+    3.0328418230563003,
+    2511699,
+    3.056603773584906,
+    143984526,
+    3.037
+   ]
+  },
+  {
+   "nodo": 15,
+   "titulo": "Centro",
+   "campo": "Sucursal",
+   "nivel": 1,
+   "hoja": false,
+   "plegado": false,
+   "valores": [
+    15421406,
+    2.9873015873015873,
+    13353185,
+    3.027681660899654,
+    438081,
+    2.7,
+    29212672,
+    3.001628664495114
+   ]
+  },
+  {
+   "nodo": 31,
+   "titulo": "T1 2025",
+   "campo": "fecha",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    3651076,
+    2.9295774647887325,
+    null,
+    null,
+    null,
+    null,
+    3651076,
+    2.9295774647887325
+   ]
+  },
+  {
+   "nodo": 30,
+   "titulo": "T2 2025",
+   "campo": "fecha",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    3970162,
+    2.8902439024390243,
+    null,
+    null,
+    null,
+    null,
+    3970162,
+    2.8902439024390243
+   ]
+  },
+  {
+   "nodo": 43,
+   "titulo": "T3 2025",
+   "campo": "fecha",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    3641699,
+    2.876543209876543,
+    null,
+    null,
+    null,
+    null,
+    3641699,
+    2.876543209876543
+   ]
+  },
+  {
+   "nodo": 32,
+   "titulo": "T4 2025",
+   "campo": "fecha",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    4158469,
+    3.246913580246914,
+    null,
+    null,
+    null,
+    null,
+    4158469,
+    3.246913580246914
+   ]
+  },
+  {
+   "nodo": 16,
+   "titulo": "T1 2026",
+   "campo": "fecha",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    null,
+    null,
+    3545891,
+    2.835616438356164,
+    null,
+    null,
+    3545891,
+    2.835616438356164
+   ]
+  },
+  {
+   "nodo": 36,
+   "titulo": "T2 2026",
+   "campo": "fecha",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    null,
+    null,
+    2576872,
+    2.793103448275862,
+    null,
+    null,
+    2576872,
+    2.793103448275862
+   ]
+  },
+  {
+   "nodo": 41,
+   "titulo": "T3 2026",
+   "campo": "fecha",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    null,
+    null,
+    3427093,
+    3.4078947368421053,
+    null,
+    null,
+    3427093,
+    3.4078947368421053
+   ]
+  },
+  {
+   "nodo": 40,
+   "titulo": "T4 2026",
+   "campo": "fecha",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    null,
+    null,
+    3803329,
+    3.0121951219512195,
+    null,
+    null,
+    3803329,
+    3.0121951219512195
+   ]
+  },
+  {
+   "nodo": 50,
+   "titulo": "Ninguno",
+   "campo": "fecha",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    null,
+    null,
+    null,
+    null,
+    438081,
+    2.7,
+    438081,
+    2.7
+   ]
+  },
+  {
+   "nodo": 3,
+   "titulo": "Norte",
+   "campo": "Sucursal",
+   "nivel": 1,
+   "hoja": false,
+   "plegado": false,
+   "valores": [
+    13072663,
+    2.982698961937716,
+    14553916,
+    2.9514563106796117,
+    280836,
+    3.1666666666666665,
+    27907415,
+    2.968543046357616
+   ]
+  },
+  {
+   "nodo": 25,
+   "titulo": "T1 2025",
+   "campo": "fecha",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    3947252,
+    2.9625,
+    null,
+    null,
+    null,
+    null,
+    3947252,
+    2.9625
+   ]
+  },
+  {
+   "nodo": 19,
+   "titulo": "T2 2025",
+   "campo": "fecha",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    2280368,
+    2.7540983606557377,
+    null,
+    null,
+    null,
+    null,
+    2280368,
+    2.7540983606557377
+   ]
+  },
+  {
+   "nodo": 34,
+   "titulo": "T3 2025",
+   "campo": "fecha",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    4147986,
+    3.1294117647058823,
+    null,
+    null,
+    null,
+    null,
+    4147986,
+    3.1294117647058823
+   ]
+  },
+  {
+   "nodo": 4,
+   "titulo": "T4 2025",
+   "campo": "fecha",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    2697057,
+    3.0317460317460316,
+    null,
+    null,
+    null,
+    null,
+    2697057,
+    3.0317460317460316
+   ]
+  },
+  {
+   "nodo": 23,
+   "titulo": "T1 2026",
+   "campo": "fecha",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    null,
+    null,
+    2812641,
+    3.015873015873016,
+    null,
+    null,
+    2812641,
+    3.015873015873016
+   ]
+  },
+  {
+   "nodo": 14,
+   "titulo": "T2 2026",
+   "campo": "fecha",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    null,
+    null,
+    4477212,
+    2.6206896551724137,
+    null,
+    null,
+    4477212,
+    2.6206896551724137
+   ]
+  },
+  {
+   "nodo": 8,
+   "titulo": "T3 2026",
+   "campo": "fecha",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    null,
+    null,
+    3860155,
+    3.0609756097560976,
+    null,
+    null,
+    3860155,
+    3.0609756097560976
+   ]
+  },
+  {
+   "nodo": 44,
+   "titulo": "T4 2026",
+   "campo": "fecha",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    null,
+    null,
+    3403908,
+    3.155844155844156,
+    null,
+    null,
+    3403908,
+    3.155844155844156
+   ]
+  },
+  {
+   "nodo": 48,
+   "titulo": "Ninguno",
+   "campo": "fecha",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    null,
+    null,
+    null,
+    null,
+    280836,
+    3.1666666666666665,
+    280836,
+    3.1666666666666665
+   ]
+  },
+  {
+   "nodo": 1,
+   "titulo": "Puerto",
+   "campo": "Sucursal",
+   "nivel": 1,
+   "hoja": false,
+   "plegado": false,
+   "valores": [
+    13159845,
+    3.0921985815602837,
+    15493530,
+    3.0776699029126213,
+    505239,
+    3.4545454545454546,
+    29158614,
+    3.0913621262458473
+   ]
+  },
+  {
+   "nodo": 2,
+   "titulo": "T1 2025",
+   "campo": "fecha",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    3338722,
+    3.1971830985915495,
+    null,
+    null,
+    null,
+    null,
+    3338722,
+    3.1971830985915495
+   ]
+  },
+  {
+   "nodo": 38,
+   "titulo": "T2 2025",
+   "campo": "fecha",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    2924673,
+    3.090909090909091,
+    null,
+    null,
+    null,
+    null,
+    2924673,
+    3.090909090909091
+   ]
+  },
+  {
+   "nodo": 7,
+   "titulo": "T3 2025",
+   "campo": "fecha",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    3508034,
+    3.1466666666666665,
+    null,
+    null,
+    null,
+    null,
+    3508034,
+    3.1466666666666665
+   ]
+  },
+  {
+   "nodo": 20,
+   "titulo": "T4 2025",
+   "campo": "fecha",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    3388416,
+    2.9285714285714284,
+    null,
+    null,
+    null,
+    null,
+    3388416,
+    2.9285714285714284
+   ]
+  },
+  {
+   "nodo": 46,
+   "titulo": "T1 2026",
+   "campo": "fecha",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    null,
+    null,
+    3818798,
+    2.9285714285714284,
+    null,
+    null,
+    3818798,
+    2.9285714285714284
+   ]
+  },
+  {
+   "nodo": 24,
+   "titulo": "T2 2026",
+   "campo": "fecha",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    null,
+    null,
+    4312926,
+    3.102272727272727,
+    null,
+    null,
+    4312926,
+    3.102272727272727
+   ]
+  },
+  {
+   "nodo": 35,
+   "titulo": "T3 2026",
+   "campo": "fecha",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    null,
+    null,
+    2957983,
+    2.970149253731343,
+    null,
+    null,
+    2957983,
+    2.970149253731343
+   ]
+  },
+  {
+   "nodo": 21,
+   "titulo": "T4 2026",
+   "campo": "fecha",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    null,
+    null,
+    4403823,
+    3.261904761904762,
+    null,
+    null,
+    4403823,
+    3.261904761904762
+   ]
+  },
+  {
+   "nodo": 47,
+   "titulo": "Ninguno",
+   "campo": "fecha",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    null,
+    null,
+    null,
+    null,
+    505239,
+    3.4545454545454546,
+    505239,
+    3.4545454545454546
+   ]
+  },
+  {
+   "nodo": 10,
+   "titulo": "Sur",
+   "campo": "Sucursal",
+   "nivel": 1,
+   "hoja": false,
+   "plegado": false,
+   "valores": [
+    13369910,
+    3.1745454545454543,
+    14629070,
+    3.164429530201342,
+    713664,
+    2.4285714285714284,
+    28712644,
+    3.151618398637138
+   ]
+  },
+  {
+   "nodo": 11,
+   "titulo": "T1 2025",
+   "campo": "fecha",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    3651429,
+    3.4078947368421053,
+    null,
+    null,
+    null,
+    null,
+    3651429,
+    3.4078947368421053
+   ]
+  },
+  {
+   "nodo": 29,
+   "titulo": "T2 2025",
+   "campo": "fecha",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    3450380,
+    3.028169014084507,
+    null,
+    null,
+    null,
+    null,
+    3450380,
+    3.028169014084507
+   ]
+  },
+  {
+   "nodo": 37,
+   "titulo": "T3 2025",
+   "campo": "fecha",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    3478963,
+    3,
+    null,
+    null,
+    null,
+    null,
+    3478963,
+    3
+   ]
+  },
+  {
+   "nodo": 45,
+   "titulo": "T4 2025",
+   "campo": "fecha",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    2789138,
+    3.2542372881355934,
+    null,
+    null,
+    null,
+    null,
+    2789138,
+    3.2542372881355934
+   ]
+  },
+  {
+   "nodo": 39,
+   "titulo": "T1 2026",
+   "campo": "fecha",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    null,
+    null,
+    4613475,
+    3.3488372093023258,
+    null,
+    null,
+    4613475,
+    3.3488372093023258
+   ]
+  },
+  {
+   "nodo": 33,
+   "titulo": "T2 2026",
+   "campo": "fecha",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    null,
+    null,
+    2948142,
+    3.216666666666667,
+    null,
+    null,
+    2948142,
+    3.216666666666667
+   ]
+  },
+  {
+   "nodo": 13,
+   "titulo": "T3 2026",
+   "campo": "fecha",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    null,
+    null,
+    3923122,
+    2.8735632183908044,
+    null,
+    null,
+    3923122,
+    2.8735632183908044
+   ]
+  },
+  {
+   "nodo": 12,
+   "titulo": "T4 2026",
+   "campo": "fecha",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    null,
+    null,
+    3144331,
+    3.2615384615384615,
+    null,
+    null,
+    3144331,
+    3.2615384615384615
+   ]
+  },
+  {
+   "nodo": 42,
+   "titulo": "Ninguno",
+   "campo": "fecha",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    null,
+    null,
+    null,
+    null,
+    713664,
+    2.4285714285714284,
+    713664,
+    2.4285714285714284
+   ]
+  },
+  {
+   "nodo": 5,
+   "titulo": "Ninguno",
+   "campo": "Sucursal",
+   "nivel": 1,
+   "hoja": false,
+   "plegado": false,
+   "valores": [
+    14338195,
+    2.979591836734694,
+    14081107,
+    2.940766550522648,
+    573879,
+    3.6666666666666665,
+    28993181,
+    2.9747048903878586
+   ]
+  },
+  {
+   "nodo": 18,
+   "titulo": "T1 2025",
+   "campo": "fecha",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    4442034,
+    2.9450549450549453,
+    null,
+    null,
+    null,
+    null,
+    4442034,
+    2.9450549450549453
+   ]
+  },
+  {
+   "nodo": 28,
+   "titulo": "T2 2025",
+   "campo": "fecha",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    2869764,
+    3.265625,
+    null,
+    null,
+    null,
+    null,
+    2869764,
+    3.265625
+   ]
+  },
+  {
+   "nodo": 26,
+   "titulo": "T3 2025",
+   "campo": "fecha",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    3493021,
+    3.0454545454545454,
+    null,
+    null,
+    null,
+    null,
+    3493021,
+    3.0454545454545454
+   ]
+  },
+  {
+   "nodo": 6,
+   "titulo": "T4 2025",
+   "campo": "fecha",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    3533376,
+    2.712328767123288,
+    null,
+    null,
+    null,
+    null,
+    3533376,
+    2.712328767123288
+   ]
+  },
+  {
+   "nodo": 17,
+   "titulo": "T1 2026",
+   "campo": "fecha",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    null,
+    null,
+    4288287,
+    2.9770114942528734,
+    null,
+    null,
+    4288287,
+    2.9770114942528734
+   ]
+  },
+  {
+   "nodo": 22,
+   "titulo": "T2 2026",
+   "campo": "fecha",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    null,
+    null,
+    3617613,
+    2.914285714285714,
+    null,
+    null,
+    3617613,
+    2.914285714285714
+   ]
+  },
+  {
+   "nodo": 9,
+   "titulo": "T3 2026",
+   "campo": "fecha",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    null,
+    null,
+    2880080,
+    2.746031746031746,
+    null,
+    null,
+    2880080,
+    2.746031746031746
+   ]
+  },
+  {
+   "nodo": 27,
+   "titulo": "T4 2026",
+   "campo": "fecha",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    null,
+    null,
+    3295127,
+    3.1044776119402986,
+    null,
+    null,
+    3295127,
+    3.1044776119402986
+   ]
+  },
+  {
+   "nodo": 49,
+   "titulo": "Ninguno",
+   "campo": "fecha",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    null,
+    null,
+    null,
+    null,
+    573879,
+    3.6666666666666665,
+    573879,
+    3.6666666666666665
+   ]
+  }
+ ]
+}

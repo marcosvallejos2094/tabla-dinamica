@@ -1,0 +1,479 @@
+{
+ "registros": 3000,
+ "totalRegistros": 3000,
+ "niveles": {
+  "filas": [
+   "cliente",
+   "estado"
+  ],
+  "columnas": [
+   "pagado"
+  ]
+ },
+ "medidas": [
+  {
+   "nombre": "cliente",
+   "etiqueta": "Cliente",
+   "decimales": 0
+  },
+  {
+   "nombre": "__recuento",
+   "etiqueta": "Recuento",
+   "decimales": 0
+  }
+ ],
+ "encabezados": [
+  [
+   {
+    "tipo": "vacia",
+    "ancho": 1,
+    "alto": 3
+   },
+   {
+    "tipo": "grupo",
+    "nodo": 0,
+    "titulo": "Total",
+    "campo": null,
+    "ancho": 4,
+    "alto": 1,
+    "hoja": false,
+    "plegado": false
+   },
+   {
+    "tipo": "vacia",
+    "ancho": 2,
+    "alto": 2
+   }
+  ],
+  [
+   {
+    "tipo": "grupo",
+    "nodo": 2,
+    "titulo": "No",
+    "campo": "pagado",
+    "ancho": 2,
+    "alto": 1,
+    "hoja": true,
+    "plegado": false
+   },
+   {
+    "tipo": "grupo",
+    "nodo": 1,
+    "titulo": "Sí",
+    "campo": "pagado",
+    "ancho": 2,
+    "alto": 1,
+    "hoja": true,
+    "plegado": false
+   }
+  ],
+  [
+   {
+    "tipo": "medida",
+    "nodo": 2,
+    "medida": "cliente",
+    "titulo": "Cliente",
+    "orden": null
+   },
+   {
+    "tipo": "medida",
+    "nodo": 2,
+    "medida": "__recuento",
+    "titulo": "Recuento",
+    "orden": null
+   },
+   {
+    "tipo": "medida",
+    "nodo": 1,
+    "medida": "cliente",
+    "titulo": "Cliente",
+    "orden": null
+   },
+   {
+    "tipo": "medida",
+    "nodo": 1,
+    "medida": "__recuento",
+    "titulo": "Recuento",
+    "orden": null
+   },
+   {
+    "tipo": "medida",
+    "nodo": 0,
+    "medida": "cliente",
+    "titulo": "Cliente",
+    "orden": null
+   },
+   {
+    "tipo": "medida",
+    "nodo": 0,
+    "medida": "__recuento",
+    "titulo": "Recuento",
+    "orden": null
+   }
+  ]
+ ],
+ "columnas": [
+  {
+   "nodo": 2,
+   "medida": 0
+  },
+  {
+   "nodo": 2,
+   "medida": 1
+  },
+  {
+   "nodo": 1,
+   "medida": 0
+  },
+  {
+   "nodo": 1,
+   "medida": 1
+  },
+  {
+   "nodo": 0,
+   "medida": 0
+  },
+  {
+   "nodo": 0,
+   "medida": 1
+  }
+ ],
+ "filas": [
+  {
+   "nodo": 0,
+   "titulo": "Total",
+   "campo": null,
+   "nivel": 0,
+   "hoja": false,
+   "plegado": false,
+   "valores": [
+    4,
+    906,
+    4,
+    2094,
+    4,
+    3000
+   ]
+  },
+  {
+   "nodo": 9,
+   "titulo": "Ana",
+   "campo": "Cliente",
+   "nivel": 1,
+   "hoja": false,
+   "plegado": false,
+   "valores": [
+    1,
+    200,
+    1,
+    488,
+    1,
+    688
+   ]
+  },
+  {
+   "nodo": 15,
+   "titulo": "Borrador",
+   "campo": "estado",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    1,
+    64,
+    1,
+    172,
+    1,
+    236
+   ]
+  },
+  {
+   "nodo": 10,
+   "titulo": "Hecho",
+   "campo": "estado",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    1,
+    74,
+    1,
+    157,
+    1,
+    231
+   ]
+  },
+  {
+   "nodo": 13,
+   "titulo": "Anulado",
+   "campo": "estado",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    1,
+    62,
+    1,
+    159,
+    1,
+    221
+   ]
+  },
+  {
+   "nodo": 3,
+   "titulo": "Ana (2)",
+   "campo": "Cliente",
+   "nivel": 1,
+   "hoja": false,
+   "plegado": false,
+   "valores": [
+    1,
+    201,
+    1,
+    456,
+    1,
+    657
+   ]
+  },
+  {
+   "nodo": 4,
+   "titulo": "Borrador",
+   "campo": "estado",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    1,
+    63,
+    1,
+    157,
+    1,
+    220
+   ]
+  },
+  {
+   "nodo": 12,
+   "titulo": "Hecho",
+   "campo": "estado",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    1,
+    67,
+    1,
+    150,
+    1,
+    217
+   ]
+  },
+  {
+   "nodo": 18,
+   "titulo": "Anulado",
+   "campo": "estado",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    1,
+    71,
+    1,
+    149,
+    1,
+    220
+   ]
+  },
+  {
+   "nodo": 1,
+   "titulo": "Beto",
+   "campo": "Cliente",
+   "nivel": 1,
+   "hoja": false,
+   "plegado": false,
+   "valores": [
+    1,
+    197,
+    1,
+    464,
+    1,
+    661
+   ]
+  },
+  {
+   "nodo": 14,
+   "titulo": "Borrador",
+   "campo": "estado",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    1,
+    68,
+    1,
+    141,
+    1,
+    209
+   ]
+  },
+  {
+   "nodo": 11,
+   "titulo": "Hecho",
+   "campo": "estado",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    1,
+    58,
+    1,
+    159,
+    1,
+    217
+   ]
+  },
+  {
+   "nodo": 2,
+   "titulo": "Anulado",
+   "campo": "estado",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    1,
+    71,
+    1,
+    164,
+    1,
+    235
+   ]
+  },
+  {
+   "nodo": 7,
+   "titulo": "Carla",
+   "campo": "Cliente",
+   "nivel": 1,
+   "hoja": false,
+   "plegado": false,
+   "valores": [
+    1,
+    217,
+    1,
+    473,
+    1,
+    690
+   ]
+  },
+  {
+   "nodo": 8,
+   "titulo": "Borrador",
+   "campo": "estado",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    1,
+    77,
+    1,
+    143,
+    1,
+    220
+   ]
+  },
+  {
+   "nodo": 17,
+   "titulo": "Hecho",
+   "campo": "estado",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    1,
+    78,
+    1,
+    159,
+    1,
+    237
+   ]
+  },
+  {
+   "nodo": 16,
+   "titulo": "Anulado",
+   "campo": "estado",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    1,
+    62,
+    1,
+    171,
+    1,
+    233
+   ]
+  },
+  {
+   "nodo": 5,
+   "titulo": "Ninguno",
+   "campo": "Cliente",
+   "nivel": 1,
+   "hoja": false,
+   "plegado": false,
+   "valores": [
+    0,
+    91,
+    0,
+    213,
+    0,
+    304
+   ]
+  },
+  {
+   "nodo": 6,
+   "titulo": "Borrador",
+   "campo": "estado",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    0,
+    27,
+    0,
+    75,
+    0,
+    102
+   ]
+  },
+  {
+   "nodo": 19,
+   "titulo": "Hecho",
+   "campo": "estado",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    0,
+    29,
+    0,
+    61,
+    0,
+    90
+   ]
+  },
+  {
+   "nodo": 20,
+   "titulo": "Anulado",
+   "campo": "estado",
+   "nivel": 2,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    0,
+    35,
+    0,
+    77,
+    0,
+    112
+   ]
+  }
+ ]
+}

@@ -1,0 +1,300 @@
+// Estructura de la página de documentación. Una sola plantilla; los textos de
+// cada idioma vienen de sitio/contenido/<idioma>.mjs y el código de los
+// ejemplos de sitio/codigos.mjs. La usa herramientas/documentacion.mjs.
+
+import { EJEMPLOS, FRAMEWORKS } from "./codigos.mjs";
+import { GITHUB, ICONO_GITHUB, LOGO } from "./iconos.mjs";
+import { GESTORES, cafeFlotante, comparacion, escapar, funcionaCon, instalador, pie } from "./partes.mjs";
+
+export const IDIOMAS = [
+    { codigo: "es", carpeta: "", nombre: "Español" },
+    { codigo: "gn", carpeta: "gn/", nombre: "Avañeʼẽ" },
+    { codigo: "jopara", carpeta: "jopara/", nombre: "Jopara" },
+    { codigo: "en", carpeta: "en/", nombre: "English" },
+    { codigo: "pt", carpeta: "pt/", nombre: "Português" },
+    { codigo: "zh", carpeta: "zh/", nombre: "中文" },
+];
+
+/** Bloque de código con su lenguaje (la barra, el resaltado y «Copiar» los pone sitio.js). */
+function codigo(texto, lenguaje) {
+    return `<pre data-lenguaje="${escapar(lenguaje)}"><code>${escapar(texto.trim())}</code></pre>`;
+}
+
+function atributos(mapa) {
+    return Object.entries(mapa).map(([k, v]) => (v === true ? ` ${k}` : ` ${k}="${escapar(v)}"`)).join("");
+}
+
+/** Pestañas accesibles (las maneja sitio.js): `elementos` es `[[título, html], …]`. */
+function pestanas(id, elementos, etiqueta) {
+    const lista = elementos.map(([titulo], i) =>
+        `<button type="button" role="tab" id="pt-${id}-${i}" aria-controls="pp-${id}-${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${escapar(titulo)}</button>`).join("");
+    const paneles = elementos.map(([, html], i) =>
+        `<div class="pestanas-panel" role="tabpanel" id="pp-${id}-${i}" aria-labelledby="pt-${id}-${i}" tabindex="0"${i === 0 ? "" : " hidden"}>${html}</div>`).join("");
+    return `<div class="pestanas" data-pestanas><div class="pestanas-lista" role="tablist" aria-label="${escapar(etiqueta)}">${lista}</div>${paneles}</div>`;
+}
+
+function tablaEjemplo(id, locale, extra = {}) {
+    return `<tabla-dinamica data-ejemplo="${id}"${atributos({ ...EJEMPLOS[id], idioma: locale, "zona-horaria": "America/Asuncion", ...extra })}></tabla-dinamica>`;
+}
+
+function codigoEjemplo(id, cuerpo = "") {
+    const html = `<tabla-dinamica${atributos(EJEMPLOS[id])}></tabla-dinamica>`;
+    return codigo(`${html}\n\n<script type="module">\n  import "tabla-dinamica";\n\n  const tabla = document.querySelector("tabla-dinamica");\n  await tabla.cargar({ datos, campos });${cuerpo ? `\n${cuerpo}` : ""}\n</script>`, "HTML");
+}
+
+/** Selector segmentado (botones con aria-pressed) para los controles de los ejemplos. */
+function segmentado(control, opciones, elegido, etiqueta) {
+    const botones = opciones
+        .map(([valor, texto]) => `<button type="button" data-valor="${escapar(valor)}" aria-pressed="${valor === elegido}">${escapar(texto)}</button>`)
+        .join("");
+    return `<div class="segmentado" role="group" aria-label="${escapar(etiqueta)}" data-control="${control}">${botones}</div>`;
+}
+
+function tabla(filas, encabezados) {
+    const cuerpo = filas.map((celdas) => `<tr>${celdas.map((c, i) => `<td>${i === 0 ? `<code>${escapar(c)}</code>` : c}</td>`).join("")}</tr>`).join("");
+    return `<table class="tabla-doc"><thead><tr>${encabezados.map((e) => `<th>${escapar(e)}</th>`).join("")}</tr></thead><tbody>${cuerpo}</tbody></table>`;
+}
+
+export function pagina(c, idioma) {
+    const raiz = idioma.carpeta ? "../" : "";
+    const t = c.ui;
+    // Guaraní y jopara no tienen formato propio en Intl: la tabla los resuelve con su paquete.
+    const idiomaTabla = ["gn", "jopara"].includes(c.codigo) ? c.codigo : c.locale;
+    const f = c.funcionalidades.items;
+    const nav = c.nav;
+    const enlacesIdioma = IDIOMAS.map((i) => `<link rel="alternate" hreflang="${i.codigo}" href="${raiz}${i.carpeta}index.html">`).join("\n    ");
+    const opcionesIdioma = IDIOMAS.map((i) => `<option value="${raiz}${i.carpeta}index.html"${i.codigo === idioma.codigo ? " selected" : ""}>${i.nombre}</option>`).join("");
+
+    const cabecera = `
+    <header class="cabecera">
+        <a class="marca" href="#introduccion">${LOGO}<span>tabla-dinamica</span></a>
+        <nav class="nav-principal" aria-label="${escapar(t.menu)}">
+            <a href="#funcionalidades">${escapar(nav.funcionalidades)}</a>
+            <a href="#implementacion">${escapar(nav.implementacion)}</a>
+            <a href="#referencia">${escapar(nav.referencia)}</a>
+            <a href="#comparacion">${escapar(nav.comparacion)}</a>
+            <a href="#probar">${escapar(nav.probar)}</a>
+        </nav>
+        <div class="cabecera-derecha">
+            <label class="selector-idioma">
+                <span class="oculto">${escapar(t.idioma)}</span>
+                <select data-selector-idioma>${opcionesIdioma}</select>
+            </label>
+            <div class="selector-tema" role="group" aria-label="${escapar(t.tema)}">
+                <button type="button" data-tema="auto">${escapar(t.tema_auto)}</button>
+                <button type="button" data-tema="light">${escapar(t.tema_claro)}</button>
+                <button type="button" data-tema="dark">${escapar(t.tema_oscuro)}</button>
+            </div>
+            <a class="enlace-github" href="${GITHUB}" target="_blank" rel="noopener" aria-label="${escapar(t.github)}" title="${escapar(t.github)}">${ICONO_GITHUB}</a>
+            <button type="button" class="boton-menu" aria-expanded="false" aria-controls="indice">${escapar(t.indice)}</button>
+        </div>
+    </header>`;
+
+    const i = c.introduccion;
+    const heroe = `
+    <section class="heroe" id="introduccion">
+        <div class="heroe-texto">
+            <h1>${escapar(i.titulo)}</h1>
+            <p class="bajada">${i.bajada}</p>
+            <div class="acciones">
+                <a class="boton boton-principal" href="#implementacion">${escapar(i.empezar)}</a>
+                <a class="boton" href="#probar">${escapar(i.probar)}</a>
+            </div>
+            ${instalador(t)}
+            ${funcionaCon(i.funciona_con)}
+        </div>
+        <div class="escena" data-escena>
+            <div class="hoja-fondo" aria-hidden="true"></div>
+            <div class="ventana" id="marco-principal">
+                <div class="ventana-barra">
+                    <span class="ventana-titulo">${escapar(i.demo)}</span>
+                    ${segmentado("estilo", [["base", t.estilo_base], ["bootstrap", "Bootstrap"], ["marca", t.estilo_marca], ["heredar", t.estilo_heredar]], "base", t.estilo)}
+                    ${segmentado("densidad", [["compacta", t.compacta], ["normal", t.normal], ["amplia", t.amplia]], "normal", t.densidad)}
+                </div>
+                <div class="ventana-cuerpo">${tablaEjemplo("principal", idiomaTabla)}</div>
+            </div>
+            <p class="pista" id="pie-principal">${escapar(i.cargando)}</p>
+        </div>
+        <dl class="cifras">
+            <div><dt>${escapar(i.cifras[0])}</dt><dd id="cifra-tiempo">—</dd></div>
+            <div><dt>${escapar(i.cifras[1])}</dt><dd>0</dd></div>
+            <div><dt>${escapar(i.cifras[2])}</dt><dd>≈ 145 KB</dd></div>
+            <div><dt>${escapar(i.cifras[3])}</dt><dd>6</dd></div>
+        </dl>
+    </section>`;
+
+    const p = c.proposito;
+    const proposito = `
+            <section id="proposito">
+                <h2>${escapar(p.titulo)}</h2>
+                ${p.parrafos.map((x) => `<p class="bajada">${x}</p>`).join("\n                ")}
+                <div class="puntos">
+                    ${p.puntos.map(([titulo, texto]) => `<div><h3>${escapar(titulo)}</h3><p>${texto}</p></div>`).join("\n                    ")}
+                </div>
+            </section>`;
+
+    // Cada funcionalidad: texto, y pestañas «Ejemplo | Código».
+    const funcionalidad = (id, ejemplo, codigoHtml) => `
+                <section id="${id}" class="funcionalidad">
+                    <h3>${escapar(f[id].titulo)}</h3>
+                    <p>${f[id].texto}</p>
+                    ${pestanas(id, [[t.ejemplo, ejemplo], [t.codigo, codigoHtml]], f[id].titulo)}
+                </section>`;
+    const marco = (contenido) => `<div class="ejemplo">${contenido}</div>`;
+    const salida = (nombre, texto) => `<pre class="salida" data-salida="${nombre}">${escapar(texto)}</pre>`;
+    const pagos = c.demo.valores.pagos.slice(1, 3).map((v) => JSON.stringify(v)).join(", ");
+
+    const funcionalidades = `
+            <section id="funcionalidades">
+                <h2>${escapar(c.funcionalidades.titulo)}</h2>
+                <p class="bajada">${c.funcionalidades.bajada}</p>
+                ${funcionalidad("agrupar", marco(tablaEjemplo("agrupar", idiomaTabla)), codigoEjemplo("agrupar"))}
+                ${funcionalidad("fechas", marco(tablaEjemplo("fechas", idiomaTabla)) + marco(tablaEjemplo("hora", idiomaTabla)), codigoEjemplo("fechas") + codigo(`<tabla-dinamica${atributos(EJEMPLOS.hora)}></tabla-dinamica>`, "HTML"))}
+                ${funcionalidad("tipos", marco(tablaEjemplo("tipos", idiomaTabla)), codigoEjemplo("tipos") + codigo(FRAMEWORKS.campos, "JavaScript"))}
+                ${funcionalidad("medidas", marco(tablaEjemplo("medidas", idiomaTabla)), codigoEjemplo("medidas"))}
+                ${funcionalidad("mostrar-como", marco(tablaEjemplo("mostrar", idiomaTabla)), codigoEjemplo("mostrar"))}
+                ${funcionalidad("filtros", marco(tablaEjemplo("filtros", idiomaTabla)), codigoEjemplo("filtros", `\n  tabla.filtrar([\n    { campo: "pago", valores: [${pagos}] },\n    { campo: "fecha", desde: "2026-01-01" },\n  ]);`))}
+                ${funcionalidad("estado", marco(`<div class="fila-acciones">
+                        <button type="button" data-accion-estado="guardar">${escapar(t.guardar)}</button>
+                        <button type="button" data-accion-estado="cambiar">${escapar(t.cambiar)}</button>
+                        <button type="button" data-accion-estado="restaurar" disabled>${escapar(t.restaurar)}</button>
+                        <button type="button" data-accion-estado="datos">${escapar(t.datos_nuevos)}</button>
+                    </div>${tablaEjemplo("estado", idiomaTabla)}${salida("estado", t.salida_estado)}`), codigoEjemplo("estado", `\n  const guardado = JSON.stringify(tabla.estado);   // localStorage, URL, base de datos…\n  tabla.restaurar(JSON.parse(guardado));\n  await tabla.actualizar(datosNuevos);              // conserva la vista`))}
+                ${funcionalidad("eventos", marco(tablaEjemplo("eventos", idiomaTabla) + salida("eventos", t.salida_eventos)), codigoEjemplo("eventos", `\n  tabla.addEventListener("celda", (e) => {\n    const { filtros, medida, valor, nuevaVentana } = e.detail;\n  });`))}
+                ${funcionalidad("exportar", marco(`<div class="fila-acciones"><button type="button" class="boton-principal" data-descargar>${escapar(t.descargar)}</button></div>${tablaEjemplo("exportar", idiomaTabla)}`), codigoEjemplo("exportar", `\n  tabla.descargar();   // o motor.xlsx() → Uint8Array`))}
+                ${funcionalidad("estilos", marco(`<div class="controles">
+                        ${segmentado("tema", [["", t.tema_auto], ["claro", t.tema_claro], ["oscuro", t.tema_oscuro], ["heredar", t.estilo_heredar]], "", t.tema)}
+                        ${segmentado("densidad", [["compacta", t.compacta], ["", t.normal], ["amplia", t.amplia]], "", t.densidad)}
+                    </div>${tablaEjemplo("estilos", idiomaTabla)}`), codigoEjemplo("estilos", `\n  // tema="auto | claro | oscuro | heredar" · densidad="compacta | normal | amplia"\n  // Variables CSS: --tdin-acento, --tdin-radio, --tdin-fuente…`))}
+                ${funcionalidad("idiomas", marco(`<div class="controles">${segmentado("idioma", [["es-PY", "Español"], ["gn", "Avañeʼẽ"], ["jopara", "Jopara"], ["en-US", "English"], ["pt-BR", "Português"], ["zh-CN", "中文"]], idiomaTabla, t.idioma)}</div>${tablaEjemplo("idiomas", idiomaTabla)}`), codigoEjemplo("idiomas", `\n  // <tabla-dinamica idioma="en-US">  ·  agregarIdioma("fr", { … })`))}
+            </section>`;
+
+    const m = c.implementacion;
+    const frameworks = pestanas("frameworks", [
+        ["JavaScript", `<p>${m.puro}</p>${codigo(FRAMEWORKS.puro, "JavaScript")}`],
+        ["React", `<p>${m.react}</p>${codigo(FRAMEWORKS.react, "JSX")}<p>${m.react_tipos}</p>${codigo(FRAMEWORKS.reactTipos, "TypeScript")}`],
+        ["Next.js", `<p>${m.next}</p>${codigo(FRAMEWORKS.next, "JSX")}`],
+        ["Vue", `<p>${m.vue}</p>${codigo(FRAMEWORKS.vueConfig, "JavaScript")}${codigo(FRAMEWORKS.vue, "Vue")}`],
+        ["Angular", `<p>${m.angular}</p>${codigo(FRAMEWORKS.angular, "TypeScript")}`],
+        ["Solid", `<p>${m.solid}</p>${codigo(FRAMEWORKS.solid, "JSX")}`],
+        ["Node", `<p>${m.node}</p>${codigo(FRAMEWORKS.node, "JavaScript")}`],
+    ], "Frameworks");
+    const implementacion = `
+            <section id="implementacion">
+                <h2>${escapar(m.titulo)}</h2>
+                <p class="bajada">${m.bajada}</p>
+                <h3 id="instalar">${escapar(m.instalar.titulo)}</h3>
+                <p>${m.instalar.texto}</p>
+                ${pestanas("gestores", GESTORES.map(([nombre, comando]) => [nombre, codigo(comando, "Terminal")]), t.gestor)}
+                <p>${m.instalar.cdn}</p>
+                ${codigo(`<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tabla-dinamica/dist/tabla_dinamica.css">\n<script type="module" src="https://cdn.jsdelivr.net/npm/tabla-dinamica/dist/tabla_dinamica.js"></script>`, "HTML")}
+                <h3 id="frameworks">Frameworks</h3>
+                ${frameworks}
+                <p class="nota">${m.nota}</p>
+            </section>`;
+
+    const r = c.referencia;
+    const referencia = `
+            <section id="referencia">
+                <h2>${escapar(r.titulo)}</h2>
+                <h3>${escapar(r.atributos_titulo)}</h3>
+                ${tabla(r.atributos, r.columnas)}
+                <h3>${escapar(r.metodos_titulo)}</h3>
+                ${tabla(r.metodos, r.columnas)}
+                <h3>${escapar(r.eventos_titulo)}</h3>
+                ${tabla(r.eventos, r.columnas)}
+                <h3>${escapar(r.motor_titulo)}</h3>
+                ${tabla(r.motor, r.columnas)}
+                <h3>${escapar(r.variables_titulo)}</h3>
+                <p>${r.variables}</p>
+            </section>`;
+
+    const q = c.probar;
+    const probar = `
+            <section id="probar">
+                <h2>${escapar(q.titulo)}</h2>
+                <p class="bajada">${q.bajada}</p>
+                <div class="disposicion-probar">
+                    <div class="entrada-datos">
+                        <textarea id="entrada" spellcheck="false" aria-label="${escapar(q.titulo)}" placeholder="${escapar(q.placeholder)}"></textarea>
+                        <div class="fila-acciones">
+                            <button type="button" class="boton-principal" id="usar">${escapar(q.armar)}</button>
+                            <input type="file" id="archivo" accept=".csv,.json,.txt,text/csv,application/json">
+                            <label class="boton" for="archivo">${escapar(q.elegir)}</label>
+                            <button type="button" id="ejemplo-datos">${escapar(q.ejemplo)}</button>
+                        </div>
+                        <p class="estado-datos" id="estado-datos" role="status"></p>
+                    </div>
+                    <div class="campos-detectados">
+                        <h3>${escapar(q.campos_titulo)}</h3>
+                        <div id="campos"><p class="estado-datos">${escapar(q.campos_vacio)}</p></div>
+                    </div>
+                </div>
+                <div class="ejemplo"><tabla-dinamica id="tabla-propia" idioma="${idiomaTabla}" titulo="${escapar(q.titulo_tabla)}"></tabla-dinamica></div>
+            </section>`;
+
+    const entrada = (href, texto, nivel = 1) => `<li class="nivel-${nivel}"><a href="#${href}">${escapar(texto)}</a></li>`;
+    const lateral = `
+            <aside class="lateral" id="indice" aria-label="${escapar(t.en_esta_pagina)}">
+                <p class="lateral-titulo">${escapar(t.en_esta_pagina)}</p>
+                <ul>
+                    ${entrada("introduccion", nav.introduccion)}
+                    ${entrada("proposito", nav.proposito)}
+                    ${entrada("funcionalidades", nav.funcionalidades)}
+                    ${Object.keys(f).map((id) => entrada(id, f[id].titulo, 2)).join("\n                    ")}
+                    ${entrada("implementacion", nav.implementacion)}
+                    ${entrada("instalar", m.instalar.titulo, 2)}
+                    ${entrada("frameworks", "Frameworks", 2)}
+                    ${entrada("referencia", nav.referencia)}
+                    ${entrada("comparacion", nav.comparacion)}
+                    ${entrada("probar", nav.probar)}
+                    ${entrada("creditos", nav.creditos)}
+                </ul>
+            </aside>`;
+
+    const textosSitio = { ui: t, probar: q, demo: c.demo, locale: c.locale, introduccion: { listo: i.listo } };
+
+    return `<!doctype html>
+<html lang="${c.html_lang}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>${escapar(c.titulo)}</title>
+    <meta name="description" content="${escapar(c.descripcion)}">
+    ${enlacesIdioma}
+    <link rel="stylesheet" href="${raiz}recursos/base.css">
+    <link rel="stylesheet" href="${raiz}recursos/codigo.css">
+    <link rel="stylesheet" href="${raiz}recursos/portada.css">
+    <link rel="stylesheet" href="${raiz}recursos/cierre.css">
+    <link rel="stylesheet" href="${raiz}recursos/secciones.css">
+    <link rel="stylesheet" href="${raiz}lib/tabla_dinamica.css">
+</head>
+<body>
+    <a class="saltar" href="#contenido">${escapar(t.saltar)}</a>
+    ${cabecera}
+    <main id="contenido">
+    ${heroe}
+        <div class="documento">
+            <div class="contenido">
+            ${proposito}
+            ${funcionalidades}
+            ${implementacion}
+            ${referencia}
+            ${comparacion(c.comparacion)}
+            ${probar}
+            </div>
+            ${lateral}
+        </div>
+    </main>
+
+    ${pie(c, IDIOMAS, raiz)}
+    ${cafeFlotante(c.creditos, t)}
+
+    <script type="application/json" id="textos-sitio">${JSON.stringify(textosSitio).replaceAll("<", "\\u003c")}</script>
+    <script type="module" src="${raiz}recursos/sitio.js"></script>
+    <script type="module" src="${raiz}recursos/ejemplos.js"></script>
+    <script type="module" src="${raiz}recursos/probar.js"></script>
+</body>
+</html>
+`;
+}

@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>tabla-dinamica · ejemplo</title>
+    <link rel="stylesheet" href="../dist/tabla_dinamica.css">
+    <style>
+        /* La página del ejemplo: sus propios colores, para mostrar cómo se integra la tabla. */
+        :root {
+            --pagina-fondo: #ffffff;
+            --pagina-texto: #1f2328;
+            --pagina-suave: #656d76;
+            --pagina-borde: #dcdfe3;
+            --pagina-control: #f3f4f6;
+            color-scheme: light;
+        }
+
+        :root[data-theme="dark"] {
+            --pagina-fondo: #16181b;
+            --pagina-texto: #e4e6e9;
+            --pagina-suave: #9aa3ad;
+            --pagina-borde: #30353b;
+            --pagina-control: #22262b;
+            color-scheme: dark;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) {
+                --pagina-fondo: #16181b;
+                --pagina-texto: #e4e6e9;
+                --pagina-suave: #9aa3ad;
+                --pagina-borde: #30353b;
+                --pagina-control: #22262b;
+                color-scheme: dark;
+            }
+        }
+
+        body {
+            margin: 0;
+            padding: 16px 24px 32px;
+            background: var(--pagina-fondo);
+            color: var(--pagina-texto);
+            font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            transition: background-color 200ms ease-out, color 200ms ease-out;
+        }
+
+        header {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 24px;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        h1 { margin: 0; font-size: 1.15rem; font-weight: 600; letter-spacing: -0.01em; }
+        .nota { color: var(--pagina-suave); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+        .controles { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-left: auto; }
+
+        /* Selector segmentado hecho con radios: accesible con teclado y lector de pantalla. */
+        .segmentado {
+            display: inline-flex;
+            gap: 2px;
+            margin: 0;
+            padding: 2px;
+            border: 0;
+            border-radius: 8px;
+            background: var(--pagina-control);
+            font-size: 0.8125rem;
+        }
+        .segmentado legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+        .segmentado input { position: absolute; opacity: 0; pointer-events: none; }
+        .segmentado label {
+            padding: 4px 10px;
+            border-radius: 6px;
+            color: var(--pagina-suave);
+            cursor: pointer;
+            user-select: none;
+        }
+        .segmentado input:checked + label {
+            background: var(--pagina-fondo);
+            box-shadow: 0 0 0 1px var(--pagina-borde);
+            color: var(--pagina-texto);
+            font-weight: 500;
+        }
+        .segmentado input:focus-visible + label { outline: 2px solid var(--pagina-suave); outline-offset: 1px; }
+
+        .tarjeta { border-radius: 12px; }
+
+        pre {
+            max-height: 160px;
+            overflow: auto;
+            margin: 16px 0 0;
+            padding: 8px;
+            border-radius: 6px;
+            background: var(--pagina-control);
+            color: var(--pagina-suave);
+            font-size: 12px;
+        }
+
+        /* --- Estilo «Bootstrap»: la página define sus variables, como lo haría
+               Bootstrap (u Odoo). La tabla las toma sola, sin configuración. --- */
+        .estilo-bootstrap {
+            --bs-primary: #6f42c1;
+            --bs-body-bg: #ffffff;
+            --bs-body-color: #212529;
+            --bs-secondary-color: #6c757d;
+            --bs-tertiary-bg: #f8f9fa;
+            --bs-secondary-bg: #e9ecef;
+            --bs-border-color: #dee2e6;
+            --bs-border-radius: 0.375rem;
+        }
+        :root[data-theme="dark"] .estilo-bootstrap,
+        :root.oscuro-auto .estilo-bootstrap {
+            --bs-primary: #a98eda;
+            --bs-body-bg: #212529;
+            --bs-body-color: #dee2e6;
+            --bs-secondary-color: #a7acb1;
+            --bs-tertiary-bg: #2b3035;
+            --bs-secondary-bg: #343a40;
+            --bs-border-color: #495057;
+        }
+
+        /* --- Estilo «Marca propia»: el proyecto pisa unas pocas variables. --- */
+        .estilo-marca { font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif; }
+        .estilo-marca tabla-dinamica {
+            --tdin-acento: #0f766e;
+            --tdin-radio: 2px;
+            --tdin-radio-menu: 4px;
+            --tdin-peso-total: 700;
+        }
+        :root:is([data-theme="dark"], .oscuro-auto) .estilo-marca tabla-dinamica { --tdin-acento: #5eead4; }
+
+        /* --- Estilo «Heredar»: una tarjeta con colores propios; la tabla los toma. --- */
+        .estilo-heredar .tarjeta {
+            padding: 16px;
+            background: #fbf7f0;
+            color: #3b2f2a;
+            font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+        }
+        .estilo-heredar tabla-dinamica { --tdin-fondo-pagina: #fbf7f0; --tdin-acento: #9a3412; --tdin-acento-texto: #fff7ed; }
+        :root:is([data-theme="dark"], .oscuro-auto) .estilo-heredar .tarjeta { background: #2a211c; color: #f1e7dc; }
+        :root:is([data-theme="dark"], .oscuro-auto) .estilo-heredar tabla-dinamica {
+            --tdin-fondo-pagina: #2a211c;
+            --tdin-acento: #fdba74;
+            --tdin-acento-texto: #2a211c;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Ventas</h1>
+        <span class="nota" id="nota"></span>
+        <div class="controles">
+            <fieldset class="segmentado" data-control="tema">
+                <legend>Tema</legend>
+                <input type="radio" name="tema" id="tema-auto" value="auto" checked><label for="tema-auto">Auto</label>
+                <input type="radio" name="tema" id="tema-claro" value="light"><label for="tema-claro">Claro</label>
+                <input type="radio" name="tema" id="tema-oscuro" value="dark"><label for="tema-oscuro">Oscuro</label>
+            </fieldset>
+            <fieldset class="segmentado" data-control="estilo">
+                <legend>Estilo</legend>
+                <input type="radio" name="estilo" id="estilo-base" value="base" checked><label for="estilo-base">Predeterminado</label>
+                <input type="radio" name="estilo" id="estilo-bootstrap" value="bootstrap"><label for="estilo-bootstrap">Bootstrap</label>
+                <input type="radio" name="estilo" id="estilo-marca" value="marca"><label for="estilo-marca">Marca propia</label>
+                <input type="radio" name="estilo" id="estilo-heredar" value="heredar"><label for="estilo-heredar">Heredar</label>
+            </fieldset>
+            <fieldset class="segmentado" data-control="densidad">
+                <legend>Densidad</legend>
+                <input type="radio" name="densidad" id="densidad-compacta" value="compacta"><label for="densidad-compacta">Compacta</label>
+                <input type="radio" name="densidad" id="densidad-normal" value="normal" checked><label for="densidad-normal">Normal</label>
+                <input type="radio" name="densidad" id="densidad-amplia" value="amplia"><label for="densidad-amplia">Amplia</label>
+            </fieldset>
+        </div>
+    </header>
+
+    <main id="estilo">
+        <section class="tarjeta">
+            <tabla-dinamica id="tabla" filas="sucursal" medidas="total" orden="total desc" titulo="Ventas" zona-horaria="America/Asuncion"></tabla-dinamica>
+        </section>
+    </main>
+
+    <pre id="celda">Tocá un valor para ver su filtro.</pre>
+
+    <script type="module">
+        import "../dist/tabla_dinamica.js";
+
+        // Datos inventados con semilla fija: el ejemplo se ve igual cada vez.
+        let semilla = 7;
+        const azar = () => ((semilla = (semilla * 1664525 + 1013904223) >>> 0) / 2 ** 32);
+        const elegir = (lista) => lista[Math.floor(azar() * lista.length)];
+
+        const sucursales = ["Centro", "Costanera", "Mercado", "Norte", "Parque", "Terminal", "Universidad"];
+        const categorias = ["Hamburguesas", "Bebidas", "Postres", "Combos", "Acompañamientos"];
+        const pagos = ["Efectivo", "Tarjeta", "Transferencia", "QR"];
+        const estados = ["borrador", "pagado", "anulado"];
+        const etiquetas = [[1, "Delivery"], [2, "Promo"], [3, "App"]];
+        // Clientes inventados; dos se llaman igual a propósito.
+        const clientes = [[1, "Ana Benítez"], [2, "Carlos Duarte"], [3, "Ana Benítez"], [4, "Luis Giménez"], [5, "Marta Ruiz"]];
+        const desde = Date.UTC(2025, 0, 1);
+        const dias = Math.floor((Date.UTC(2026, 10, 28) - desde) / 86400000);
+
+        const datos = [];
+        for (let i = 0; i < 100000; i++) {
+            const cantidad = 1 + Math.floor(azar() * 4);
+            datos.push({
+                sucursal: elegir(sucursales),
+                categoria: elegir(categorias),
+                pago: elegir(pagos),
+                fecha: new Date(desde + Math.floor(azar() * dias) * 86400000).toISOString().slice(0, 10),
+                momento: new Date(desde + Math.floor(azar() * dias * 86400000)).toISOString(),
+                cliente: azar() < 0.05 ? false : elegir(clientes),
+                pagado: azar() < 0.8,
+                estado: elegir(estados),
+                etiquetas: etiquetas.filter(() => azar() < 0.3),
+                cantidad,
+                total: cantidad * (15000 + Math.round(azar() * 40) * 1000),
+            });
+        }
+
+        const tabla = document.getElementById("tabla");
+        const inicio = performance.now();
+        await tabla.cargar({
+            datos,
+            campos: {
+                sucursal: { etiqueta: "Sucursal" },
+                categoria: { etiqueta: "Categoría" },
+                pago: { etiqueta: "Medio de pago" },
+                fecha: { tipo: "fecha", etiqueta: "Fecha" },
+                momento: { tipo: "fechahora", etiqueta: "Fecha y hora" },
+                cliente: { tipo: "relacion", etiqueta: "Cliente" },
+                pagado: { tipo: "booleano", etiqueta: "Pagado" },
+                estado: { tipo: "seleccion", etiqueta: "Estado", opciones: [["borrador", "Borrador"], ["pagado", "Pagado"], ["anulado", "Anulado"]] },
+                etiquetas: { tipo: "etiquetas", etiqueta: "Etiquetas" },
+                cantidad: { tipo: "numero", etiqueta: "Unidades", decimales: 0 },
+                total: { tipo: "numero", etiqueta: "Venta", decimales: 0, formato: "moneda", moneda: "PYG" },
+            },
+        });
+        const milisegundos = performance.now() - inicio;
+        document.getElementById("nota").textContent =
+            `${datos.length.toLocaleString("es-PY")} registros · ${milisegundos.toFixed(0)} ms`;
+
+        // Controles del ejemplo. El tema lo marca la PÁGINA (data-theme en <html>),
+        // como haría cualquier proyecto: la tabla, en automático, lo sigue sola.
+        const raiz = document.documentElement;
+        const sistemaOscuro = matchMedia("(prefers-color-scheme: dark)");
+        const marcarAuto = () => raiz.classList.toggle("oscuro-auto", !raiz.hasAttribute("data-theme") && sistemaOscuro.matches);
+        sistemaOscuro.addEventListener("change", marcarAuto);
+        const estilo = document.getElementById("estilo");
+        const aplicar = {
+            tema: (valor) => {
+                if (valor === "auto") raiz.removeAttribute("data-theme");
+                else raiz.setAttribute("data-theme", valor);
+                marcarAuto();
+            },
+            estilo: (valor) => {
+                estilo.className = valor === "base" ? "" : `estilo-${valor}`;
+                if (valor === "heredar") tabla.setAttribute("tema", "heredar");
+                else tabla.removeAttribute("tema");
+            },
+            densidad: (valor) => (valor === "normal" ? tabla.removeAttribute("densidad") : tabla.setAttribute("densidad", valor)),
+        };
+        for (const grupo of document.querySelectorAll("[data-control]")) {
+            const control = grupo.dataset.control;
+            const guardado = localStorage.getItem(`ejemplo-${control}`);
+            if (guardado) grupo.querySelector(`input[value="${guardado}"]`).checked = true;
+            aplicar[control](grupo.querySelector("input:checked").value);
+            grupo.addEventListener("change", (evento) => {
+                aplicar[control](evento.target.value);
+                localStorage.setItem(`ejemplo-${control}`, evento.target.value);
+            });
+        }
+
+        tabla.addEventListener("celda", (evento) => {
+            document.getElementById("celda").textContent = JSON.stringify(evento.detail, null, 2);
+        });
+    </script>
+</body>
+</html>

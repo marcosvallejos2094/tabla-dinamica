@@ -1,0 +1,235 @@
+{
+ "vista": {
+  "registros": 862,
+  "totalRegistros": 3000,
+  "niveles": {
+   "filas": [
+    "sucursal"
+   ],
+   "columnas": [
+    "fecha:anio"
+   ]
+  },
+  "medidas": [
+   {
+    "nombre": "monto",
+    "etiqueta": "monto",
+    "decimales": 0
+   }
+  ],
+  "encabezados": [
+   [
+    {
+     "tipo": "vacia",
+     "ancho": 1,
+     "alto": 3
+    },
+    {
+     "tipo": "grupo",
+     "nodo": 0,
+     "titulo": "Total",
+     "campo": null,
+     "ancho": 2,
+     "alto": 1,
+     "hoja": false,
+     "plegado": false
+    },
+    {
+     "tipo": "vacia",
+     "ancho": 1,
+     "alto": 2
+    }
+   ],
+   [
+    {
+     "tipo": "grupo",
+     "nodo": 1,
+     "titulo": "2025",
+     "campo": "fecha",
+     "ancho": 1,
+     "alto": 1,
+     "hoja": true,
+     "plegado": false
+    },
+    {
+     "tipo": "grupo",
+     "nodo": 2,
+     "titulo": "2026",
+     "campo": "fecha",
+     "ancho": 1,
+     "alto": 1,
+     "hoja": true,
+     "plegado": false
+    }
+   ],
+   [
+    {
+     "tipo": "medida",
+     "nodo": 1,
+     "medida": "monto",
+     "titulo": "monto",
+     "orden": null
+    },
+    {
+     "tipo": "medida",
+     "nodo": 2,
+     "medida": "monto",
+     "titulo": "monto",
+     "orden": null
+    },
+    {
+     "tipo": "medida",
+     "nodo": 0,
+     "medida": "monto",
+     "titulo": "monto",
+     "orden": null
+    }
+   ]
+  ],
+  "columnas": [
+   {
+    "nodo": 1,
+    "medida": 0
+   },
+   {
+    "nodo": 2,
+    "medida": 0
+   },
+   {
+    "nodo": 0,
+    "medida": 0
+   }
+  ],
+  "filas": [
+   {
+    "nodo": 0,
+    "titulo": "Total",
+    "campo": null,
+    "nivel": 0,
+    "hoja": false,
+    "plegado": false,
+    "valores": [
+     21020735,
+     20115945,
+     41136680
+    ]
+   },
+   {
+    "nodo": 1,
+    "titulo": "Centro",
+    "campo": "Sucursal",
+    "nivel": 1,
+    "hoja": true,
+    "plegado": false,
+    "valores": [
+     5190299,
+     3283129,
+     8473428
+    ]
+   },
+   {
+    "nodo": 2,
+    "titulo": "Norte",
+    "campo": "Sucursal",
+    "nivel": 1,
+    "hoja": true,
+    "plegado": false,
+    "valores": [
+     4442059,
+     4316782,
+     8758841
+    ]
+   },
+   {
+    "nodo": 3,
+    "titulo": "Puerto",
+    "campo": "Sucursal",
+    "nivel": 1,
+    "hoja": true,
+    "plegado": false,
+    "valores": [
+     4164002,
+     4738275,
+     8902277
+    ]
+   },
+   {
+    "nodo": 4,
+    "titulo": "Sur",
+    "campo": "Sucursal",
+    "nivel": 1,
+    "hoja": true,
+    "plegado": false,
+    "valores": [
+     3403365,
+     3618865,
+     7022230
+    ]
+   },
+   {
+    "nodo": 5,
+    "titulo": "Ninguno",
+    "campo": "Sucursal",
+    "nivel": 1,
+    "hoja": true,
+    "plegado": false,
+    "valores": [
+     3821010,
+     4158894,
+     7979904
+    ]
+   }
+  ]
+ },
+ "celda": [
+  {
+   "campo": "sucursal",
+   "etiqueta": "Norte",
+   "valor": "Norte"
+  },
+  {
+   "campo": "fecha",
+   "etiqueta": "2025",
+   "granularidad": "anio",
+   "desde": "2025-01-01",
+   "hasta": "2025-12-31"
+  }
+ ],
+ "estado": {
+  "filas": {
+   "niveles": [
+    "sucursal"
+   ],
+   "abiertos": [
+    []
+   ]
+  },
+  "columnas": {
+   "niveles": [
+    "fecha:anio"
+   ],
+   "abiertos": [
+    []
+   ]
+  },
+  "medidas": [
+   "monto"
+  ],
+  "orden": null,
+  "filtros": [
+   {
+    "campo": "fecha",
+    "desde": "2025-06-01",
+    "hasta": "2026-06-30"
+   },
+   {
+    "campo": "cliente",
+    "valores": [
+     1,
+     4
+    ],
+    "incluirVacio": true
+   }
+  ]
+ }
+}

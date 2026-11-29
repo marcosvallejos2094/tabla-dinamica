@@ -1,0 +1,259 @@
+# tabla-dinamica
+
+Tabla dinámica (pivot) para cualquier página web, **sin dependencias**.
+El cálculo lo hace un núcleo en Rust compilado a WebAssembly que viaja dentro
+del mismo archivo JS: no hay que configurar el empaquetador ni servir un `.wasm`.
+
+- Agrupa filas y columnas por niveles; abrir y cerrar cada grupo, como el pivot de Odoo.
+- Relaciones por id (homónimos numerados «(2)»), booleanos, selección y campos de varios valores.
+- Fechas por año, trimestre, mes, semana ISO o día; fecha y hora también por hora, en la zona horaria que se pida.
+- Medidas: suma, promedio, mínimo, máximo, recuento y recuento de distintos.
+- Formatos de moneda (con conversión por tasa), porcentaje y horas.
+- Filtros por valores y por rangos, con chips; conservan lo abierto.
+- Estado para guardar y restaurar (niveles, abiertos, medidas, orden, filtros), y recarga de datos sin perder la vista.
+- Ordenar filas tocando la medida; invertir ejes; expandir todo.
+- Exporta a `.xlsx` con título y encabezados combinados.
+- Tema claro y oscuro; todo se ajusta con variables CSS `--tdin-*`.
+- En español (por defecto), inglés, portugués y chino; `agregarIdioma()` suma otros.
+- Un elemento HTML estándar: JavaScript puro, React, Next, Vue, Angular, Solid o Node (sin interfaz).
+- 200 000 registros en dos ejes se calculan en menos de 100 ms.
+
+Documentación completa en español, inglés, portugués y chino, con ejemplos en
+vivo y «probá con tus datos»: se genera en `docs/` desde `sitio/`
+(`npm run docs` la arma y la sirve en `http://127.0.0.1:8000/docs/`).
+
+## Instalación
+
+```sh
+npm install tabla-dinamica      # o: pnpm add · yarn add · bun add tabla-dinamica
+deno add npm:tabla-dinamica
+```
+
+## Uso
+
+```html
+<link rel="stylesheet" href="node_modules/tabla-dinamica/dist/tabla_dinamica.css">
+<script type="module">
+  import "tabla-dinamica";
+
+  await document.querySelector("tabla-dinamica").cargar({
+    datos: [
+      { sucursal: "Centro", fecha: "2026-11-02", total: 125000 },
+      { sucursal: "Norte",  fecha: "2026-11-03", total: 98000 },
+    ],
+    campos: {
+      sucursal: { etiqueta: "Sucursal" },
+      fecha:    { tipo: "fecha", etiqueta: "Fecha" },
+      total:    { tipo: "numero", etiqueta: "Venta (Gs)", decimales: 0 },
+    },
+  });
+</script>
+
+<tabla-dinamica filas="sucursal" columnas="fecha:mes" medidas="total"></tabla-dinamica>
+```
+
+### Campos
+
+| `tipo` | Para qué | Opciones |
+|---|---|---|
+| `texto` (por defecto) | agrupar | `etiqueta`, `medida` |
+| `relacion` | agrupar por id; valor `[id, nombre]` o `{ id, etiqueta }` | `etiqueta`, `medida` (por defecto sí) |
+| `booleano` | agrupar en Sí / No | `etiqueta` |
+| `seleccion` | agrupar con etiqueta y orden de cada opción | `opciones: [[valor, etiqueta], …]` |
+| `etiquetas` | varios valores por registro (many2many) | `etiqueta`, `medida` |
+| `fecha` | agrupar por período (ver abajo) | `etiqueta` |
+| `fechahora` | además `:hora` y `:dia_hora`; texto sin zona = UTC (como Odoo) | `utc` |
+| `numero` | medir | `agregador` (`suma`, `promedio`, `minimo`, `maximo`), `decimales`, `formato` (`moneda`, `porcentaje`, `horas`), `moneda`, `campoMoneda` + `tasas` |
+
+Períodos de fecha (`campo:periodo`), con los nombres de Odoo traducidos:
+
+| Línea de tiempo (con año) | Partes de la fecha (sin año, para comparar entre años) |
+|---|---|
+| `anio` Año | `numero_trimestre` Trimestre (T1…T4) |
+| `trimestre` Trimestre y año (T4 2026) | `numero_mes` Mes (enero…diciembre) |
+| `mes` Mes y año (noviembre 2026) — el de por defecto | `numero_semana` Semana (S1…S53) |
+| `semana` Semana y año (S48 2026) | `dia_mes` Día del mes (1…31) |
+| `dia` Día (28 nov 2026) | `dia_semana` Día de la semana (lunes…domingo) |
+| `dia_hora` Día y hora (solo `fechahora`) | `hora` Hora del día, 00:00…23:00 (solo `fechahora`) |
+
+`__recuento` cuenta registros. Un campo de categoría con `medida: true` (o una
+`relacion`) aparece en Medidas como recuento de distintos. `false` cuenta como
+vacío, salvo en `booleano`.
+
+### Estilos: que parezca parte del proyecto
+
+La tabla no impone su aspecto:
+
+- **Hereda la fuente** de la página y su tamaño es relativo (`0.875em`).
+- **Con Bootstrap** en la página (Odoo también lo usa), toma solas sus
+  variables: `--bs-primary`, `--bs-body-bg`, `--bs-border-color`, `--bs-border-radius`…
+- **Modo oscuro del proyecto**: en automático sigue a `.dark`, `[data-theme="dark"]`,
+  `[data-bs-theme="dark"]` o `[data-color-scheme="dark"]` (y sus versiones claras);
+  sin marca, al sistema.
+- **`tema="heredar"`**: se mimetiza con el contenedor (color de texto, fondo y
+  fuente); bordes y fondos salen de ese color. Darle a `--tdin-fondo-pagina` el
+  fondo real del contenedor, para lo que queda fijo al hacer scroll y para los menús.
+- **`densidad="compacta" | "normal" | "amplia"`**.
+- Sin `!important`: cualquier estilo del proyecto la puede pisar. Las clases
+  `tdin-*` son estables y se pueden usar para retoques.
+- **Capas CSS**: `tabla-dinamica/capa.css` es la misma hoja dentro de
+  `@layer tabla-dinamica`, para proyectos que ordenan sus estilos con `@layer`.
+- Los menús se dibujan con `position: fixed`: no los corta un contenedor con
+  `overflow: hidden`. Su capa es `--tdin-capa-menu` (1000).
+- **Íconos propios**: `personalizarIconos({ filtro: "<svg …>" })` antes de crear las tablas.
+
+Variables (en `tabla-dinamica` o en cualquier contenedor):
+
+| Grupo | Variables |
+|---|---|
+| Tipografía | `--tdin-fuente`, `--tdin-tamanio`, `--tdin-interlineado`, `--tdin-peso-total`, `--tdin-peso-principal` |
+| Espacio | `--tdin-espacio` (unidad base), `--tdin-alto-control`, `--tdin-celda-y`, `--tdin-celda-x`, `--tdin-sangria-base`, `--tdin-sangria` |
+| Forma | `--tdin-radio`, `--tdin-radio-menu`, `--tdin-radio-chip`, `--tdin-grosor-borde` |
+| Color | `--tdin-fondo`, `--tdin-fondo-valor`, `--tdin-fondo-encabezado`, `--tdin-fondo-menu`, `--tdin-fondo-hover`, `--tdin-fondo-pagina`, `--tdin-resaltado`, `--tdin-borde`, `--tdin-texto`, `--tdin-texto-suave`, `--tdin-acento`, `--tdin-acento-texto`, `--tdin-acento-hover`, `--tdin-enlace`, `--tdin-foco`, `--tdin-error`, `--tdin-sombra-menu` |
+| Otros | `--tdin-capa-menu`, `--tdin-transicion`, `--tdin-ancho` |
+
+```css
+/* Ejemplo: la marca del proyecto. */
+.mi-app tabla-dinamica {
+  --tdin-acento: #0f766e;
+  --tdin-radio: 2px;
+}
+```
+
+### Atributos
+
+`tema` (`auto` | `claro` | `oscuro` | `heredar`), `densidad`, `filas`, `columnas`, `medidas` (listas separadas por coma), `orden`
+(`total desc`), `recuento`, `titulo`, `zona-horaria` (`America/Asuncion`),
+`idioma` (formato de números, por defecto `es-PY`), `fuente` (URL de un JSON
+con `{ campos, datos }`), `sin-enlace`, `nombre-archivo` y `abreviar`.
+
+### Montos abreviados
+
+Como en Power BI: `abreviar` muestra `4,2 K`, `1,2 M` o `776 mil M` (en inglés
+`776B`, en portugués `776 bi`, en chino `7760亿`). El valor exacto aparece al
+pasar el mouse y el xlsx lo guarda completo. Porcentajes, ranking y horas no
+se abrevian.
+
+```html
+<tabla-dinamica abreviar></tabla-dinamica>      <!-- toda la tabla -->
+```
+
+```js
+campos: { total: { tipo: "numero", formato: "moneda", abreviar: true } }   // un solo campo
+```
+
+### Mostrar valores como
+
+Cada medida puede verse como su valor o relativa a otra celda, y puede ir
+varias veces con modos distintos (columnas lado a lado). En la interfaz:
+Medidas → Mostrar como → la medida.
+
+```js
+motor.medidas(["total", "total:pct_total", "total:var_columna"]);
+```
+
+| Modo | Qué muestra |
+|---|---|
+| `pct_total`, `pct_fila`, `pct_columna`, `pct_padre` | % del total, de la fila, de la columna o del grupo que la contiene |
+| `acumulado`, `pct_acumulado` | suma de los grupos anteriores (en el orden natural: en el tiempo, para fechas) |
+| `ranking` | puesto entre sus hermanos (1 = el mayor; empates comparten puesto) |
+| `dif_fila`, `var_fila` | diferencia y variación % con la fila anterior (mes contra mes anterior) |
+| `dif_columna`, `var_columna` | diferencia y variación % con la columna anterior (año contra año anterior) |
+
+### Filtros, estado y recarga
+
+```js
+tabla.filtrar([
+  { campo: "sucursal", valores: ["Centro", "Norte"] },
+  { campo: "cliente", valores: [7], incluirVacio: true },   // ids de la relación
+  { campo: "fecha", desde: "2026-01-01", hasta: "2026-03-31" },
+]);
+
+// Guardar y restaurar (en la URL, en una base…).
+tabla.addEventListener("cambio", () => localStorage.vista = JSON.stringify(tabla.estado));
+tabla.restaurar(JSON.parse(localStorage.vista));
+
+// Datos nuevos sin perder niveles, abiertos, medidas, orden ni filtros.
+await tabla.actualizar(datosNuevos);
+```
+
+### Evento `celda`
+
+Al tocar un valor se emite `celda` con los filtros que definen esa celda, para
+que la aplicación abra el detalle:
+
+```js
+tabla.addEventListener("celda", (e) => console.log(e.detail));
+// { filtros: [{ campo: "sucursal", etiqueta: "Centro", valor: "Centro" },
+//             { campo: "fecha", granularidad: "mes", desde: "2026-11-01", hasta: "2026-11-30", … }],
+//   medida: "total", valor: 125000, nuevaVentana: false }
+// nuevaVentana es true con el clic del medio o Ctrl/Cmd + clic.
+```
+
+### Sin interfaz
+
+`MotorTabla` hace lo mismo sin DOM (sirve en Node):
+
+```js
+import { MotorTabla } from "tabla-dinamica";
+const motor = await MotorTabla.crear({ datos, campos });
+motor.filas(["sucursal"]);
+const vista = motor.medidas(["total"]);
+const xlsx = motor.xlsx(); // Uint8Array
+```
+
+## Desarrollo
+
+Requiere Rust con el destino `wasm32-unknown-unknown` y Node 18 o más nuevo.
+
+```sh
+npm run construir   # compila el núcleo y arma dist/
+npm run probar      # pruebas de Node contra dist/
+cd nucleo && cargo test
+```
+
+Para ver el ejemplo (los módulos no cargan desde `file://`):
+
+```sh
+npm run ejemplo     # construye y sirve sin caché en http://127.0.0.1:8000/ejemplos/
+```
+
+## Frameworks
+
+Es un elemento personalizado (`<tabla-dinamica>`), así que funciona en cualquier proyecto:
+
+- **React / Next.js**: se le pasan los datos con `ref.current.cargar({ datos, campos })`; en Next, dentro de un componente `"use client"`.
+- **Vue 3**: `compilerOptions.isCustomElement: (tag) => tag === "tabla-dinamica"` y después se usa normal.
+- **Angular**: `schemas: [CUSTOM_ELEMENTS_SCHEMA]` en el componente.
+- **Solid**: directo; los eventos con `on:celda`.
+
+Los ejemplos completos de cada uno están en la documentación. En renderizado del
+lado del servidor el paquete se puede importar sin errores: el elemento se
+registra solo en el navegador.
+
+## Idiomas
+
+```html
+<tabla-dinamica idioma="en-US"></tabla-dinamica>   <!-- es-PY (por defecto), gn, jopara, en, pt, zh -->
+```
+
+```js
+import { agregarIdioma } from "tabla-dinamica";
+agregarIdioma("fr", { medidas: "Mesures", si: "Oui", nucleo: { total: "Total", ninguno: "Aucun" } });
+```
+
+Lo que falte de un idioma nuevo se toma del español. Con la opción `textos` de
+`cargar()` se pisan textos sueltos.
+
+## Autor y café
+
+Creada por **Marcos Vallejos**, desde Paraguay. Si te ahorró tiempo y querés
+invitarle un café, podés transferir al alias de Paraguay (SIPAP)
+**vallejosmarcos.py@gmail.com**.
+
+## Licencia
+
+[Apache 2.0](LICENSE). Podés usarla, modificarla y distribuirla, también en
+proyectos comerciales. Al redistribuirla, o una obra derivada, hay que
+conservar el aviso de autoría del archivo [NOTICE](NOTICE): creada por Marcos
+Vallejos, de Paraguay.

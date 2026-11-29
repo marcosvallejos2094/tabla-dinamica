@@ -1,0 +1,706 @@
+{
+ "registros": 3000,
+ "totalRegistros": 3000,
+ "niveles": {
+  "filas": [
+   "etiquetas"
+  ],
+  "columnas": [
+   "momento:hora"
+  ]
+ },
+ "medidas": [
+  {
+   "nombre": "monto",
+   "etiqueta": "monto",
+   "decimales": 0
+  }
+ ],
+ "encabezados": [
+  [
+   {
+    "tipo": "vacia",
+    "ancho": 1,
+    "alto": 3
+   },
+   {
+    "tipo": "grupo",
+    "nodo": 0,
+    "titulo": "Total",
+    "campo": null,
+    "ancho": 24,
+    "alto": 1,
+    "hoja": false,
+    "plegado": false
+   },
+   {
+    "tipo": "vacia",
+    "ancho": 1,
+    "alto": 2
+   }
+  ],
+  [
+   {
+    "tipo": "grupo",
+    "nodo": 17,
+    "titulo": "00:00",
+    "campo": "momento",
+    "ancho": 1,
+    "alto": 1,
+    "hoja": true,
+    "plegado": false
+   },
+   {
+    "tipo": "grupo",
+    "nodo": 1,
+    "titulo": "01:00",
+    "campo": "momento",
+    "ancho": 1,
+    "alto": 1,
+    "hoja": true,
+    "plegado": false
+   },
+   {
+    "tipo": "grupo",
+    "nodo": 2,
+    "titulo": "02:00",
+    "campo": "momento",
+    "ancho": 1,
+    "alto": 1,
+    "hoja": true,
+    "plegado": false
+   },
+   {
+    "tipo": "grupo",
+    "nodo": 3,
+    "titulo": "03:00",
+    "campo": "momento",
+    "ancho": 1,
+    "alto": 1,
+    "hoja": true,
+    "plegado": false
+   },
+   {
+    "tipo": "grupo",
+    "nodo": 12,
+    "titulo": "04:00",
+    "campo": "momento",
+    "ancho": 1,
+    "alto": 1,
+    "hoja": true,
+    "plegado": false
+   },
+   {
+    "tipo": "grupo",
+    "nodo": 16,
+    "titulo": "05:00",
+    "campo": "momento",
+    "ancho": 1,
+    "alto": 1,
+    "hoja": true,
+    "plegado": false
+   },
+   {
+    "tipo": "grupo",
+    "nodo": 19,
+    "titulo": "06:00",
+    "campo": "momento",
+    "ancho": 1,
+    "alto": 1,
+    "hoja": true,
+    "plegado": false
+   },
+   {
+    "tipo": "grupo",
+    "nodo": 24,
+    "titulo": "07:00",
+    "campo": "momento",
+    "ancho": 1,
+    "alto": 1,
+    "hoja": true,
+    "plegado": false
+   },
+   {
+    "tipo": "grupo",
+    "nodo": 21,
+    "titulo": "08:00",
+    "campo": "momento",
+    "ancho": 1,
+    "alto": 1,
+    "hoja": true,
+    "plegado": false
+   },
+   {
+    "tipo": "grupo",
+    "nodo": 6,
+    "titulo": "09:00",
+    "campo": "momento",
+    "ancho": 1,
+    "alto": 1,
+    "hoja": true,
+    "plegado": false
+   },
+   {
+    "tipo": "grupo",
+    "nodo": 7,
+    "titulo": "10:00",
+    "campo": "momento",
+    "ancho": 1,
+    "alto": 1,
+    "hoja": true,
+    "plegado": false
+   },
+   {
+    "tipo": "grupo",
+    "nodo": 4,
+    "titulo": "11:00",
+    "campo": "momento",
+    "ancho": 1,
+    "alto": 1,
+    "hoja": true,
+    "plegado": false
+   },
+   {
+    "tipo": "grupo",
+    "nodo": 13,
+    "titulo": "12:00",
+    "campo": "momento",
+    "ancho": 1,
+    "alto": 1,
+    "hoja": true,
+    "plegado": false
+   },
+   {
+    "tipo": "grupo",
+    "nodo": 15,
+    "titulo": "13:00",
+    "campo": "momento",
+    "ancho": 1,
+    "alto": 1,
+    "hoja": true,
+    "plegado": false
+   },
+   {
+    "tipo": "grupo",
+    "nodo": 9,
+    "titulo": "14:00",
+    "campo": "momento",
+    "ancho": 1,
+    "alto": 1,
+    "hoja": true,
+    "plegado": false
+   },
+   {
+    "tipo": "grupo",
+    "nodo": 5,
+    "titulo": "15:00",
+    "campo": "momento",
+    "ancho": 1,
+    "alto": 1,
+    "hoja": true,
+    "plegado": false
+   },
+   {
+    "tipo": "grupo",
+    "nodo": 22,
+    "titulo": "16:00",
+    "campo": "momento",
+    "ancho": 1,
+    "alto": 1,
+    "hoja": true,
+    "plegado": false
+   },
+   {
+    "tipo": "grupo",
+    "nodo": 23,
+    "titulo": "17:00",
+    "campo": "momento",
+    "ancho": 1,
+    "alto": 1,
+    "hoja": true,
+    "plegado": false
+   },
+   {
+    "tipo": "grupo",
+    "nodo": 8,
+    "titulo": "18:00",
+    "campo": "momento",
+    "ancho": 1,
+    "alto": 1,
+    "hoja": true,
+    "plegado": false
+   },
+   {
+    "tipo": "grupo",
+    "nodo": 10,
+    "titulo": "19:00",
+    "campo": "momento",
+    "ancho": 1,
+    "alto": 1,
+    "hoja": true,
+    "plegado": false
+   },
+   {
+    "tipo": "grupo",
+    "nodo": 18,
+    "titulo": "20:00",
+    "campo": "momento",
+    "ancho": 1,
+    "alto": 1,
+    "hoja": true,
+    "plegado": false
+   },
+   {
+    "tipo": "grupo",
+    "nodo": 14,
+    "titulo": "21:00",
+    "campo": "momento",
+    "ancho": 1,
+    "alto": 1,
+    "hoja": true,
+    "plegado": false
+   },
+   {
+    "tipo": "grupo",
+    "nodo": 20,
+    "titulo": "22:00",
+    "campo": "momento",
+    "ancho": 1,
+    "alto": 1,
+    "hoja": true,
+    "plegado": false
+   },
+   {
+    "tipo": "grupo",
+    "nodo": 11,
+    "titulo": "23:00",
+    "campo": "momento",
+    "ancho": 1,
+    "alto": 1,
+    "hoja": true,
+    "plegado": false
+   }
+  ],
+  [
+   {
+    "tipo": "medida",
+    "nodo": 17,
+    "medida": "monto",
+    "titulo": "monto",
+    "orden": null
+   },
+   {
+    "tipo": "medida",
+    "nodo": 1,
+    "medida": "monto",
+    "titulo": "monto",
+    "orden": null
+   },
+   {
+    "tipo": "medida",
+    "nodo": 2,
+    "medida": "monto",
+    "titulo": "monto",
+    "orden": null
+   },
+   {
+    "tipo": "medida",
+    "nodo": 3,
+    "medida": "monto",
+    "titulo": "monto",
+    "orden": null
+   },
+   {
+    "tipo": "medida",
+    "nodo": 12,
+    "medida": "monto",
+    "titulo": "monto",
+    "orden": null
+   },
+   {
+    "tipo": "medida",
+    "nodo": 16,
+    "medida": "monto",
+    "titulo": "monto",
+    "orden": null
+   },
+   {
+    "tipo": "medida",
+    "nodo": 19,
+    "medida": "monto",
+    "titulo": "monto",
+    "orden": null
+   },
+   {
+    "tipo": "medida",
+    "nodo": 24,
+    "medida": "monto",
+    "titulo": "monto",
+    "orden": null
+   },
+   {
+    "tipo": "medida",
+    "nodo": 21,
+    "medida": "monto",
+    "titulo": "monto",
+    "orden": null
+   },
+   {
+    "tipo": "medida",
+    "nodo": 6,
+    "medida": "monto",
+    "titulo": "monto",
+    "orden": null
+   },
+   {
+    "tipo": "medida",
+    "nodo": 7,
+    "medida": "monto",
+    "titulo": "monto",
+    "orden": null
+   },
+   {
+    "tipo": "medida",
+    "nodo": 4,
+    "medida": "monto",
+    "titulo": "monto",
+    "orden": null
+   },
+   {
+    "tipo": "medida",
+    "nodo": 13,
+    "medida": "monto",
+    "titulo": "monto",
+    "orden": null
+   },
+   {
+    "tipo": "medida",
+    "nodo": 15,
+    "medida": "monto",
+    "titulo": "monto",
+    "orden": null
+   },
+   {
+    "tipo": "medida",
+    "nodo": 9,
+    "medida": "monto",
+    "titulo": "monto",
+    "orden": null
+   },
+   {
+    "tipo": "medida",
+    "nodo": 5,
+    "medida": "monto",
+    "titulo": "monto",
+    "orden": null
+   },
+   {
+    "tipo": "medida",
+    "nodo": 22,
+    "medida": "monto",
+    "titulo": "monto",
+    "orden": null
+   },
+   {
+    "tipo": "medida",
+    "nodo": 23,
+    "medida": "monto",
+    "titulo": "monto",
+    "orden": null
+   },
+   {
+    "tipo": "medida",
+    "nodo": 8,
+    "medida": "monto",
+    "titulo": "monto",
+    "orden": null
+   },
+   {
+    "tipo": "medida",
+    "nodo": 10,
+    "medida": "monto",
+    "titulo": "monto",
+    "orden": null
+   },
+   {
+    "tipo": "medida",
+    "nodo": 18,
+    "medida": "monto",
+    "titulo": "monto",
+    "orden": null
+   },
+   {
+    "tipo": "medida",
+    "nodo": 14,
+    "medida": "monto",
+    "titulo": "monto",
+    "orden": null
+   },
+   {
+    "tipo": "medida",
+    "nodo": 20,
+    "medida": "monto",
+    "titulo": "monto",
+    "orden": null
+   },
+   {
+    "tipo": "medida",
+    "nodo": 11,
+    "medida": "monto",
+    "titulo": "monto",
+    "orden": null
+   },
+   {
+    "tipo": "medida",
+    "nodo": 0,
+    "medida": "monto",
+    "titulo": "monto",
+    "orden": null
+   }
+  ]
+ ],
+ "columnas": [
+  {
+   "nodo": 17,
+   "medida": 0
+  },
+  {
+   "nodo": 1,
+   "medida": 0
+  },
+  {
+   "nodo": 2,
+   "medida": 0
+  },
+  {
+   "nodo": 3,
+   "medida": 0
+  },
+  {
+   "nodo": 12,
+   "medida": 0
+  },
+  {
+   "nodo": 16,
+   "medida": 0
+  },
+  {
+   "nodo": 19,
+   "medida": 0
+  },
+  {
+   "nodo": 24,
+   "medida": 0
+  },
+  {
+   "nodo": 21,
+   "medida": 0
+  },
+  {
+   "nodo": 6,
+   "medida": 0
+  },
+  {
+   "nodo": 7,
+   "medida": 0
+  },
+  {
+   "nodo": 4,
+   "medida": 0
+  },
+  {
+   "nodo": 13,
+   "medida": 0
+  },
+  {
+   "nodo": 15,
+   "medida": 0
+  },
+  {
+   "nodo": 9,
+   "medida": 0
+  },
+  {
+   "nodo": 5,
+   "medida": 0
+  },
+  {
+   "nodo": 22,
+   "medida": 0
+  },
+  {
+   "nodo": 23,
+   "medida": 0
+  },
+  {
+   "nodo": 8,
+   "medida": 0
+  },
+  {
+   "nodo": 10,
+   "medida": 0
+  },
+  {
+   "nodo": 18,
+   "medida": 0
+  },
+  {
+   "nodo": 14,
+   "medida": 0
+  },
+  {
+   "nodo": 20,
+   "medida": 0
+  },
+  {
+   "nodo": 11,
+   "medida": 0
+  },
+  {
+   "nodo": 0,
+   "medida": 0
+  }
+ ],
+ "filas": [
+  {
+   "nodo": 0,
+   "titulo": "Total",
+   "campo": null,
+   "nivel": 0,
+   "hoja": false,
+   "plegado": false,
+   "valores": [
+    5847256,
+    6393933,
+    5922623,
+    6005746,
+    4867993,
+    7277736,
+    7425177,
+    6056031,
+    5941348,
+    5867296,
+    5347391,
+    7382492,
+    5932651,
+    5223023,
+    7019755,
+    6536259,
+    5972802,
+    5562889,
+    4970856,
+    5819090,
+    6376512,
+    5302041,
+    5555183,
+    5378443,
+    143984526
+   ]
+  },
+  {
+   "nodo": 1,
+   "titulo": "Delivery",
+   "campo": "etiquetas",
+   "nivel": 1,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    1711907,
+    3027872,
+    2097219,
+    2208813,
+    2083743,
+    2732560,
+    3244021,
+    2892877,
+    2118360,
+    2675549,
+    2214693,
+    2449408,
+    1855595,
+    2135971,
+    3060375,
+    2403375,
+    2200040,
+    2447557,
+    2054563,
+    1984950,
+    1728893,
+    2224354,
+    1994236,
+    2222861,
+    55769792
+   ]
+  },
+  {
+   "nodo": 3,
+   "titulo": "Promo",
+   "campo": "etiquetas",
+   "nivel": 1,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    2670310,
+    2208559,
+    2943948,
+    1763635,
+    2031249,
+    3180234,
+    3103240,
+    2133156,
+    1995650,
+    2332974,
+    2420381,
+    3195447,
+    2494687,
+    1900066,
+    2996516,
+    1994867,
+    2603861,
+    2439908,
+    1746033,
+    2135232,
+    2281643,
+    2394056,
+    2006156,
+    1981222,
+    56953030
+   ]
+  },
+  {
+   "nodo": 2,
+   "titulo": "Ninguno",
+   "campo": "etiquetas",
+   "nivel": 1,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    2313505,
+    2163506,
+    1892471,
+    2963908,
+    1744118,
+    2536654,
+    2290070,
+    2126079,
+    2602831,
+    1961665,
+    1847778,
+    3008854,
+    2361514,
+    2038513,
+    2260665,
+    2578113,
+    2101383,
+    1824467,
+    2113303,
+    2318910,
+    3037123,
+    1677410,
+    2391002,
+    1826847,
+    53980689
+   ]
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+  "name": "tabla-dinamica",
+  "version": "0.1.0",
+  "description": "Tabla dinámica (pivot) sin dependencias para cualquier proyecto web: núcleo en Rust/WebAssembly, componente web y CSS. JavaScript, React, Vue, Angular, Next y Solid; en español, inglés, portugués y chino.",
+  "type": "module",
+  "main": "./dist/tabla_dinamica.js",
+  "module": "./dist/tabla_dinamica.js",
+  "types": "./dist/tabla_dinamica.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/tabla_dinamica.d.ts",
+      "default": "./dist/tabla_dinamica.js"
+    },
+    "./estilos.css": "./dist/tabla_dinamica.css",
+    "./tabla_dinamica.css": "./dist/tabla_dinamica.css",
+    "./capa.css": "./dist/tabla_dinamica.capa.css",
+    "./tabla_dinamica.wasm": "./dist/tabla_dinamica.wasm"
+  },
+  "files": [
+    "dist",
+    "NOTICE"
+  ],
+  "sideEffects": [
+    "./dist/tabla_dinamica.js",
+    "*.css"
+  ],
+  "scripts": {
+    "construir": "node herramientas/construir.mjs",
+    "ejemplo": "node herramientas/construir.mjs && node herramientas/servir.mjs",
+    "docs": "node herramientas/construir.mjs && node herramientas/documentacion.mjs && node herramientas/servir.mjs",
+    "probar": "node --test pruebas/*.test.mjs",
+    "test": "node --test pruebas/*.test.mjs",
+    "prepublishOnly": "node herramientas/construir.mjs && node --test pruebas/*.test.mjs"
+  },
+  "keywords": [
+    "pivot",
+    "pivot-table",
+    "tabla-dinamica",
+    "tabela-dinamica",
+    "数据透视表",
+    "webassembly",
+    "wasm",
+    "rust",
+    "web-component",
+    "custom-element",
+    "react",
+    "vue",
+    "angular",
+    "nextjs",
+    "solidjs",
+    "xlsx",
+    "sin-dependencias",
+    "zero-dependencies"
+  ],
+  "author": "Marcos Vallejos",
+  "license": "Apache-2.0",
+  "homepage": "https://marcosvallejos2094.github.io/tabla-dinamica/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/marcosvallejos2094/tabla-dinamica.git"
+  },
+  "bugs": {
+    "url": "https://github.com/marcosvallejos2094/tabla-dinamica/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

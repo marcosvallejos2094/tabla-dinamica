@@ -1,0 +1,346 @@
+/* Sitio de documentación: propósito, ejemplos, probar, créditos, pie y ajustes
+   para celular (al final, para que pisen a los de escritorio). */
+
+/* --- Propósito ----------------------------------------------------------------------- */
+
+.puntos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 2.5rem;
+    margin-top: 2rem;
+}
+
+.puntos div {
+    padding: 1.25rem 0;
+    border-top: 1px solid var(--borde);
+}
+
+.puntos h3 {
+    margin: 0 0 0.35rem;
+    font-size: 0.975rem;
+}
+
+.puntos p {
+    margin: 0;
+    color: var(--texto-suave);
+    font-size: 0.9rem;
+}
+
+/* --- Funcionalidades y ejemplos -------------------------------------------------------- */
+
+.funcionalidad {
+    margin-top: 3.5rem;
+}
+
+.funcionalidad > h3 {
+    margin-top: 0;
+    font-size: 1.35rem;
+}
+
+.ejemplo {
+    margin: 0 0 1rem;
+    padding: 0.5rem 1rem 1rem;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-grande);
+    background: var(--fondo);
+    box-shadow: var(--sombra);
+}
+
+/* Mientras un ejemplo carga, un esqueleto con la forma de sus renglones (no una caja vacía). */
+tabla-dinamica[data-ejemplo]:not(:has(.tdin-tabla)) .tdin-contenedor {
+    min-height: 13rem;
+    border-radius: var(--radio);
+    background: repeating-linear-gradient(var(--fondo-suave) 0 1.6rem, transparent 1.6rem 1.85rem);
+}
+
+/* Las tablas de ejemplo no se estiran sin fin: scroll propio con encabezados fijos. */
+.ejemplo .tdin-contenedor,
+.ventana .tdin-contenedor {
+    max-height: 27rem;
+}
+
+.ejemplo + .ejemplo {
+    margin-top: 1rem;
+}
+
+.controles,
+.fila-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    padding: 0.5rem 0;
+}
+
+.fila-acciones button,
+.fila-acciones label.boton,
+.alias button {
+    min-height: 2.1rem;
+    padding: 0 0.85rem;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    background: var(--fondo);
+    color: var(--texto);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 120ms ease-out, background-color 120ms ease-out;
+}
+
+.fila-acciones button:hover,
+.alias button:hover {
+    background: var(--fondo-suave);
+}
+
+.fila-acciones button:active,
+.alias button:active {
+    transform: scale(0.97);
+}
+
+.fila-acciones button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+.fila-acciones .boton-principal {
+    border-color: var(--acento);
+    background: var(--acento);
+    color: var(--acento-texto);
+}
+
+.salida {
+    max-height: 14rem;
+    margin-top: 0.75rem;
+    padding: 0.75rem 1rem;
+    overflow: auto;
+    border-radius: var(--radio);
+    background: var(--fondo-codigo);
+    color: var(--texto-suave);
+    font-size: 0.8rem;
+    white-space: pre-wrap;
+}
+
+/* --- Probá con tus datos ---------------------------------------------------------------- */
+
+.disposicion-probar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 15rem;
+    gap: 2rem;
+    margin: 1.5rem 0;
+}
+
+.entrada-datos textarea {
+    width: 100%;
+    min-height: 10rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-grande);
+    background: var(--fondo-codigo);
+    color: var(--texto);
+    font: 0.8125rem/1.55 var(--fuente-codigo);
+    resize: vertical;
+}
+
+.estado-datos {
+    margin: 0.25rem 0 0;
+    color: var(--texto-suave);
+    font-size: 0.875rem;
+}
+
+.estado-datos.error {
+    color: #c2410c;
+}
+
+.campos-detectados h3 {
+    margin-top: 0;
+    font-size: 0.95rem;
+}
+
+#campos {
+    display: grid;
+    gap: 0.45rem;
+}
+
+.campo-detectado {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    align-items: center;
+    font-size: 0.875rem;
+}
+
+.campo-detectado span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.campo-detectado select {
+    padding: 0.2rem 0.4rem;
+    border: 1px solid var(--borde);
+    border-radius: 6px;
+    background: var(--fondo);
+    color: var(--texto);
+    font: inherit;
+}
+
+input[type="file"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+input[type="file"]:focus-visible + label {
+    outline: 2px solid var(--acento);
+    outline-offset: 2px;
+}
+
+/* --- Celular y tableta ----------------------------------------------------------------------- */
+
+@media (max-width: 1000px) {
+    .nav-principal {
+        display: none;
+    }
+
+    .boton-menu {
+        display: inline-block;
+    }
+
+    .documento {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+
+    /* El índice pasa a ser un panel que entra desde la derecha. */
+    .lateral {
+        position: fixed;
+        top: var(--cabecera);
+        right: 0;
+        bottom: 0;
+        z-index: 25;
+        width: min(20rem, 85vw);
+        max-height: none;
+        padding: 1.5rem;
+        border-left: 1px solid var(--borde);
+        background: var(--fondo);
+        box-shadow: -20px 0 40px -20px rgb(16 24 40 / 0.3);
+        transform: translateX(105%);
+        transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .lateral.abierta {
+        transform: none;
+    }
+
+    .puntos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 720px) {
+    .cabecera {
+        gap: 0.75rem;
+        padding: 0 1rem;
+    }
+
+    .marca span,
+    .selector-tema {
+        display: none;
+    }
+
+    .heroe {
+        padding: 3rem 1rem 1rem;
+    }
+
+    /* En pantallas chicas la ventana va plana: inclinada no se podría usar. */
+    .escena {
+        padding: 1rem 0 0;
+    }
+
+    .escena {
+        --sangria: 0px;
+        --ancho-ventana: 100%;
+    }
+
+    .escena::after {
+        display: none;
+    }
+
+    .ventana {
+        transform: none;
+    }
+
+    .hoja-fondo {
+        display: none;
+    }
+
+    .pie-columnas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pie-marca {
+        grid-column: 1 / -1;
+    }
+
+    .cifras {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .puntos,
+    .disposicion-probar {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .documento {
+        padding: 0 1rem 4rem;
+    }
+
+    h2 {
+        margin-top: 4rem;
+        font-size: 1.6rem;
+    }
+
+    .tabla-doc td:first-child {
+        width: auto;
+        overflow-wrap: anywhere;
+    }
+
+    .ejemplo {
+        padding: 0.5rem 0.75rem 0.75rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    /* Sin inclinación ni cambio de ancho: la ventana va plana y entera en su columna. */
+    .escena {
+        --ancho-ventana: calc(100% - var(--sangria));
+    }
+
+    .escena::after {
+        display: none;
+    }
+
+    .pie-fijo,
+    .cafe-flotante {
+        transition: none;
+    }
+
+    .ventana {
+        transform: none;
+        transition: none;
+    }
+
+    .hoja-fondo {
+        display: none;
+    }
+
+    .cafe-panel:popover-open {
+        animation: none;
+    }
+
+    .lateral {
+        transition: none;
+    }
+}

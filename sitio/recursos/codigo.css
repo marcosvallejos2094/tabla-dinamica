@@ -1,0 +1,140 @@
+/* Sitio de documentación: pestañas, bloques de código con aspecto de editor y tablas de referencia. */
+
+/* --- Pestañas ----------------------------------------------------------------- */
+
+.pestanas {
+    margin: 1.25rem 0 0;
+}
+
+.pestanas-lista {
+    display: flex;
+    gap: 0.25rem;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--borde);
+    scrollbar-width: none;
+}
+
+.pestanas-lista [role="tab"] {
+    position: relative;
+    padding: 0.55rem 0.85rem;
+    border: 0;
+    background: none;
+    color: var(--texto-suave);
+    font: inherit;
+    font-size: 0.875rem;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.pestanas-lista [role="tab"]:hover {
+    color: var(--texto);
+}
+
+.pestanas-lista [role="tab"][aria-selected="true"] {
+    color: var(--texto);
+    font-weight: 600;
+}
+
+.pestanas-lista [role="tab"][aria-selected="true"]::after {
+    position: absolute;
+    right: 0.6rem;
+    bottom: -1px;
+    left: 0.6rem;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--acento);
+    content: "";
+}
+
+.pestanas-panel {
+    padding-top: 1rem;
+}
+
+.pestanas-panel:focus-visible {
+    outline-offset: 4px;
+}
+
+/* --- Código: como una pestaña del editor --------------------------------------- */
+
+.bloque-codigo {
+    margin: 1rem 0 1.25rem;
+    overflow: hidden;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-grande);
+    background: var(--fondo-codigo);
+}
+
+.bloque-barra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 2.25rem;
+    padding: 0 0.5rem 0 1rem;
+    border-bottom: 1px solid var(--borde);
+    color: var(--texto-suave);
+    font: 0.75rem var(--fuente-codigo);
+}
+
+.boton-copiar {
+    padding: 0.15rem 0.55rem;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: var(--texto-suave);
+    font: 0.75rem var(--fuente);
+    cursor: pointer;
+}
+
+.boton-copiar:hover {
+    background: var(--fondo);
+    color: var(--texto);
+}
+
+pre {
+    margin: 0;
+    padding: 1rem 1.15rem;
+    overflow-x: auto;
+    font: 0.84rem/1.65 var(--fuente-codigo);
+    tab-size: 2;
+}
+
+pre code {
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    font: inherit;
+}
+
+.tk-clave { color: var(--codigo-clave); }
+.tk-texto { color: var(--codigo-texto); }
+.tk-numero { color: var(--codigo-numero); }
+.tk-comentario { color: var(--codigo-comentario); font-style: italic; }
+
+/* --- Tablas de referencia -------------------------------------------------------- */
+
+.tabla-doc {
+    width: 100%;
+    margin: 0.75rem 0 1.5rem;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.tabla-doc th,
+.tabla-doc td {
+    padding: 0.6rem 1rem 0.6rem 0;
+    border-bottom: 1px solid var(--borde);
+    text-align: left;
+    vertical-align: top;
+}
+
+.tabla-doc th {
+    color: var(--texto-suave);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+.tabla-doc td:first-child {
+    width: 34%;
+}

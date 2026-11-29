@@ -1,0 +1,141 @@
+{
+ "registros": 3000,
+ "totalRegistros": 3000,
+ "niveles": {
+  "filas": [
+   "sucursal"
+  ],
+  "columnas": []
+ },
+ "medidas": [
+  {
+   "nombre": "monto",
+   "etiqueta": "monto",
+   "decimales": 0
+  },
+  {
+   "nombre": "__recuento",
+   "etiqueta": "Recuento",
+   "decimales": 0
+  }
+ ],
+ "encabezados": [
+  [
+   {
+    "tipo": "vacia",
+    "ancho": 1,
+    "alto": 2
+   },
+   {
+    "tipo": "grupo",
+    "nodo": 0,
+    "titulo": "Total",
+    "campo": null,
+    "ancho": 2,
+    "alto": 1,
+    "hoja": true,
+    "plegado": false
+   }
+  ],
+  [
+   {
+    "tipo": "medida",
+    "nodo": 0,
+    "medida": "monto",
+    "titulo": "monto",
+    "orden": null
+   },
+   {
+    "tipo": "medida",
+    "nodo": 0,
+    "medida": "__recuento",
+    "titulo": "Recuento",
+    "orden": null
+   }
+  ]
+ ],
+ "columnas": [
+  {
+   "nodo": 0,
+   "medida": 0
+  },
+  {
+   "nodo": 0,
+   "medida": 1
+  }
+ ],
+ "filas": [
+  {
+   "nodo": 0,
+   "titulo": "Total",
+   "campo": null,
+   "nivel": 0,
+   "hoja": false,
+   "plegado": false,
+   "valores": [
+    143984526,
+    3000
+   ]
+  },
+  {
+   "nodo": 5,
+   "titulo": "Centro",
+   "campo": "Sucursal",
+   "nivel": 1,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    29212672,
+    614
+   ]
+  },
+  {
+   "nodo": 2,
+   "titulo": "Norte",
+   "campo": "Sucursal",
+   "nivel": 1,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    27907415,
+    604
+   ]
+  },
+  {
+   "nodo": 1,
+   "titulo": "Puerto",
+   "campo": "Sucursal",
+   "nivel": 1,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    29158614,
+    602
+   ]
+  },
+  {
+   "nodo": 4,
+   "titulo": "Sur",
+   "campo": "Sucursal",
+   "nivel": 1,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    28712644,
+    587
+   ]
+  },
+  {
+   "nodo": 3,
+   "titulo": "Ninguno",
+   "campo": "Sucursal",
+   "nivel": 1,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    28993181,
+    593
+   ]
+  }
+ ]
+}

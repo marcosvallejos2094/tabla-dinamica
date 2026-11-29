@@ -1,0 +1,444 @@
+/* Sitio de documentación: portada en dos columnas (texto y la tabla real en 3D),
+   íconos de frameworks, cifras y los estilos de muestra de la demo. */
+
+/* --- Portada --------------------------------------------------------------------- */
+
+.heroe {
+    display: grid;
+    grid-template-columns: minmax(0, 29rem) minmax(0, 1fr);
+    gap: 2rem 3.5rem;
+    align-items: center;
+    max-width: var(--ancho);
+    margin: 0 auto;
+    padding: 3.5rem 1.5rem 1.5rem;
+}
+
+/* La escena sale de la portada hasta el borde de la pantalla; se recorta acá, sin scroll horizontal. */
+main {
+    overflow-x: clip;
+}
+
+.heroe-texto {
+    position: relative;
+    z-index: 1;
+}
+
+.heroe h1 {
+    margin: 0 0 1.1rem;
+    font-size: clamp(2.2rem, 3.5vw, 3.35rem);
+    font-weight: 750;
+    line-height: 1.04;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+}
+
+.heroe .bajada {
+    margin: 0 0 1.75rem;
+    font-size: 1.075rem;
+    line-height: 1.6;
+}
+
+.acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: center;
+}
+
+.boton {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    padding: 0 1.1rem;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    background: var(--fondo);
+    color: var(--texto);
+    font-weight: 550;
+    transition: transform 120ms ease-out, background-color 120ms ease-out;
+}
+
+.boton:hover {
+    background: var(--fondo-codigo);
+    text-decoration: none;
+}
+
+.boton:active {
+    transform: scale(0.97);
+}
+
+.boton.boton-principal {
+    border-color: var(--acento);
+    background: var(--acento);
+    color: var(--acento-texto);
+}
+
+.boton.boton-principal:hover {
+    background: color-mix(in oklch, var(--acento) 88%, var(--texto));
+}
+
+/* Instalador: el gestor elegido arriba, su comando abajo (un clic lo copia). */
+.instalador {
+    display: inline-flex;
+    flex-direction: column;
+    max-width: 100%;
+    margin-top: 1rem;
+    overflow: hidden;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-grande);
+    background: var(--fondo-codigo);
+}
+
+.instalador-gestores {
+    display: flex;
+    gap: 0.15rem;
+    padding: 0.3rem 0.35rem 0;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--borde);
+    scrollbar-width: none;
+}
+
+.instalador-gestores button {
+    position: relative;
+    padding: 0.3rem 0.6rem 0.45rem;
+    border: 0;
+    background: none;
+    color: var(--texto-suave);
+    font: 0.75rem var(--fuente-codigo);
+    cursor: pointer;
+}
+
+.instalador-gestores button:hover {
+    color: var(--texto);
+}
+
+.instalador-gestores button[aria-pressed="true"] {
+    color: var(--texto);
+}
+
+.instalador-gestores button[aria-pressed="true"]::after {
+    position: absolute;
+    right: 0.45rem;
+    bottom: -1px;
+    left: 0.45rem;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--enlace);
+    content: "";
+}
+
+.instalar {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    min-height: 2.5rem;
+    padding: 0 1rem;
+    border: 0;
+    background: none;
+    color: var(--texto);
+    font: 0.84rem var(--fuente-codigo);
+    text-align: left;
+    cursor: copy;
+    transition: transform 120ms ease-out;
+}
+
+.instalar code {
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    font: inherit;
+    white-space: nowrap;
+}
+
+.instalar span {
+    color: var(--texto-suave);
+}
+
+.instalar[data-estado]::after {
+    margin-left: auto;
+    padding-left: 1rem;
+    color: var(--texto-suave);
+    font: 0.75rem var(--fuente);
+    content: attr(data-estado);
+}
+
+/* --- Funciona con: íconos de frameworks ------------------------------------------- */
+
+.funciona-con {
+    margin-top: 2.25rem;
+}
+
+.funciona-con p {
+    margin: 0 0 0.65rem;
+    color: var(--texto-suave);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.funciona-con ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.funciona-con li {
+    display: inline-flex;
+    gap: 0.4rem;
+    align-items: center;
+    max-width: none;
+    color: var(--texto-suave);
+    font-size: 0.8125rem;
+}
+
+.funciona-con svg {
+    width: 1.3rem;
+    height: 1.3rem;
+    flex: none;
+    color: var(--texto);
+}
+
+.funciona-con .calado {
+    fill: var(--fondo);
+}
+
+/* --- La escena: la tabla real como una ventana inclinada en el espacio ------------ */
+
+.escena {
+    /* Lo que falta hasta el borde derecho de la pantalla: la escena se estira hasta ahí. */
+    --sangria: calc(max(0px, (100vw - var(--ancho)) / 2) + 1.5rem);
+    /* Inclinada pasa de largo el borde de la pantalla, en cualquier ancho. */
+    --ancho-ventana: max(62rem, calc(100% + 4rem));
+    position: relative;
+    display: grid;
+    margin-right: calc(-1 * var(--sangria));
+    padding: 2rem 0 0.5rem;
+}
+
+/* Grilla de puntos que se desvanece: da profundidad sin competir con la tabla. */
+.escena::before {
+    position: absolute;
+    inset: -2rem 0 -2rem -10%;
+    z-index: -1;
+    background-image: radial-gradient(circle, color-mix(in oklch, var(--texto) 18%, transparent) 1px, transparent 1.2px);
+    background-size: 22px 22px;
+    -webkit-mask-image: radial-gradient(ellipse 55% 60% at 40% 50%, #000 15%, transparent 75%);
+    mask-image: radial-gradient(ellipse 55% 60% at 40% 50%, #000 15%, transparent 75%);
+    content: "";
+}
+
+/* La ventana sigue más allá del borde de la pantalla y se funde con el fondo. */
+.escena::after {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    width: 38%;
+    background: linear-gradient(to right, transparent, color-mix(in oklch, var(--fondo) 85%, transparent) 55%, var(--fondo));
+    pointer-events: none;
+    content: "";
+    transition: opacity 500ms ease;
+}
+
+/* Ventana y hoja comparten la misma celda de la grilla. */
+.ventana,
+.hoja-fondo {
+    grid-area: 1 / 1;
+    width: var(--ancho-ventana);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-ventana);
+    /* Gira sobre su borde izquierdo: el derecho se aleja y se pierde fuera de la pantalla. */
+    transform-origin: 0% 50%;
+    transition:
+        transform 900ms cubic-bezier(0.16, 1, 0.3, 1),
+        width 900ms cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 500ms ease,
+        box-shadow 900ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ventana {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    background: var(--fondo-tarjeta);
+    box-shadow:
+        0 1px 1px oklch(0.141 0.005 285.823 / 0.04),
+        0 24px 48px -18px oklch(0.141 0.005 285.823 / 0.22),
+        0 60px 120px -40px oklch(0.141 0.005 285.823 / 0.32);
+    transform: perspective(2200px) rotateY(16deg) rotateX(8deg) rotateZ(-1deg);
+}
+
+/* Sin «will-change: transform»: haría que los menús de la tabla (position: fixed)
+   se ubiquen respecto de la ventana aunque ya esté plana. */
+
+/* Una segunda hoja detrás, corrida hacia el fondo: la tabla parece parte de una pila. */
+.hoja-fondo {
+    background: var(--fondo-suave);
+    opacity: 0.75;
+    transform: perspective(2200px) rotateY(16deg) rotateX(8deg) rotateZ(-1deg) translate3d(2rem, -2.25rem, -90px);
+}
+
+/* Al acercarse se endereza, vuelve al ancho de su columna y deja de fundirse:
+   así se usa entera, y los menús de la tabla necesitan una ventana plana. */
+.escena:hover,
+.escena:has(.ventana:focus-within),
+.escena:has(.ventana.plana) {
+    --ancho-ventana: calc(100% - var(--sangria));
+}
+
+.escena:hover::after,
+.escena:has(.ventana:focus-within)::after,
+.escena:has(.ventana.plana)::after {
+    opacity: 0;
+}
+
+.escena:hover .ventana,
+.ventana:focus-within,
+.ventana.plana {
+    box-shadow: 0 1px 1px oklch(0.141 0.005 285.823 / 0.04), 0 20px 50px -24px oklch(0.141 0.005 285.823 / 0.25);
+    transform: none;
+}
+
+.escena:hover .hoja-fondo,
+.escena:has(.ventana:focus-within) .hoja-fondo,
+.escena:has(.ventana.plana) .hoja-fondo {
+    opacity: 0;
+    transform: none;
+}
+
+:root[data-theme="dark"] .ventana {
+    box-shadow: 0 0 0 1px oklch(1 0 0 / 0.03), 0 30px 70px -20px oklch(0 0 0 / 0.7), 0 70px 140px -40px oklch(0 0 0 / 0.8);
+}
+
+.ventana-barra {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 0.75rem;
+    align-items: center;
+    padding: 0.65rem 1rem;
+    border-bottom: 1px solid var(--borde);
+    background: var(--fondo-suave);
+}
+
+.ventana-titulo {
+    margin-right: auto;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.ventana-cuerpo {
+    padding: 0.25rem 1rem 1rem;
+}
+
+.pista {
+    grid-area: 2 / 1;
+    width: calc(100% - var(--sangria));
+    margin: 2.25rem 0 0;
+    color: var(--texto-suave);
+    font-size: 0.8125rem;
+    text-align: center;
+}
+
+.cifras {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0 0;
+    padding: 1.75rem 0 0;
+    border-top: 1px solid var(--borde);
+}
+
+.cifras div {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0.25rem;
+    /* En columna invertida, «flex-end» es arriba: las cifras quedan a la misma altura. */
+    justify-content: flex-end;
+}
+
+.cifras dd {
+    margin: 0;
+    font-size: 1.85rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.03em;
+}
+
+.cifras dt {
+    color: var(--texto-suave);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+}
+
+@media (max-width: 1100px) {
+    .heroe {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .heroe-texto {
+        max-width: 44rem;
+    }
+}
+
+/* --- Estilos de muestra de la ventana principal ---------------------------------------------- */
+
+.estilo-bootstrap {
+    --bs-primary: #6f42c1;
+    --bs-tertiary-bg: #f8f9fa;
+    --bs-secondary-bg: #e9ecef;
+    --bs-border-color: #dee2e6;
+    --bs-border-radius: 0.375rem;
+}
+
+.estilo-marca .ventana-cuerpo {
+    font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+}
+
+.estilo-marca tabla-dinamica {
+    --tdin-acento: #0f766e;
+    --tdin-radio: 2px;
+    --tdin-radio-menu: 4px;
+    --tdin-peso-total: 700;
+}
+
+.estilo-heredar .ventana-cuerpo {
+    background: #fbf7f0;
+    color: #3b2f2a;
+    font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+}
+
+.estilo-heredar tabla-dinamica {
+    --tdin-fondo-pagina: #fbf7f0;
+    --tdin-acento: #9a3412;
+    --tdin-acento-texto: #fff7ed;
+}
+
+:root[data-theme="dark"] .estilo-bootstrap {
+    --bs-primary: #a98eda;
+    --bs-tertiary-bg: #2b3035;
+    --bs-secondary-bg: #343a40;
+    --bs-border-color: #495057;
+}
+
+:root[data-theme="dark"] .estilo-marca tabla-dinamica { --tdin-acento: #5eead4; }
+:root[data-theme="dark"] .estilo-heredar .ventana-cuerpo { background: #2a211c; color: #f1e7dc; }
+:root[data-theme="dark"] .estilo-heredar tabla-dinamica { --tdin-fondo-pagina: #2a211c; --tdin-acento: #fdba74; --tdin-acento-texto: #2a211c; }
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .estilo-bootstrap {
+        --bs-primary: #a98eda;
+        --bs-tertiary-bg: #2b3035;
+        --bs-secondary-bg: #343a40;
+        --bs-border-color: #495057;
+    }
+
+    :root:not([data-theme="light"]) .estilo-marca tabla-dinamica { --tdin-acento: #5eead4; }
+    :root:not([data-theme="light"]) .estilo-heredar .ventana-cuerpo { background: #2a211c; color: #f1e7dc; }
+    :root:not([data-theme="light"]) .estilo-heredar tabla-dinamica { --tdin-fondo-pagina: #2a211c; --tdin-acento: #fdba74; --tdin-acento-texto: #2a211c; }
+}

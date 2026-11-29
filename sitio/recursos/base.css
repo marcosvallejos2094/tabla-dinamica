@@ -1,0 +1,413 @@
+/*
+ * Sitio de documentación: variables, cabecera, estructura (índice a la derecha),
+ * tipografía, pestañas, código y tablas. Las secciones están en secciones.css.
+ * Tipografía del sistema, como la interfaz de VS Code; código con sus fuentes de editor.
+ */
+
+:root {
+    --fuente: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", system-ui, "Ubuntu", "Droid Sans", sans-serif;
+    --fuente-codigo: "Cascadia Code", "Cascadia Mono", "SF Mono", Menlo, Consolas, "Ubuntu Mono", "Droid Sans Mono", "Liberation Mono", monospace;
+
+    /* Paleta del sitio (oklch). Radios en escala a partir de --radio: los de adentro
+       son más chicos que los de afuera, para que las esquinas queden concéntricas. */
+    --fondo: oklch(1 0 0);
+    --fondo-suave: oklch(0.985 0 0);
+    --fondo-tarjeta: oklch(1 0 0);
+    --fondo-codigo: oklch(0.967 0.001 286.375);
+    --texto: oklch(0.141 0.005 285.823);
+    --texto-suave: oklch(0.552 0.016 285.938);
+    --borde: oklch(0.92 0.004 286.32);
+    --anillo: oklch(0.705 0.015 286.067);
+    --acento: oklch(0.52 0.105 223.128);
+    --acento-texto: oklch(0.984 0.019 200.873);
+    --enlace: oklch(0.52 0.105 223.128);
+    --acento-suave: oklch(0.96 0.02 223);
+    --sombra: 0 1px 2px oklch(0.141 0.005 285.823 / 0.06);
+    --codigo-clave: oklch(0.5 0.2 295);
+    --codigo-texto: oklch(0.52 0.12 155);
+    --codigo-comentario: oklch(0.552 0.016 285.938);
+    --codigo-numero: oklch(0.555 0.163 48.998);
+
+    --radio: 0.45rem;
+    --radio-grande: calc(var(--radio) + 0.4rem);
+    --radio-ventana: calc(var(--radio) + 0.75rem);
+    --cabecera: 3.5rem;
+    --ancho: 80rem;
+    --ancho-lateral: 13.5rem;
+    color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+    --fondo: oklch(0.141 0.005 285.823);
+    --fondo-suave: oklch(0.21 0.006 285.885);
+    --fondo-tarjeta: oklch(0.21 0.006 285.885);
+    --fondo-codigo: oklch(0.21 0.006 285.885);
+    --texto: oklch(0.985 0 0);
+    --texto-suave: oklch(0.705 0.015 286.067);
+    --borde: oklch(1 0 0 / 10%);
+    --anillo: oklch(0.552 0.016 285.938);
+    --acento: oklch(0.45 0.085 224.283);
+    --acento-texto: oklch(0.984 0.019 200.873);
+    --enlace: oklch(0.715 0.143 215.221);
+    --acento-suave: oklch(0.274 0.03 224);
+    --sombra: 0 1px 2px oklch(0 0 0 / 0.4);
+    --codigo-clave: oklch(0.78 0.13 295);
+    --codigo-texto: oklch(0.82 0.13 155);
+    --codigo-comentario: oklch(0.705 0.015 286.067);
+    --codigo-numero: oklch(0.769 0.188 70.08);
+    color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --fondo: oklch(0.141 0.005 285.823);
+        --fondo-suave: oklch(0.21 0.006 285.885);
+        --fondo-tarjeta: oklch(0.21 0.006 285.885);
+        --fondo-codigo: oklch(0.21 0.006 285.885);
+        --texto: oklch(0.985 0 0);
+        --texto-suave: oklch(0.705 0.015 286.067);
+        --borde: oklch(1 0 0 / 10%);
+        --anillo: oklch(0.552 0.016 285.938);
+        --acento: oklch(0.45 0.085 224.283);
+        --acento-texto: oklch(0.984 0.019 200.873);
+        --enlace: oklch(0.715 0.143 215.221);
+        --acento-suave: oklch(0.274 0.03 224);
+        --sombra: 0 1px 2px oklch(0 0 0 / 0.4);
+        --codigo-clave: oklch(0.78 0.13 295);
+        --codigo-texto: oklch(0.82 0.13 155);
+        --codigo-comentario: oklch(0.705 0.015 286.067);
+        --codigo-numero: oklch(0.769 0.188 70.08);
+        color-scheme: dark;
+    }
+}
+
+/* Las tablas del sitio toman el acento de la paleta (como lo haría Bootstrap); un
+   contenedor más cercano, como el estilo «Bootstrap» de la demo, lo puede pisar. */
+body {
+    --bs-primary: var(--enlace);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-padding-top: calc(var(--cabecera) + 1.5rem);
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--fondo);
+    color: var(--texto);
+    font: 15px/1.65 var(--fuente);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+a {
+    color: var(--enlace);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+    outline: 2px solid var(--anillo);
+    outline-offset: 2px;
+}
+
+.saltar {
+    position: absolute;
+    top: -3rem;
+    left: 1rem;
+    z-index: 40;
+    padding: 0.5rem 0.75rem;
+    border-radius: calc(var(--radio) - 2px);
+    background: var(--acento);
+    color: var(--acento-texto);
+}
+
+.saltar:focus {
+    top: 0.5rem;
+}
+
+.oculto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.texto-suave {
+    color: var(--texto-suave);
+}
+
+/* --- Cabecera: translúcida, el contenido pasa por debajo ------------------- */
+
+.cabecera {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    height: var(--cabecera);
+    padding: 0 max(1.5rem, calc((100vw - var(--ancho)) / 2));
+    border-bottom: 1px solid color-mix(in srgb, var(--borde) 70%, transparent);
+    background: color-mix(in srgb, var(--fondo) 82%, transparent);
+    backdrop-filter: blur(14px) saturate(170%);
+}
+
+.marca {
+    display: inline-flex;
+    flex: none;
+    gap: 0.55rem;
+    align-items: center;
+    color: var(--texto);
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+}
+
+.marca:hover {
+    text-decoration: none;
+}
+
+.marca svg {
+    width: 1.15rem;
+    height: 1.15rem;
+    fill: var(--borde);
+}
+
+.marca .logo-acento {
+    fill: var(--acento);
+}
+
+.nav-principal {
+    display: flex;
+    gap: 1.5rem;
+    font-size: 0.875rem;
+}
+
+.nav-principal a {
+    color: var(--texto-suave);
+}
+
+.nav-principal a:hover {
+    color: var(--texto);
+    text-decoration: none;
+}
+
+.cabecera-derecha {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    margin-left: auto;
+}
+
+.selector-idioma select {
+    height: 2rem;
+    padding: 0 0.5rem;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    background: var(--fondo);
+    color: var(--texto);
+    font: inherit;
+    font-size: 0.8125rem;
+    cursor: pointer;
+}
+
+.selector-tema,
+.segmentado {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    max-width: 100%;
+    padding: 2px;
+    border-radius: var(--radio);
+    background: var(--fondo-codigo);
+    box-shadow: inset 0 0 0 1px var(--borde);
+}
+
+.selector-tema button,
+.segmentado button {
+    min-height: 1.75rem;
+    padding: 0 0.6rem;
+    border: 0;
+    border-radius: calc(var(--radio) - 2px);
+    background: none;
+    color: var(--texto-suave);
+    font: inherit;
+    font-size: 0.8125rem;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.selector-tema button[aria-pressed="true"],
+.segmentado button[aria-pressed="true"] {
+    background: var(--fondo);
+    box-shadow: 0 0 0 1px var(--borde), var(--sombra);
+    color: var(--texto);
+    font-weight: 550;
+}
+
+.enlace-github {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: var(--radio);
+    color: var(--texto-suave);
+}
+
+.enlace-github:hover {
+    background: var(--fondo-codigo);
+    color: var(--texto);
+}
+
+.enlace-github svg {
+    width: 1.2rem;
+    height: 1.2rem;
+}
+
+.boton-menu {
+    display: none;
+    height: 2rem;
+    padding: 0 0.7rem;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    background: var(--fondo);
+    color: var(--texto);
+    font: inherit;
+    font-size: 0.8125rem;
+}
+
+/* --- Estructura: contenido a la izquierda, índice fijo a la derecha -------- */
+
+.documento {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--ancho-lateral);
+    gap: 4.5rem;
+    max-width: var(--ancho);
+    margin: 0 auto;
+    padding: 1rem 1.5rem 6rem;
+}
+
+.contenido {
+    min-width: 0;
+}
+
+.lateral {
+    position: sticky;
+    top: calc(var(--cabecera) + 2rem);
+    align-self: start;
+    max-height: calc(100vh - var(--cabecera) - 4rem);
+    overflow-y: auto;
+    font-size: 0.8125rem;
+}
+
+.lateral-titulo {
+    margin: 0 0 0.75rem;
+    color: var(--texto);
+    font-size: 0.75rem;
+    font-weight: 650;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.lateral ul {
+    margin: 0;
+    padding: 0;
+    border-left: 1px solid var(--borde);
+    list-style: none;
+}
+
+.lateral a {
+    display: block;
+    margin-left: -1px;
+    padding: 0.28rem 0 0.28rem 0.9rem;
+    border-left: 1px solid transparent;
+    color: var(--texto-suave);
+    line-height: 1.35;
+}
+
+.lateral .nivel-2 a {
+    padding-left: 1.7rem;
+}
+
+.lateral a:hover {
+    color: var(--texto);
+    text-decoration: none;
+}
+
+.lateral a.activo {
+    border-left-color: var(--enlace);
+    color: var(--enlace);
+    font-weight: 550;
+}
+
+/* --- Tipografía -------------------------------------------------------------- */
+
+h1,
+h2,
+h3 {
+    color: var(--texto);
+    line-height: 1.15;
+}
+
+h2 {
+    margin: 5.5rem 0 0.75rem;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+}
+
+.contenido > section:first-child h2 {
+    margin-top: 3rem;
+}
+
+h3 {
+    margin: 2.25rem 0 0.5rem;
+    font-size: 1.15rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+}
+
+p,
+li {
+    max-width: 72ch;
+}
+
+.bajada {
+    color: var(--texto-suave);
+    font-size: 1.0625rem;
+}
+
+code {
+    padding: 0.12em 0.38em;
+    border-radius: 5px;
+    background: var(--fondo-codigo);
+    box-shadow: inset 0 0 0 1px var(--borde);
+    font: 0.86em/1.5 var(--fuente-codigo);
+}
+
+.nota {
+    padding: 0.9rem 1.1rem;
+    border-radius: var(--radio-grande);
+    background: var(--acento-suave);
+    color: var(--texto);
+    font-size: 0.9rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}

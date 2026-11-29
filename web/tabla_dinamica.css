@@ -1,0 +1,596 @@
+/*
+ * tabla-dinamica — estilos.
+ *
+ * Pensado para integrarse en el proyecto que lo use, no para imponerse:
+ * - Hereda la fuente y escala con el tamaño de letra de la página.
+ * - Si la página usa Bootstrap (y Odoo lo usa), toma sus colores, bordes y radios.
+ * - Todo se ajusta con variables --tdin-* (lista completa en el README).
+ * - Sin !important: cualquier estilo del proyecto lo puede pisar.
+ *
+ * Atributos del elemento:
+ * - tema="auto" (por defecto): sigue al proyecto (.dark, [data-theme], [data-bs-theme]) o al sistema.
+ * - tema="claro" | "oscuro": fijo.
+ * - tema="heredar": toma color, fondo y fuente de donde está puesto.
+ * - densidad="compacta" | "normal" | "amplia".
+ *
+ * Hay una versión dentro de @layer tabla-dinamica (tabla_dinamica.capa.css)
+ * para proyectos que ordenan sus estilos con capas.
+ */
+
+/* --- Variables: claro (por defecto) ---------------------------------------- */
+
+tabla-dinamica {
+    /* Tipografía: la de la página. */
+    --tdin-fuente: inherit;
+    --tdin-tamanio: 0.875em;
+    --tdin-interlineado: 1.4;
+    --tdin-peso-total: 600;
+    --tdin-peso-principal: 500;
+
+    /* Ritmo: todo espacio sale de esta unidad (múltiplos de 4/8). */
+    --tdin-espacio: 0.5rem;
+    --tdin-alto-control: calc(var(--tdin-espacio) * 4);
+    --tdin-celda-y: calc(var(--tdin-espacio) / 2);
+    --tdin-celda-x: var(--tdin-espacio);
+    --tdin-sangria-base: calc(var(--tdin-espacio) * 0.625);
+    --tdin-sangria: calc(var(--tdin-espacio) * 3.75);
+
+    /* Forma: radios concéntricos (menú = radio + su relleno). */
+    --tdin-radio: var(--bs-border-radius, 6px);
+    --tdin-radio-menu: calc(var(--tdin-radio) + var(--tdin-espacio) / 2);
+    --tdin-radio-chip: 999px;
+    --tdin-grosor-borde: var(--bs-border-width, 1px);
+
+    /* Color. Con Bootstrap en la página, se usan sus variables. */
+    --tdin-fondo: var(--bs-body-bg, #ffffff);
+    --tdin-fondo-valor: var(--bs-tertiary-bg, #f6f7f8);
+    --tdin-fondo-encabezado: var(--tdin-fondo);
+    --tdin-fondo-menu: var(--tdin-fondo);
+    --tdin-fondo-hover: var(--bs-secondary-bg, #eceef0);
+    --tdin-resaltado: color-mix(in srgb, var(--tdin-acento) 10%, var(--tdin-fondo-valor));
+    --tdin-borde: var(--bs-border-color, #dcdfe3);
+    --tdin-texto: var(--bs-body-color, #1f2328);
+    --tdin-texto-suave: var(--bs-secondary-color, #656d76);
+    --tdin-acento: var(--bs-primary, #2f5f8a);
+    --tdin-acento-texto: #ffffff;
+    --tdin-acento-hover: color-mix(in srgb, var(--tdin-acento) 85%, #000000);
+    --tdin-enlace: var(--bs-link-color, var(--tdin-acento));
+    --tdin-foco: var(--tdin-acento);
+    --tdin-error: var(--bs-danger, #b42318);
+    --tdin-sombra-menu: 0 4px 16px rgb(15 20 25 / 0.12), 0 0 0 1px rgb(15 20 25 / 0.06);
+
+    /* Capa de los menús flotantes: por encima del contenido del proyecto. */
+    --tdin-capa-menu: 1000;
+    --tdin-transicion: 120ms ease-out;
+
+    display: block;
+    position: relative;
+    color: var(--tdin-texto);
+    background: var(--tdin-fondo);
+    font-family: var(--tdin-fuente);
+    font-size: var(--tdin-tamanio);
+    line-height: var(--tdin-interlineado);
+    color-scheme: light;
+}
+
+/* --- Oscuro ------------------------------------------------------------------
+ * Se aplica con tema="oscuro", o en automático si el proyecto marca oscuro
+ * (.dark, [data-theme="dark"], [data-bs-theme="dark"]) o, sin marca, si el
+ * sistema está en oscuro. Una marca clara del proyecto gana sobre el sistema.
+ */
+
+tabla-dinamica[tema="oscuro"],
+:where(.dark, [data-theme="dark"], [data-bs-theme="dark"], [data-color-scheme="dark"])
+    tabla-dinamica:not([tema="claro"], [tema="heredar"]) {
+    --tdin-fondo: var(--bs-body-bg, #16181b);
+    --tdin-fondo-valor: var(--bs-tertiary-bg, #1d2024);
+    --tdin-fondo-hover: var(--bs-secondary-bg, #262a2f);
+    --tdin-borde: var(--bs-border-color, #30353b);
+    --tdin-texto: var(--bs-body-color, #e4e6e9);
+    --tdin-texto-suave: var(--bs-secondary-color, #9aa3ad);
+    --tdin-acento: var(--bs-primary, #5b8fbf);
+    --tdin-acento-texto: #0d1014;
+    --tdin-acento-hover: color-mix(in srgb, var(--tdin-acento) 85%, #ffffff);
+    --tdin-error: var(--bs-danger, #f97066);
+    --tdin-sombra-menu: 0 4px 16px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(255 255 255 / 0.08);
+    color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+    tabla-dinamica:not([tema="claro"], [tema="oscuro"], [tema="heredar"]):not(
+            :where(.light, [data-theme="light"], [data-bs-theme="light"], [data-color-scheme="light"]) *
+        ) {
+        --tdin-fondo: var(--bs-body-bg, #16181b);
+        --tdin-fondo-valor: var(--bs-tertiary-bg, #1d2024);
+        --tdin-fondo-hover: var(--bs-secondary-bg, #262a2f);
+        --tdin-borde: var(--bs-border-color, #30353b);
+        --tdin-texto: var(--bs-body-color, #e4e6e9);
+        --tdin-texto-suave: var(--bs-secondary-color, #9aa3ad);
+        --tdin-acento: var(--bs-primary, #5b8fbf);
+        --tdin-acento-texto: #0d1014;
+        --tdin-acento-hover: color-mix(in srgb, var(--tdin-acento) 85%, #ffffff);
+        --tdin-error: var(--bs-danger, #f97066);
+        --tdin-sombra-menu: 0 4px 16px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(255 255 255 / 0.08);
+        color-scheme: dark;
+    }
+}
+
+/* --- Heredar: se mimetiza con el contenedor ------------------------------------
+ * Toma el color de texto y la fuente de donde está puesta; bordes y fondos se
+ * derivan de ese color. El fondo de lo que queda fijo al hacer scroll (y de los
+ * menús) es --tdin-fondo-pagina: conviene darle el fondo real del contenedor.
+ */
+
+tabla-dinamica[tema="heredar"] {
+    --tdin-fondo: transparent;
+    --tdin-fondo-pagina: Canvas;
+    --tdin-fondo-encabezado: var(--tdin-fondo-pagina);
+    --tdin-fondo-menu: var(--tdin-fondo-pagina);
+    --tdin-fondo-valor: color-mix(in srgb, currentColor 4%, transparent);
+    --tdin-fondo-hover: color-mix(in srgb, currentColor 9%, transparent);
+    --tdin-resaltado: color-mix(in srgb, currentColor 12%, transparent);
+    --tdin-borde: color-mix(in srgb, currentColor 18%, transparent);
+    --tdin-texto: currentColor;
+    --tdin-texto-suave: color-mix(in srgb, currentColor 62%, transparent);
+    --tdin-acento: var(--bs-primary, LinkText);
+    --tdin-acento-texto: Canvas;
+    color: inherit;
+    color-scheme: inherit;
+}
+
+/* --- Densidad --------------------------------------------------------------- */
+
+tabla-dinamica[densidad="compacta"] {
+    --tdin-espacio: 0.375rem;
+}
+
+tabla-dinamica[densidad="amplia"] {
+    --tdin-espacio: 0.625rem;
+}
+
+/* --- Íconos ------------------------------------------------------------------ */
+
+.tdin svg {
+    width: 1em;
+    height: 1em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex: none;
+}
+
+/* --- Barra de acciones -------------------------------------------------------- */
+
+.tdin-barra {
+    display: flex;
+    gap: var(--tdin-espacio);
+    align-items: center;
+    padding: var(--tdin-espacio) 0 calc(var(--tdin-espacio) * 1.5);
+}
+
+.tdin-grupo {
+    display: inline-flex;
+}
+
+.tdin-boton {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--tdin-espacio) / 2);
+    box-sizing: border-box;
+    min-height: var(--tdin-alto-control);
+    margin: 0;
+    padding: 0 calc(var(--tdin-espacio) * 1.5);
+    border: var(--tdin-grosor-borde) solid var(--tdin-borde);
+    border-radius: var(--tdin-radio);
+    background: var(--tdin-fondo);
+    box-shadow: none;
+    color: var(--tdin-texto);
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: none;
+    cursor: pointer;
+    appearance: none;
+    transition: background-color var(--tdin-transicion), transform 100ms ease-out;
+}
+
+.tdin-boton:hover {
+    background: var(--tdin-fondo-hover);
+}
+
+.tdin-boton:active {
+    transform: scale(0.97);
+}
+
+.tdin-boton:disabled {
+    opacity: 0.45;
+    cursor: default;
+    pointer-events: none;
+}
+
+.tdin-boton:focus-visible,
+.tdin-opcion:focus-visible,
+.tdin-tabla th[tabindex]:focus-visible,
+.tdin-chip-quitar:focus-visible {
+    outline: 2px solid var(--tdin-foco);
+    outline-offset: -2px;
+}
+
+.tdin-boton.tdin-principal {
+    border-color: var(--tdin-acento);
+    background: var(--tdin-acento);
+    color: var(--tdin-acento-texto);
+    font-weight: var(--tdin-peso-principal);
+}
+
+.tdin-boton.tdin-principal:hover {
+    border-color: var(--tdin-acento-hover);
+    background: var(--tdin-acento-hover);
+}
+
+.tdin-boton.tdin-icono {
+    width: var(--tdin-alto-control);
+    padding: 0;
+    justify-content: center;
+}
+
+.tdin-grupo .tdin-boton + .tdin-boton {
+    margin-left: calc(var(--tdin-grosor-borde) * -1);
+}
+
+.tdin-grupo .tdin-boton:not(:first-child) {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+.tdin-grupo .tdin-boton:not(:last-child) {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+/* --- Tabla ------------------------------------------------------------------- */
+
+.tdin-contenedor {
+    overflow: auto;
+}
+
+tabla-dinamica[aria-busy] .tdin-contenedor {
+    opacity: 0.6;
+    transition: opacity 150ms ease-out;
+}
+
+.tdin-tabla {
+    width: var(--tdin-ancho, auto);
+    margin: 0;
+    border-collapse: collapse;
+    border-spacing: 0;
+    color: inherit;
+    font: inherit;
+}
+
+.tdin-tabla th,
+.tdin-tabla td {
+    box-sizing: border-box;
+    padding: var(--tdin-celda-y) var(--tdin-celda-x);
+    border: var(--tdin-grosor-borde) solid var(--tdin-borde);
+    color: inherit;
+    line-height: inherit;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.tdin-tabla thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+.tdin-tabla th {
+    background: var(--tdin-fondo-encabezado);
+    font-weight: 400;
+    text-align: left;
+}
+
+.tdin-tabla .tdin-vacia {
+    border-color: transparent;
+    background: var(--tdin-fondo-valor);
+}
+
+.tdin-grupo-celda {
+    cursor: pointer;
+    user-select: none;
+}
+
+.tdin-tabla .tdin-grupo-celda:hover,
+.tdin-tabla .tdin-medida:hover {
+    background: var(--tdin-fondo-hover);
+}
+
+tbody .tdin-grupo-celda {
+    position: sticky;
+    left: 0;
+    padding-left: calc(var(--tdin-sangria-base) + var(--tdin-nivel, 0) * var(--tdin-sangria));
+}
+
+.tdin-signo {
+    display: inline-flex;
+    vertical-align: -0.125em;
+    margin-right: calc(var(--tdin-espacio) / 2);
+    color: var(--tdin-texto-suave);
+}
+
+.tdin-tabla .tdin-medida {
+    color: var(--tdin-texto-suave);
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+}
+
+.tdin-modo {
+    display: block;
+    font-size: 0.8em;
+    line-height: 1.2;
+}
+
+.tdin-medida::after {
+    display: inline-block;
+    width: 0.8em;
+    margin-left: 2px;
+    content: "";
+}
+
+.tdin-orden-asc::after {
+    content: "\2191";
+}
+
+.tdin-orden-desc::after {
+    content: "\2193";
+}
+
+.tdin-tabla .tdin-valor {
+    background: var(--tdin-fondo-valor);
+    text-align: right;
+    direction: ltr;
+    font-variant-numeric: tabular-nums;
+}
+
+.tdin-tabla .tdin-total {
+    font-weight: var(--tdin-peso-total);
+}
+
+.tdin-enlazable .tdin-valor:not(.tdin-nada) {
+    cursor: pointer;
+}
+
+.tdin-enlazable .tdin-valor:not(.tdin-nada):hover {
+    color: var(--tdin-enlace);
+}
+
+.tdin-tabla .tdin-valor.tdin-resaltada {
+    background: var(--tdin-resaltado);
+}
+
+/* --- Menús flotantes ------------------------------------------------------------
+ * Van con position: fixed para que no los corte un contenedor con overflow.
+ */
+
+.tdin-menu {
+    position: fixed;
+    z-index: var(--tdin-capa-menu);
+    box-sizing: border-box;
+    min-width: 11rem;
+    max-height: min(20rem, calc(100vh - 2rem));
+    overflow-y: auto;
+    padding: calc(var(--tdin-espacio) / 2);
+    border-radius: var(--tdin-radio-menu);
+    background: var(--tdin-fondo-menu);
+    box-shadow: var(--tdin-sombra-menu);
+    color: var(--tdin-texto);
+    text-align: left;
+    transform-origin: top left;
+    animation: tdin-aparecer 120ms ease-out;
+}
+
+@keyframes tdin-aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(-2px) scale(0.98);
+    }
+}
+
+.tdin-opcion {
+    display: flex;
+    align-items: center;
+    gap: var(--tdin-espacio);
+    box-sizing: border-box;
+    width: 100%;
+    min-height: var(--tdin-alto-control);
+    margin: 0;
+    padding: 0 var(--tdin-espacio);
+    border: 0;
+    border-radius: var(--tdin-radio);
+    background: none;
+    box-shadow: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: left;
+    text-transform: none;
+    cursor: pointer;
+    appearance: none;
+}
+
+.tdin-opcion:hover {
+    background: var(--tdin-fondo-hover);
+}
+
+.tdin-opcion[hidden] {
+    display: none;
+}
+
+.tdin-con-submenu {
+    justify-content: space-between;
+}
+
+.tdin-con-submenu svg {
+    color: var(--tdin-texto-suave);
+}
+
+.tdin-con-submenu[aria-expanded="true"] {
+    background: var(--tdin-fondo-hover);
+}
+
+.tdin-menu.tdin-submenu {
+    min-width: 10.5rem;
+    max-height: calc(100vh - 1rem);
+}
+
+.tdin-subtitulo {
+    padding: var(--tdin-espacio) var(--tdin-espacio) calc(var(--tdin-espacio) / 2);
+    color: var(--tdin-texto-suave);
+    font-size: 0.8em;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.tdin-tilde {
+    display: inline-flex;
+    width: 1em;
+    color: var(--tdin-acento);
+}
+
+.tdin-separador {
+    height: 0;
+    margin: calc(var(--tdin-espacio) / 2) 0;
+    border: 0;
+    border-top: var(--tdin-grosor-borde) solid var(--tdin-borde);
+    opacity: 1;
+}
+
+/* --- Filtros -------------------------------------------------------------------- */
+
+.tdin-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--tdin-espacio);
+    padding: 0 0 calc(var(--tdin-espacio) * 1.5);
+}
+
+.tdin-chips[hidden] {
+    display: none;
+}
+
+.tdin-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--tdin-espacio) / 2);
+    min-height: calc(var(--tdin-alto-control) * 0.875);
+    padding: 0 calc(var(--tdin-espacio) / 2) 0 calc(var(--tdin-espacio) * 1.25);
+    border: var(--tdin-grosor-borde) solid var(--tdin-borde);
+    border-radius: var(--tdin-radio-chip);
+    background: var(--tdin-fondo-valor);
+    color: var(--tdin-texto);
+}
+
+.tdin-chip b {
+    font-weight: 600;
+}
+
+.tdin-chip-quitar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5em;
+    height: 1.5em;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--tdin-texto-suave);
+    cursor: pointer;
+    appearance: none;
+}
+
+.tdin-chip-quitar:hover {
+    background: var(--tdin-fondo-hover);
+    color: var(--tdin-texto);
+}
+
+.tdin-volver {
+    font-weight: 600;
+}
+
+.tdin-volver svg {
+    color: var(--tdin-texto-suave);
+}
+
+.tdin-buscador,
+.tdin-rango input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: var(--tdin-alto-control);
+    margin: 0;
+    padding: 0 var(--tdin-espacio);
+    border: var(--tdin-grosor-borde) solid var(--tdin-borde);
+    border-radius: var(--tdin-radio);
+    background: var(--tdin-fondo-menu);
+    box-shadow: none;
+    color: inherit;
+    font: inherit;
+}
+
+.tdin-buscador {
+    margin-bottom: calc(var(--tdin-espacio) / 2);
+}
+
+.tdin-buscador:focus-visible,
+.tdin-rango input:focus-visible {
+    outline: 2px solid var(--tdin-foco);
+    outline-offset: -1px;
+}
+
+.tdin-rango {
+    display: grid;
+    gap: var(--tdin-espacio);
+    min-width: 13.5rem;
+    padding: calc(var(--tdin-espacio) / 2);
+}
+
+.tdin-rango label {
+    display: grid;
+    gap: calc(var(--tdin-espacio) / 2);
+    margin: 0;
+    color: var(--tdin-texto-suave);
+    font-size: 0.85em;
+}
+
+/* --- Avisos ---------------------------------------------------------------------- */
+
+.tdin-aviso {
+    margin: 0;
+    padding: calc(var(--tdin-espacio) * 3) var(--tdin-espacio);
+    color: var(--tdin-texto-suave);
+}
+
+.tdin-error {
+    color: var(--tdin-error);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tdin-menu {
+        animation: none;
+    }
+
+    .tdin-boton:active {
+        transform: none;
+    }
+}
+
+@media print {
+    .tdin-barra,
+    .tdin-menu {
+        display: none;
+    }
+}

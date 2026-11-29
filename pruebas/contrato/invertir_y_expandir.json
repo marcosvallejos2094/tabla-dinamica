@@ -1,0 +1,86 @@
+{
+ "registros": 3000,
+ "totalRegistros": 3000,
+ "niveles": {
+  "filas": [
+   "pagado"
+  ],
+  "columnas": []
+ },
+ "medidas": [
+  {
+   "nombre": "monto",
+   "etiqueta": "monto",
+   "decimales": 0
+  }
+ ],
+ "encabezados": [
+  [
+   {
+    "tipo": "vacia",
+    "ancho": 1,
+    "alto": 2
+   },
+   {
+    "tipo": "grupo",
+    "nodo": 0,
+    "titulo": "Total",
+    "campo": null,
+    "ancho": 1,
+    "alto": 1,
+    "hoja": true,
+    "plegado": false
+   }
+  ],
+  [
+   {
+    "tipo": "medida",
+    "nodo": 0,
+    "medida": "monto",
+    "titulo": "monto",
+    "orden": null
+   }
+  ]
+ ],
+ "columnas": [
+  {
+   "nodo": 0,
+   "medida": 0
+  }
+ ],
+ "filas": [
+  {
+   "nodo": 0,
+   "titulo": "Total",
+   "campo": null,
+   "nivel": 0,
+   "hoja": false,
+   "plegado": false,
+   "valores": [
+    143984526
+   ]
+  },
+  {
+   "nodo": 2,
+   "titulo": "No",
+   "campo": "pagado",
+   "nivel": 1,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    43115588
+   ]
+  },
+  {
+   "nodo": 1,
+   "titulo": "Sí",
+   "campo": "pagado",
+   "nivel": 1,
+   "hoja": true,
+   "plegado": false,
+   "valores": [
+    100868938
+   ]
+  }
+ ]
+}
