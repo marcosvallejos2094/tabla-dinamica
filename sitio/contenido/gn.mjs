@@ -18,6 +18,7 @@ export default {
         creditos: "Mávapa ojapo",
     },
     ui: {
+        notas_version: "Mba'e pyahu peteĩteĩ versión-pe",
         estrellas: "mbyja GitHub-pe",
         descargas: "ñemboguejy ko jasýpe",
         visitas: "jeho",

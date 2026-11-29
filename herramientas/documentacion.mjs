@@ -2,7 +2,7 @@
 // la raíz; inglés, portugués y chino en su carpeta), los recursos y la librería
 // construida. Correr después de construir.mjs. Solo usa módulos de Node.
 
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 
 import { IDIOMAS, pagina } from "../sitio/plantilla.mjs";
 
@@ -18,10 +18,13 @@ mkdirSync(ruta("docs/"), { recursive: true });
 cpSync(ruta("dist/"), ruta("docs/lib/"), { recursive: true });
 cpSync(ruta("sitio/recursos/"), ruta("docs/recursos/"), { recursive: true });
 
+// La versión del paquete se muestra en la cabecera del sitio.
+const { version } = JSON.parse(readFileSync(ruta("package.json"), "utf8"));
+
 for (const idioma of IDIOMAS) {
     const { default: contenido } = await import(new URL(`../sitio/contenido/${idioma.codigo}.mjs`, import.meta.url));
     mkdirSync(ruta(`docs/${idioma.carpeta}`), { recursive: true });
-    writeFileSync(ruta(`docs/${idioma.carpeta}index.html`), pagina(contenido, idioma));
+    writeFileSync(ruta(`docs/${idioma.carpeta}index.html`), pagina(contenido, idioma, version));
 }
 
 // GitHub Pages: sin procesar con Jekyll (carpetas y archivos tal cual).

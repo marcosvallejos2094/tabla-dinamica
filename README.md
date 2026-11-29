@@ -6,6 +6,8 @@
 
 # tabla-dinamica
 
+[![pruebas](https://github.com/marcosvallejos2094/tabla-dinamica/actions/workflows/pruebas.yml/badge.svg)](https://github.com/marcosvallejos2094/tabla-dinamica/actions/workflows/pruebas.yml) [![licencia](https://img.shields.io/badge/licencia-Apache%202.0-0b6e8f)](LICENSE) [![dependencias](https://img.shields.io/badge/dependencias-0-0b6e8f)](package.json) [![documentación](https://img.shields.io/badge/documentación-6%20idiomas-0b6e8f)](https://marcosvallejos2094.github.io/tabla-dinamica/)
+
 **Tabla dinámica (pivot) para la web, sin dependencias.**
 
 Agrupá, compará, filtrá y exportá a Excel cientos de miles de registros, en el navegador.<br>

@@ -184,6 +184,21 @@ a:hover {
     height: 1.6rem;
 }
 
+/* Versión publicada, junto a la marca: lleva a las notas de cada versión. */
+.version {
+    margin-left: -1.25rem;
+    padding: 0.1rem 0.45rem;
+    border: 1px solid var(--borde);
+    border-radius: 999px;
+    color: var(--texto-suave);
+    font: 500 0.72rem var(--fuente-codigo);
+}
+
+.version:hover {
+    color: var(--texto);
+    text-decoration: none;
+}
+
 .nav-principal {
     display: flex;
     gap: 1.5rem;

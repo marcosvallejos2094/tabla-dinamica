@@ -30,6 +30,14 @@ for (const anio of document.querySelectorAll("[data-anio-actual]")) {
     anio.textContent = String(new Date().getFullYear());
 }
 
+// --- Donación: el botón «Sponsor» de GitHub enlaza a #donacion y abre el panel. ---
+
+function abrirDonacionSiCorresponde() {
+    if (location.hash === "#donacion") document.getElementById("cafe")?.showPopover?.();
+}
+abrirDonacionSiCorresponde();
+window.addEventListener("hashchange", abrirDonacionSiCorresponde);
+
 // --- Idioma: cada idioma es su propia página; se conserva la sección. ---
 
 document.querySelector("[data-selector-idioma]")?.addEventListener("change", (evento) => {

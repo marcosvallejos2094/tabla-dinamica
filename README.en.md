@@ -6,6 +6,8 @@
 
 # tabla-dinamica
 
+[![tests](https://github.com/marcosvallejos2094/tabla-dinamica/actions/workflows/pruebas.yml/badge.svg)](https://github.com/marcosvallejos2094/tabla-dinamica/actions/workflows/pruebas.yml) [![license](https://img.shields.io/badge/license-Apache%202.0-0b6e8f)](LICENSE) [![dependencies](https://img.shields.io/badge/dependencies-0-0b6e8f)](package.json) [![docs](https://img.shields.io/badge/docs-6%20languages-0b6e8f)](https://marcosvallejos2094.github.io/tabla-dinamica/en/)
+
 **A pivot table for the web, with zero dependencies.**
 
 Group, compare, filter and export to Excel hundreds of thousands of records, right in the browser.<br>

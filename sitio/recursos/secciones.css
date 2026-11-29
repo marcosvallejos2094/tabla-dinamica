@@ -246,6 +246,7 @@ input[type="file"]:focus-visible + label {
     }
 
     .marca span,
+    .version,
     .selector-tema {
         display: none;
     }

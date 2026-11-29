@@ -18,6 +18,7 @@ export default {
         creditos: "致谢",
     },
     ui: {
+        notas_version: "各版本更新内容",
         estrellas: "GitHub 星标",
         descargas: "本月下载量",
         visitas: "访问量",

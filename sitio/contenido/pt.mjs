@@ -18,6 +18,7 @@ export default {
         creditos: "Créditos",
     },
     ui: {
+        notas_version: "Novidades de cada versão",
         estrellas: "estrelas no GitHub",
         descargas: "downloads este mês",
         visitas: "visitas",

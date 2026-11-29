@@ -18,6 +18,7 @@ export default {
         creditos: "Créditos",
     },
     ui: {
+        notas_version: "Mba'e pyahu de cada versión",
         estrellas: "estrellas en GitHub",
         descargas: "descargas ko jasýpe",
         visitas: "visitas",

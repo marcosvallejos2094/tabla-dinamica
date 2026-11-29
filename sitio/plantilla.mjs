@@ -55,7 +55,7 @@ function tabla(filas, encabezados) {
     return `<table class="tabla-doc"><thead><tr>${encabezados.map((e) => `<th>${escapar(e)}</th>`).join("")}</tr></thead><tbody>${cuerpo}</tbody></table>`;
 }
 
-export function pagina(c, idioma) {
+export function pagina(c, idioma, version = "") {
     const raiz = idioma.carpeta ? "../" : "";
     const t = c.ui;
     // Guaraní y jopara no tienen formato propio en Intl: la tabla los resuelve con su paquete.
@@ -68,6 +68,7 @@ export function pagina(c, idioma) {
     const cabecera = `
     <header class="cabecera">
         <a class="marca" href="#introduccion">${LOGO}<span>tabla-dinamica</span></a>
+        ${version ? `<a class="version" href="${REPO}/releases" target="_blank" rel="noopener" title="${escapar(t.notas_version)}">v${escapar(version)}</a>` : ""}
         <nav class="nav-principal" aria-label="${escapar(t.menu)}">
             <a href="#funcionalidades">${escapar(nav.funcionalidades)}</a>
             <a href="#implementacion">${escapar(nav.implementacion)}</a>

@@ -1,0 +1,55 @@
+# Cómo contribuir
+
+¡Gracias por querer mejorar `tabla-dinamica`! *(English below.)*
+
+## Antes de empezar
+
+- **Errores y pedidos**: abrí un [issue](https://github.com/marcosvallejos2094/tabla-dinamica/issues/new/choose)
+  con el formulario que corresponda. Si podés, sumá un ejemplo mínimo con datos inventados.
+- **Cambios grandes**: contalos primero en un issue, así acordamos el enfoque antes del código.
+- **Seguridad**: no la reportes en un issue público; mirá [SECURITY.md](SECURITY.md).
+
+## Preparar el entorno
+
+Hace falta Rust con el destino `wasm32-unknown-unknown` y Node 18 o más nuevo.
+
+```sh
+rustup target add wasm32-unknown-unknown
+npm run construir        # compila el núcleo y arma dist/
+npm run probar           # pruebas de la librería (Node)
+cd nucleo && cargo test  # pruebas del núcleo (Rust)
+npm run docs             # arma y sirve el sitio de documentación
+```
+
+## Reglas del proyecto
+
+- **Sin dependencias** en tiempo de ejecución: ni en el paquete ni en el núcleo.
+- **Nombres en español** (sin tildes en los identificadores: `anioActual`), comentarios
+  en español que expliquen el porqué. Las palabras clave del lenguaje quedan en inglés.
+- **Nada se rompe sin avisar**: lo nuevo es opcional. Las pruebas de contrato
+  (`pruebas/contrato.test.mjs`) cuidan que la salida existente no cambie.
+- **Una responsabilidad por archivo**, de unas 100 a 400 líneas.
+- **Commits convencionales** con el cuerpo en español: `feat: …`, `fix: …`, `docs: …`.
+- Todo pull request pasa las pruebas automáticas antes de unirse.
+
+## Traducciones
+
+Los textos de la tabla están en `web/idiomas/` y los del sitio en `sitio/contenido/`.
+Para sumar un idioma, copiá el español y traducí los valores sin tocar las claves
+ni los marcadores `{campo}`. Las correcciones de hablantes nativos (sobre todo de
+guaraní y jopara) son muy bienvenidas.
+
+---
+
+## Contributing (English)
+
+Thanks for helping! Open an [issue](https://github.com/marcosvallejos2094/tabla-dinamica/issues/new/choose)
+for bugs and requests (a minimal example helps), discuss big changes first, and report
+security issues privately as described in [SECURITY.md](SECURITY.md).
+
+Setup: Rust with the `wasm32-unknown-unknown` target and Node 18+. Then
+`npm run construir`, `npm run probar` and `cd nucleo && cargo test`.
+
+Project rules: no runtime dependencies; the code uses Spanish identifiers and comments;
+new behavior is opt-in and contract tests guard existing output; conventional commits.
+English issues and pull requests are welcome.
