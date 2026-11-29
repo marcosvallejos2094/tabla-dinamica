@@ -37,7 +37,8 @@ en la documentación.
 ### Rendimiento
 
 Medido con el banco público (`rendimiento/`), mediana de 7 corridas en Chrome:
-100 000 registros pasan de 133 ms a 66 ms y 500 000, de 503 ms a 224 ms.
+100 000 registros pasan de 133 ms a 76 ms y 500 000, de 503 ms a 214 ms. La versión
+ligera pesa 107 KB comprimido (la de siempre, 137 KB) con la misma velocidad.
 
 - La tabla se calcula una sola vez al cargar (antes, tres o cuatro): nuevo
   método `MotorTabla.configurar({ filas, columnas, medidas, orden })` y comando

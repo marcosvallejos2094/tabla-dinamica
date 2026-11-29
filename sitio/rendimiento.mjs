@@ -10,6 +10,8 @@ const TAMANIO_INICIAL = "100000";
 
 /** Nombre visible de cada librería; la variante de PivotTable.js va aclarada abajo. */
 function nombreDe(libreria, k) {
+    if (libreria.id === "tabla_dinamica") return ["tabla-dinamica", k.incluido];
+    if (libreria.id === "tabla_dinamica_ligera") return ["tabla-dinamica", k.ligera];
     if (libreria.id === "pivottable") return ["PivotTable.js", k.solo_tabla];
     if (libreria.id === "pivottable_ui") return ["PivotTable.js", k.con_interfaz];
     return [libreria.nombre, ""];
@@ -30,7 +32,7 @@ function versionesDe(librerias) {
  */
 function barra(libreria, k, valores, inicial, formatear, maximo) {
     const [nombre, aclaracion] = nombreDe(libreria, k);
-    const propia = libreria.id === "tabla_dinamica";
+    const propia = libreria.id.startsWith("tabla_dinamica");
     const datos = Object.entries(valores).map(([clave, valor]) => ` data-v${clave}="${valor}"`).join("");
     const ancho = (valores[inicial] / maximo[inicial]) * 100;
     return `<li class="barra${propia ? " propia" : ""}"${datos}>

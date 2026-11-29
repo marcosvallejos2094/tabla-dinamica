@@ -233,6 +233,8 @@ export default {
         csv_ejemplo: "sucursal;fecha;producto;cantidad;total\nCentro;2026-01-05;Hamburguesa;2;70.000\nCentro;2026-02-11;Gaseosa;3;30.000\nNorte;2026-01-20;Hamburguesa;1;35.000\nNorte;2026-03-02;Combo;2;110.000\nSur;2026-02-28;Combo;1;55.000\nSur;2025-12-24;Hamburguesa;4;140.000",
     },
     rendimiento: {
+        incluido: "núcleo incluido",
+        ligera: "versión ligera, núcleo aparte",
         titulo: "Medido, ndaha'éi prometido",
         bajada: "La misma tabla (sucursal ha categoría por año, con la suma de ventas) armada con cada librería de código abierto ha medida en un navegador real.",
         peso: "Peso descargado (gzip)",

@@ -233,6 +233,8 @@ export default {
         csv_ejemplo: "filial;data;produto;quantidade;total\nCentro;2026-01-05;Hambúrguer;2;70.000\nCentro;2026-02-11;Refrigerante;3;30.000\nNorte;2026-01-20;Hambúrguer;1;35.000\nNorte;2026-03-02;Combo;2;110.000\nSul;2026-02-28;Combo;1;55.000\nSul;2025-12-24;Hambúrguer;4;140.000",
     },
     rendimiento: {
+        incluido: "núcleo incluído",
+        ligera: "versão leve, núcleo à parte",
         titulo: "Medido, não prometido",
         bajada: "A mesma tabela (filial e categoria por ano, com a soma das vendas) montada com cada biblioteca de código aberto e medida em um navegador real.",
         peso: "Tamanho baixado (gzip)",

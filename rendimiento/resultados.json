@@ -1,5 +1,5 @@
 {
-  "fecha": "2026-11-29T04:40:39.454Z",
+  "fecha": "2026-11-29T06:43:01.718Z",
   "maquina": {
     "cpu": "13th Gen Intel(R) Core(TM) i5-1335U",
     "hilos": 12,
@@ -37,22 +37,22 @@
       ],
       "peso": {
         "total": {
-          "crudo": 355393,
-          "gzip": 136457,
-          "brotli": 116419
+          "crudo": 356666,
+          "gzip": 136625,
+          "brotli": 116697
         },
         "archivos": [
           {
             "ruta": "rendimiento/construido/tabla_dinamica.min.js",
-            "crudo": 344431,
-            "gzip": 133841,
-            "brotli": 114118
+            "crudo": 344852,
+            "gzip": 133897,
+            "brotli": 114317
           },
           {
             "ruta": "rendimiento/construido/tabla_dinamica.min.css",
-            "crudo": 10962,
-            "gzip": 2616,
-            "brotli": 2301
+            "crudo": 11814,
+            "gzip": 2728,
+            "brotli": 2380
           }
         ],
         "externos": []
@@ -60,54 +60,54 @@
       "tiempos": {
         "10000": {
           "corridas_ms": [
-            49.4,
-            38.5,
-            48,
-            32.4,
-            32.6,
-            25.5,
-            46.8
+            37.6,
+            41.4,
+            39.6,
+            32.5,
+            38.3,
+            24.4,
+            40.3
           ],
           "validas": 7,
-          "mediana_ms": 38.5,
-          "min_ms": 25.5,
-          "max_ms": 49.4,
+          "mediana_ms": 38.3,
+          "min_ms": 24.4,
+          "max_ms": 41.4,
           "bytes_json_datos": 1061152,
           "errores": [],
           "invalidas": 0
         },
         "100000": {
           "corridas_ms": [
-            115.9,
-            87.5,
-            65,
-            65.7,
-            61.8,
-            114.1,
-            63.7
+            61.7,
+            76.2,
+            66.7,
+            79.1,
+            77.4,
+            78.4,
+            73.3
           ],
           "validas": 7,
-          "mediana_ms": 65.7,
-          "min_ms": 61.8,
-          "max_ms": 115.9,
+          "mediana_ms": 76.2,
+          "min_ms": 61.7,
+          "max_ms": 79.1,
           "bytes_json_datos": 10611614,
           "errores": [],
           "invalidas": 0
         },
         "500000": {
           "corridas_ms": [
-            223.8,
-            245.7,
-            208.9,
-            218.7,
-            257.4,
-            216.3,
-            227.5
+            213.6,
+            220.7,
+            219.3,
+            212.8,
+            213.6,
+            229.3,
+            206.6
           ],
           "validas": 7,
-          "mediana_ms": 223.8,
-          "min_ms": 208.9,
-          "max_ms": 257.4,
+          "mediana_ms": 213.6,
+          "min_ms": 206.6,
+          "max_ms": 229.3,
           "bytes_json_datos": 53046738,
           "errores": [],
           "invalidas": 0
@@ -116,11 +116,108 @@
       "tiempo_medido": true,
       "motivo_sin_tiempo": null,
       "peso_dist_sin_empaquetar": {
-        "crudo": 420256,
-        "gzip": 157359,
-        "brotli": 135086,
-        "archivos": 20
+        "crudo": 425169,
+        "gzip": 159512,
+        "brotli": 137039,
+        "archivos": 23
       }
+    },
+    {
+      "id": "tabla_dinamica_ligera",
+      "nombre": "tabla-dinamica (ligera)",
+      "versiones": {},
+      "licencia": "Apache-2.0",
+      "publicable": true,
+      "reserva_licencia": null,
+      "notas": [
+        "Versión «tabla-dinamica/ligera»: JS empaquetado y minificado con esbuild y el núcleo WebAssembly como archivo .wasm aparte."
+      ],
+      "peso": {
+        "total": {
+          "crudo": 283131,
+          "gzip": 106833,
+          "brotli": 91478
+        },
+        "archivos": [
+          {
+            "ruta": "rendimiento/construido/tabla_dinamica.wasm",
+            "crudo": 221020,
+            "gzip": 87634,
+            "brotli": 74270
+          },
+          {
+            "ruta": "rendimiento/construido/tabla_dinamica_ligera.min.js",
+            "crudo": 50297,
+            "gzip": 16471,
+            "brotli": 14828
+          },
+          {
+            "ruta": "rendimiento/construido/tabla_dinamica.min.css",
+            "crudo": 11814,
+            "gzip": 2728,
+            "brotli": 2380
+          }
+        ],
+        "externos": []
+      },
+      "tiempos": {
+        "10000": {
+          "corridas_ms": [
+            36.3,
+            41.7,
+            40,
+            39,
+            36.9,
+            43.1,
+            50
+          ],
+          "validas": 7,
+          "mediana_ms": 40,
+          "min_ms": 36.3,
+          "max_ms": 50,
+          "bytes_json_datos": 1061152,
+          "errores": [],
+          "invalidas": 0
+        },
+        "100000": {
+          "corridas_ms": [
+            76.4,
+            82.3,
+            69.1,
+            79.7,
+            96,
+            83.4,
+            84.7
+          ],
+          "validas": 7,
+          "mediana_ms": 82.3,
+          "min_ms": 69.1,
+          "max_ms": 96,
+          "bytes_json_datos": 10611614,
+          "errores": [],
+          "invalidas": 0
+        },
+        "500000": {
+          "corridas_ms": [
+            231.9,
+            217.9,
+            226.4,
+            219.5,
+            212,
+            228.7,
+            224.9
+          ],
+          "validas": 7,
+          "mediana_ms": 224.9,
+          "min_ms": 212,
+          "max_ms": 231.9,
+          "bytes_json_datos": 53046738,
+          "errores": [],
+          "invalidas": 0
+        }
+      },
+      "tiempo_medido": true,
+      "motivo_sin_tiempo": null
     },
     {
       "id": "pivottable",
@@ -167,54 +264,54 @@
       "tiempos": {
         "10000": {
           "corridas_ms": [
-            31.6,
-            23,
-            24,
-            30.2,
-            22,
-            17.5,
-            23.4
+            26.4,
+            33.7,
+            32.5,
+            34.7,
+            26.5,
+            25.6,
+            22.7
           ],
           "validas": 7,
-          "mediana_ms": 23.4,
-          "min_ms": 17.5,
-          "max_ms": 31.6,
+          "mediana_ms": 26.5,
+          "min_ms": 22.7,
+          "max_ms": 34.7,
           "bytes_json_datos": 1061152,
           "errores": [],
           "invalidas": 0
         },
         "100000": {
           "corridas_ms": [
-            61.6,
-            55.1,
-            67.9,
-            65.8,
-            77.1,
-            50.6,
-            60.7
+            65.9,
+            64.3,
+            74.1,
+            68.1,
+            62.1,
+            56.4,
+            61.1
           ],
           "validas": 7,
-          "mediana_ms": 61.6,
-          "min_ms": 50.6,
-          "max_ms": 77.1,
+          "mediana_ms": 64.3,
+          "min_ms": 56.4,
+          "max_ms": 74.1,
           "bytes_json_datos": 10611614,
           "errores": [],
           "invalidas": 0
         },
         "500000": {
           "corridas_ms": [
-            198.9,
-            206.1,
-            217.9,
-            213.6,
-            233.4,
-            284.8,
-            207.1
+            202.1,
+            210.2,
+            205.8,
+            208.1,
+            200.7,
+            219.3,
+            203.7
           ],
           "validas": 7,
-          "mediana_ms": 213.6,
-          "min_ms": 198.9,
-          "max_ms": 284.8,
+          "mediana_ms": 205.8,
+          "min_ms": 200.7,
+          "max_ms": 219.3,
           "bytes_json_datos": 53046738,
           "errores": [],
           "invalidas": 0
@@ -274,54 +371,54 @@
       "tiempos": {
         "10000": {
           "corridas_ms": [
-            94.5,
-            76.4,
-            65.7,
-            62.1,
-            70.9,
-            62.2,
-            73.9
+            96.8,
+            55.6,
+            75.9,
+            73.5,
+            76.1,
+            72.3,
+            68.7
           ],
           "validas": 7,
-          "mediana_ms": 70.9,
-          "min_ms": 62.1,
-          "max_ms": 94.5,
+          "mediana_ms": 73.5,
+          "min_ms": 55.6,
+          "max_ms": 96.8,
           "bytes_json_datos": 1061152,
           "errores": [],
           "invalidas": 0
         },
         "100000": {
           "corridas_ms": [
-            142.8,
-            132.8,
-            143.7,
-            139.7,
-            171.3,
-            163.8,
-            126.5
+            137.7,
+            130.2,
+            140.1,
+            144.9,
+            128.5,
+            127.4,
+            148.1
           ],
           "validas": 7,
-          "mediana_ms": 142.8,
-          "min_ms": 126.5,
-          "max_ms": 171.3,
+          "mediana_ms": 137.7,
+          "min_ms": 127.4,
+          "max_ms": 148.1,
           "bytes_json_datos": 10611614,
           "errores": [],
           "invalidas": 0
         },
         "500000": {
           "corridas_ms": [
-            470,
-            522.4,
-            488.1,
-            490.2,
-            451.1,
-            481.1,
-            478.8
+            456.5,
+            446.4,
+            447.2,
+            452.2,
+            445.8,
+            464.6,
+            440.1
           ],
           "validas": 7,
-          "mediana_ms": 481.1,
-          "min_ms": 451.1,
-          "max_ms": 522.4,
+          "mediana_ms": 447.2,
+          "min_ms": 440.1,
+          "max_ms": 464.6,
           "bytes_json_datos": 53046738,
           "errores": [],
           "invalidas": 0
@@ -395,54 +492,54 @@
       "tiempos": {
         "10000": {
           "corridas_ms": [
-            424.5,
-            467.8,
-            461.3,
-            404.4,
-            396.4,
-            408.5,
-            458.1
+            403.3,
+            400.6,
+            391.4,
+            352,
+            387.6,
+            390.7,
+            372.1
           ],
           "validas": 7,
-          "mediana_ms": 424.5,
-          "min_ms": 396.4,
-          "max_ms": 467.8,
+          "mediana_ms": 390.7,
+          "min_ms": 352,
+          "max_ms": 403.3,
           "bytes_json_datos": 1061152,
           "errores": [],
           "invalidas": 0
         },
         "100000": {
           "corridas_ms": [
-            811.9,
-            862.8,
-            883.1,
-            804,
-            851.7,
-            816.8,
-            817.5
+            749.6,
+            714.1,
+            733.5,
+            724.7,
+            737.9,
+            732.2,
+            743.8
           ],
           "validas": 7,
-          "mediana_ms": 817.5,
-          "min_ms": 804,
-          "max_ms": 883.1,
+          "mediana_ms": 733.5,
+          "min_ms": 714.1,
+          "max_ms": 749.6,
           "bytes_json_datos": 10611614,
           "errores": [],
           "invalidas": 0
         },
         "500000": {
           "corridas_ms": [
-            2907.2,
-            2800.4,
-            3004.8,
-            3065,
-            2795.5,
-            2806.6,
-            2774.8
+            2656.6,
+            2678,
+            2667,
+            2679.9,
+            2680.8,
+            2675.8,
+            2661.5
           ],
           "validas": 7,
-          "mediana_ms": 2806.6,
-          "min_ms": 2774.8,
-          "max_ms": 3065,
+          "mediana_ms": 2675.8,
+          "min_ms": 2656.6,
+          "max_ms": 2680.8,
           "bytes_json_datos": 53046738,
           "errores": [],
           "invalidas": 0

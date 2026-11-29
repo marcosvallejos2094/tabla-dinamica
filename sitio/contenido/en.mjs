@@ -233,6 +233,8 @@ export default {
         csv_ejemplo: "branch,date,product,quantity,total\nCenter,2026-01-05,Burger,2,70000\nCenter,2026-02-11,Soda,3,30000\nNorth,2026-01-20,Burger,1,35000\nNorth,2026-03-02,Combo,2,110000\nSouth,2026-02-28,Combo,1,55000\nSouth,2025-12-24,Burger,4,140000",
     },
     rendimiento: {
+        incluido: "core included",
+        ligera: "light version, separate core",
         titulo: "Measured, not promised",
         bajada: "The same table (branch and category by year, summing sales) built with each open-source library and measured in a real browser.",
         peso: "Download size (gzip)",
