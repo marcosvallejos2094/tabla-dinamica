@@ -1,5 +1,6 @@
-// Páginas aparte de la principal: una demo por escenario y el editor. Comparten cabecera, pie, idiomas y temas con la
-// principal; los textos salen de `casos` y `editor` en sitio/contenido/.
+// Páginas aparte de la principal: una demo por escenario y el editor. Comparten
+// idiomas y temas con la principal; los textos salen de `casos` y `editor` en
+// sitio/contenido/.
 
 import { CASOS } from "./recursos/casos_datos.js";
 import { ICONO_GITHUB, LOGO, REPO, SITIO } from "./iconos.mjs";
