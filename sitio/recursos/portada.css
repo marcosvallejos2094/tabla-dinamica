@@ -269,10 +269,12 @@ main {
         box-shadow 900ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Sin «overflow: hidden»: la ventana transformada es el bloque de los menús de
+   la tabla (position: fixed) y los cortaría en su borde. Las esquinas las
+   redondean la barra y el fondo. */
 .ventana {
     position: relative;
     min-width: 0;
-    overflow: hidden;
     background: var(--fondo-tarjeta);
     box-shadow:
         0 1px 1px oklch(0.141 0.005 285.823 / 0.04),
@@ -282,9 +284,6 @@ main {
     transform: perspective(2200px) rotateY(calc(-18deg * (1 - 0.65 * var(--avance, 0)))) rotateX(calc(7deg * (1 - 0.65 * var(--avance, 0)))) rotateZ(calc(1deg * (1 - var(--avance, 0))));
 }
 
-/* Sin «will-change: transform»: haría que los menús de la tabla (position: fixed)
-   se ubiquen respecto de la ventana aunque ya esté plana. */
-
 /* Una segunda hoja detrás, corrida hacia el fondo: la tabla parece parte de una pila. */
 .hoja-fondo {
     background: var(--fondo-suave);
@@ -292,32 +291,11 @@ main {
     transform: perspective(2200px) rotateY(calc(-18deg * (1 - 0.65 * var(--avance, 0)))) rotateX(calc(7deg * (1 - 0.65 * var(--avance, 0)))) rotateZ(calc(1deg * (1 - var(--avance, 0)))) translate3d(2.5rem, -2.25rem, -90px);
 }
 
-/* Al acercarse se endereza, vuelve al ancho de su columna y deja de fundirse:
-   así se usa entera, y los menús de la tabla necesitan una ventana plana. */
-.escena:hover,
-.escena:has(.ventana:focus-within),
-.escena:has(.ventana.plana) {
-    --ancho-ventana: calc(100% - var(--sangria));
-}
-
-.escena:hover::after,
-.escena:has(.ventana:focus-within)::after,
-.escena:has(.ventana.plana)::after {
+/* La ventana se usa así, inclinada: los menús de la tabla se ubican en sus
+   coordenadas y se ven en 3D con ella. Con un menú abierto, el degradé de la
+   derecha se aparta para no taparlo. */
+.escena:has(.tdin-menu:not([hidden]), .tdin-submenu:not([hidden]))::after {
     opacity: 0;
-}
-
-.escena:hover .ventana,
-.ventana:focus-within,
-.ventana.plana {
-    box-shadow: 0 1px 1px oklch(0.141 0.005 285.823 / 0.04), 0 20px 50px -24px oklch(0.141 0.005 285.823 / 0.25);
-    transform: none;
-}
-
-.escena:hover .hoja-fondo,
-.escena:has(.ventana:focus-within) .hoja-fondo,
-.escena:has(.ventana.plana) .hoja-fondo {
-    opacity: 0;
-    transform: none;
 }
 
 :root[data-theme="dark"] .ventana {
@@ -331,6 +309,7 @@ main {
     align-items: center;
     padding: 0.65rem 1rem;
     border-bottom: 1px solid var(--borde);
+    border-radius: calc(var(--radio-ventana) - 1px) calc(var(--radio-ventana) - 1px) 0 0;
     background: var(--fondo-suave);
 }
 

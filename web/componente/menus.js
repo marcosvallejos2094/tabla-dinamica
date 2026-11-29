@@ -8,6 +8,11 @@
  * corte un contenedor del proyecto con `overflow: hidden`. Por eso, al hacer
  * scroll o cambiar el tamaño de la ventana (también cuando un celular abre el
  * teclado), se vuelven a ubicar junto a su ancla en lugar de cerrarse.
+ *
+ * Si la tabla está dentro de un contenedor transformado (una tarjeta en 3D, un
+ * modal que entra con animación…), el navegador ubica los `fixed` respecto de
+ * ese contenedor y no de la ventana. En ese caso se ubican en sus coordenadas
+ * locales y se ven transformados junto con él.
  */
 
 const MARGEN = 8;
@@ -15,6 +20,65 @@ const MARGEN = 8;
 /** Mantiene una caja dentro de la ventana. */
 function dentroDeLaVentana(inicio, tamanio, limite) {
     return Math.max(MARGEN, Math.min(inicio, limite - MARGEN - tamanio));
+}
+
+/**
+ * Ancestro que hace de bloque contenedor de los `position: fixed` (transform,
+ * filter, perspective, contain…), o `null` si es la ventana.
+ */
+function bloqueDeFijos(elemento) {
+    for (let nodo = elemento.parentElement; nodo; nodo = nodo.parentElement) {
+        const estilo = getComputedStyle(nodo);
+        if (
+            estilo.transform !== "none" ||
+            estilo.perspective !== "none" ||
+            estilo.filter !== "none" ||
+            (estilo.backdropFilter ?? "none") !== "none" ||
+            /paint|layout|strict|content/.test(estilo.contain) ||
+            /transform|perspective|filter/.test(estilo.willChange) ||
+            /size/.test(estilo.containerType ?? "")
+        ) {
+            return nodo;
+        }
+    }
+    return null;
+}
+
+/** Posición de diseño (sin transformaciones ni scroll) respecto del documento. */
+function posicionDeDiseno(elemento) {
+    let izquierda = 0;
+    let arriba = 0;
+    for (let nodo = elemento; nodo; nodo = nodo.offsetParent) {
+        izquierda += nodo.offsetLeft;
+        arriba += nodo.offsetTop;
+        if (nodo.offsetParent) {
+            izquierda += nodo.offsetParent.clientLeft;
+            arriba += nodo.offsetParent.clientTop;
+        }
+    }
+    return { izquierda, arriba };
+}
+
+/** Caja de `elemento` en las coordenadas locales de `bloque` (su caja de relleno). */
+function cajaEn(elemento, bloque) {
+    const propia = posicionDeDiseno(elemento);
+    const delBloque = posicionDeDiseno(bloque);
+    let left = propia.izquierda - delBloque.izquierda - bloque.clientLeft;
+    let top = propia.arriba - delBloque.arriba - bloque.clientTop;
+    // Lo que se desplazó con scroll entre el elemento y el bloque.
+    for (let nodo = elemento.parentElement; nodo && nodo !== bloque; nodo = nodo.parentElement) {
+        left -= nodo.scrollLeft;
+        top -= nodo.scrollTop;
+    }
+    return { left, top, right: left + elemento.offsetWidth, bottom: top + elemento.offsetHeight };
+}
+
+/** Distancia vertical de `elemento` dentro de `contenedor` (un menú), con su scroll. */
+function arribaDentroDe(elemento, contenedor) {
+    let arriba = 0;
+    for (let nodo = elemento; nodo && nodo !== contenedor; nodo = nodo.offsetParent) arriba += nodo.offsetTop;
+    for (let nodo = elemento.parentElement; nodo && nodo !== contenedor; nodo = nodo.parentElement) arriba -= nodo.scrollTop;
+    return arriba;
 }
 
 export class MenusFlotantes {
@@ -106,30 +170,48 @@ export class MenusFlotantes {
     /** Debajo del ancla (o arriba, si abajo no entra), siempre dentro de la ventana. */
     #ubicarMenu() {
         const { elemento, ancla, alinearDerecha } = this.#menu;
-        const rect = ancla.getBoundingClientRect();
+        // Dentro de un contenedor transformado, todo se mide en sus coordenadas.
+        const bloque = bloqueDeFijos(elemento);
+        const rect = bloque ? cajaEn(ancla, bloque) : ancla.getBoundingClientRect();
+        const limiteAncho = bloque ? bloque.clientWidth : window.innerWidth;
+        const limiteAlto = bloque ? bloque.clientHeight : window.innerHeight;
         const ancho = elemento.offsetWidth;
         const alto = elemento.offsetHeight;
         const izquierda = alinearDerecha ? rect.right - ancho : rect.left;
         const abajo = rect.bottom + 4;
-        const arriba = abajo + alto > window.innerHeight - MARGEN && rect.top - alto - 4 >= MARGEN
+        const arriba = abajo + alto > limiteAlto - MARGEN && rect.top - alto - 4 >= MARGEN
             ? rect.top - alto - 4
             : abajo;
-        elemento.style.left = `${dentroDeLaVentana(izquierda, ancho, window.innerWidth)}px`;
-        elemento.style.top = `${dentroDeLaVentana(arriba, alto, window.innerHeight)}px`;
+        elemento.style.left = `${dentroDeLaVentana(izquierda, ancho, limiteAncho)}px`;
+        elemento.style.top = `${dentroDeLaVentana(arriba, alto, limiteAlto)}px`;
     }
 
     /** Al costado del menú (derecha, o izquierda si no entra), a la altura del ítem. */
     #ubicarSubmenu() {
         const { elemento, item } = this.#submenu;
-        const menu = this.#menu.elemento.getBoundingClientRect();
-        const fila = item.getBoundingClientRect();
+        const menuAbierto = this.#menu.elemento;
+        const bloque = bloqueDeFijos(elemento);
+        let menu;
+        let filaArriba;
+        if (bloque) {
+            // El menú ya está en coordenadas locales: se parte de su left/top.
+            const left = parseFloat(menuAbierto.style.left) || 0;
+            const top = parseFloat(menuAbierto.style.top) || 0;
+            menu = { left, right: left + menuAbierto.offsetWidth };
+            filaArriba = top + arribaDentroDe(item, menuAbierto);
+        } else {
+            menu = menuAbierto.getBoundingClientRect();
+            filaArriba = item.getBoundingClientRect().top;
+        }
+        const limiteAncho = bloque ? bloque.clientWidth : window.innerWidth;
+        const limiteAlto = bloque ? bloque.clientHeight : window.innerHeight;
         const ancho = elemento.offsetWidth;
         let izquierda = menu.right + 4;
-        if (izquierda + ancho > window.innerWidth - MARGEN) {
+        if (izquierda + ancho > limiteAncho - MARGEN) {
             izquierda = menu.left - ancho - 4;
         }
         elemento.style.left = `${Math.max(MARGEN, izquierda)}px`;
-        elemento.style.top = `${dentroDeLaVentana(fila.top - 4, elemento.offsetHeight, window.innerHeight)}px`;
+        elemento.style.top = `${dentroDeLaVentana(filaArriba - 4, elemento.offsetHeight, limiteAlto)}px`;
     }
 
     #ubicar() {

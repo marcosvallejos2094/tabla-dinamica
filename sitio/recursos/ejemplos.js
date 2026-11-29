@@ -100,25 +100,12 @@ const PREPARAR = {
         conectarControles(ventana, (control, valor) => {
             if (control === "densidad") atributo(tabla, "densidad", valor === "normal" ? "" : valor);
             if (control === "estilo") {
-                ventana.className = `ventana plana${valor === "base" ? "" : ` estilo-${valor}`}`;
+                ventana.className = `ventana${valor === "base" ? "" : ` estilo-${valor}`}`;
                 atributo(tabla, "tema", valor === "heredar" ? "heredar" : "");
             }
         });
-        // La ventana está inclinada en 3D. Al usarla queda plana para siempre, y si
-        // se toca mientras se endereza, se endereza al instante: los menús de la tabla
-        // se ubican bien solo sobre una ventana sin transformación.
-        const enderezar = () => {
-            if (ventana.classList.contains("plana")) return;
-            if (getComputedStyle(ventana).transform !== "none") {
-                ventana.style.transition = "none";
-                ventana.classList.add("plana");
-                void ventana.offsetWidth;
-                requestAnimationFrame(() => ventana.style.removeProperty("transition"));
-            }
-            ventana.classList.add("plana");
-        };
-        ventana.addEventListener("pointerdown", enderezar, true);
-        ventana.addEventListener("focusin", enderezar);
+        // Lista: la ventana 3D entra recién ahora, con la tabla ya dibujada.
+        document.querySelector("[data-escena]")?.classList.add("lista");
     },
     agrupar(tabla) {
         // Solo la primera sucursal abierta: alcanza para ver el segundo nivel sin una tabla interminable.

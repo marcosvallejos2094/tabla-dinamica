@@ -117,3 +117,7 @@ if (raiz.classList.contains("con-movimiento") && "IntersectionObserver" in windo
     revelar();
     enderezarAlBajar();
 }
+
+// La ventana 3D entra cuando su tabla está lista (lo marca ejemplos.js). Si en
+// un equipo lento tarda más de 2 s, entra igual, con el esqueleto de carga.
+setTimeout(() => document.querySelector("[data-escena]")?.classList.add("lista"), 2000);

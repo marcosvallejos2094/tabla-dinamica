@@ -17,9 +17,18 @@
 :root.con-movimiento .heroe-texto > :nth-child(4) { animation-delay: 240ms; }
 :root.con-movimiento .heroe-texto > :nth-child(5) { animation-delay: 320ms; }
 
-/* La escena llega desde la derecha y un poco más atrás, hasta su lugar. */
-:root.con-movimiento .escena {
-    animation: entrar-escena 1400ms var(--curva-salida) 180ms both;
+/* La escena espera a que la tabla esté dibujada (≈ 0,5 s en una PC común; más en
+   equipos lentos) y recién ahí llega desde la derecha y un poco más atrás: así
+   nunca se ve moviéndose vacía. Si tarda más de 2 s, entra igual (movimiento.js). */
+:root.con-movimiento .escena:not(.lista) {
+    opacity: 0;
+    transform: translate3d(70px, 28px, 0) scale(0.96);
+}
+
+:root.con-movimiento .escena.lista {
+    transition:
+        opacity 900ms var(--curva-salida),
+        transform 1400ms var(--curva-salida);
 }
 
 @keyframes entrar-subiendo {
@@ -29,12 +38,6 @@
     }
 }
 
-@keyframes entrar-escena {
-    from {
-        opacity: 0;
-        transform: translate3d(70px, 28px, 0) scale(0.96);
-    }
-}
 
 /* --- Bloques que entran al aparecer en pantalla (las clases las pone movimiento.js) --- */
 
