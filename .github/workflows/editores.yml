@@ -1,0 +1,38 @@
+# Compila los proyectos de ejemplos/editores/ contra la versión publicada en npm,
+# para enterarse si una versión nueva de un framework o de la librería los rompe.
+name: Ejemplos en editores
+
+on:
+  push:
+    branches: [main]
+    paths: ["ejemplos/editores/**", ".github/workflows/editores.yml"]
+  pull_request:
+    paths: ["ejemplos/editores/**", ".github/workflows/editores.yml"]
+  schedule:
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        proyecto: [javascript, react, vue, angular, svelte, solid]
+    defaults:
+      run:
+        working-directory: ejemplos/editores/${{ matrix.proyecto }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Instalar
+        run: npm install --no-audit --no-fund
+      - name: Compilar
+        run: npm run build
+      - name: Comprobar que datos.js es igual en todos
+        run: cmp src/datos.js ../javascript/src/datos.js

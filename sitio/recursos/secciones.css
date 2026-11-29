@@ -346,3 +346,37 @@ input[type="file"]:focus-visible + label {
         transition: none;
     }
 }
+
+/* Botones para abrir el ejemplo del framework en un editor en línea. */
+.editores-en-linea {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+    color: var(--texto-suave);
+    font-size: 0.875rem;
+}
+
+.editores-en-linea form {
+    display: contents;
+}
+
+.editor-en-linea {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2rem;
+    padding: 0 0.8rem;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    background: var(--fondo);
+    color: var(--texto);
+    font: inherit;
+    font-weight: 550;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.editor-en-linea:hover {
+    background: var(--fondo-codigo);
+}

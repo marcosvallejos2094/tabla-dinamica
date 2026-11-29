@@ -6,6 +6,14 @@ Todas las versiones de `tabla-dinamica`. El formato sigue
 
 ## [Sin publicar]
 
+### Documentación
+
+- Proyectos de ejemplo para abrir en editores en línea (StackBlitz y CodeSandbox) en
+  JavaScript, React, Vue, Angular, Svelte y Solid, en `ejemplos/editores/`. Instalan
+  la librería desde npm. El ejemplo de JavaScript también se abre en CodePen.
+- Botones «Probalo en un editor en línea» en cada framework del sitio y en los README.
+- Un flujo de GitHub compila los seis proyectos cada semana y cuando cambian.
+
 ## [0.2.0] - 2026-11-29
 
 Primera versión publicada en npm:

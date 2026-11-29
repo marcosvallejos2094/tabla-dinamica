@@ -39,6 +39,7 @@ export default {
         copiar_comando: "复制命令",
         gestor: "包管理器",
         github: "在 GitHub 上查看",
+        editores_en_linea: "在在线编辑器中试用：",
         en_esta_pagina: "本页内容",
         ejemplo: "示例",
         codigo: "代码",

@@ -15,6 +15,7 @@ El cálculo lo hace un núcleo en WebAssembly; vos ponés un elemento HTML.
 
 [**Documentación y ejemplos en vivo**](https://marcosvallejos2094.github.io/tabla-dinamica/) &nbsp;·&nbsp;
 [Probá con tus datos](https://marcosvallejos2094.github.io/tabla-dinamica/#probar) &nbsp;·&nbsp;
+[Probala en línea](#probala-en-línea) &nbsp;·&nbsp;
 [Comparación](https://marcosvallejos2094.github.io/tabla-dinamica/#comparacion)
 
 <a href="https://marcosvallejos2094.github.io/tabla-dinamica/">
@@ -91,6 +92,21 @@ npm install tabla-dinamica
 ```
 
 Cómo usarla en React, Next.js, Vue, Angular, Solid o Node: [Cómo implementar](https://marcosvallejos2094.github.io/tabla-dinamica/#implementacion).
+
+## Probala en línea
+
+Sin instalar nada: cada botón abre un proyecto completo en el navegador, que instala
+`tabla-dinamica` desde npm y muestra la tabla funcionando. Se puede editar, correr y
+guardar una copia propia. El código está en [`ejemplos/editores/`](ejemplos/editores).
+
+| Framework | StackBlitz | CodeSandbox | Código |
+|---|:---:|:---:|---|
+| **JavaScript** | [![StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/marcosvallejos2094/tabla-dinamica/tree/main/ejemplos/editores/javascript?file=src/main.js) | [![CodeSandbox](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/s/github/marcosvallejos2094/tabla-dinamica/tree/main/ejemplos/editores/javascript?file=/src/main.js) | [`javascript/`](ejemplos/editores/javascript) |
+| **React** | [![StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/marcosvallejos2094/tabla-dinamica/tree/main/ejemplos/editores/react?file=src/App.jsx) | [![CodeSandbox](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/s/github/marcosvallejos2094/tabla-dinamica/tree/main/ejemplos/editores/react?file=/src/App.jsx) | [`react/`](ejemplos/editores/react) |
+| **Vue** | [![StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/marcosvallejos2094/tabla-dinamica/tree/main/ejemplos/editores/vue?file=src/App.vue) | [![CodeSandbox](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/s/github/marcosvallejos2094/tabla-dinamica/tree/main/ejemplos/editores/vue?file=/src/App.vue) | [`vue/`](ejemplos/editores/vue) |
+| **Angular** | [![StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/marcosvallejos2094/tabla-dinamica/tree/main/ejemplos/editores/angular?file=src/ventas.component.ts) | [![CodeSandbox](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/s/github/marcosvallejos2094/tabla-dinamica/tree/main/ejemplos/editores/angular?file=/src/ventas.component.ts) | [`angular/`](ejemplos/editores/angular) |
+| **Svelte** | [![StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/marcosvallejos2094/tabla-dinamica/tree/main/ejemplos/editores/svelte?file=src/App.svelte) | [![CodeSandbox](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/s/github/marcosvallejos2094/tabla-dinamica/tree/main/ejemplos/editores/svelte?file=/src/App.svelte) | [`svelte/`](ejemplos/editores/svelte) |
+| **Solid** | [![StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/marcosvallejos2094/tabla-dinamica/tree/main/ejemplos/editores/solid?file=src/App.jsx) | [![CodeSandbox](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/s/github/marcosvallejos2094/tabla-dinamica/tree/main/ejemplos/editores/solid?file=/src/App.jsx) | [`solid/`](ejemplos/editores/solid) |
 
 ## Funcionalidades
 

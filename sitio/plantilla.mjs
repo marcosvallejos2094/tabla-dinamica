@@ -5,6 +5,7 @@
 import { EJEMPLOS, FRAMEWORKS } from "./codigos.mjs";
 import { MAS_FRAMEWORKS } from "./codigos_frameworks.mjs";
 import { ICONO_GITHUB, ICONO_NPM, LOGO, NPM, REPO, SITIO } from "./iconos.mjs";
+import { editoresEnLinea } from "./editores.mjs";
 import { seccionRendimiento } from "./rendimiento.mjs";
 import { GESTORES, cafeFlotante, comparacion, escapar, funcionaCon, instalador, pie, selectorVersion, senales, tituloAnimado } from "./partes.mjs";
 
@@ -199,18 +200,19 @@ export function pagina(c, idioma, version = "", resultados = null, versiones = [
             </section>`;
 
     const m = c.implementacion;
+    const enLinea = (nombre) => editoresEnLinea(nombre, t, version);
     const frameworks = pestanas("frameworks", [
-        ["JavaScript", `<p>${m.puro}</p>${codigo(FRAMEWORKS.puro, "JavaScript")}`],
-        ["React", `<p>${m.react}</p>${codigo(FRAMEWORKS.react, "JSX")}<p>${m.react_tipos}</p>${codigo(FRAMEWORKS.reactTipos, "TypeScript")}`],
+        ["JavaScript", `<p>${m.puro}</p>${codigo(FRAMEWORKS.puro, "JavaScript")}${enLinea("JavaScript")}`],
+        ["React", `<p>${m.react}</p>${codigo(FRAMEWORKS.react, "JSX")}<p>${m.react_tipos}</p>${codigo(FRAMEWORKS.reactTipos, "TypeScript")}${enLinea("React")}`],
         ["Next.js", `<p>${m.next}</p>${codigo(FRAMEWORKS.next, "JSX")}`],
-        ["Vue", `<p>${m.vue}</p>${codigo(FRAMEWORKS.vueConfig, "JavaScript")}${codigo(FRAMEWORKS.vue, "Vue")}`],
-        ["Angular", `<p>${m.angular}</p>${codigo(FRAMEWORKS.angular, "TypeScript")}`],
-        ["Svelte", `<p>${m.svelte}</p>${codigo(MAS_FRAMEWORKS.svelte, "Svelte")}`],
+        ["Vue", `<p>${m.vue}</p>${codigo(FRAMEWORKS.vueConfig, "JavaScript")}${codigo(FRAMEWORKS.vue, "Vue")}${enLinea("Vue")}`],
+        ["Angular", `<p>${m.angular}</p>${codigo(FRAMEWORKS.angular, "TypeScript")}${enLinea("Angular")}`],
+        ["Svelte", `<p>${m.svelte}</p>${codigo(MAS_FRAMEWORKS.svelte, "Svelte")}${enLinea("Svelte")}`],
         ["Astro", `<p>${m.astro}</p>${codigo(MAS_FRAMEWORKS.astro, "Astro")}`],
         ["React Router", `<p>${m.react_router}</p>${codigo(MAS_FRAMEWORKS.reactRouter, "TSX")}`],
         ["Nuxt", `<p>${m.nuxt}</p>${codigo(MAS_FRAMEWORKS.nuxtConfig, "TypeScript")}${codigo(MAS_FRAMEWORKS.nuxtPlugin, "JavaScript")}${codigo(MAS_FRAMEWORKS.nuxt, "Vue")}`],
         ["Preact", `<p>${m.preact}</p>${codigo(MAS_FRAMEWORKS.preact, "JSX")}`],
-        ["Solid", `<p>${m.solid}</p>${codigo(FRAMEWORKS.solid, "JSX")}`],
+        ["Solid", `<p>${m.solid}</p>${codigo(FRAMEWORKS.solid, "JSX")}${enLinea("Solid")}`],
         ["jQuery", `<p>${m.jquery}</p>${codigo(MAS_FRAMEWORKS.jquery, "HTML")}`],
         ["Lit", `<p>${m.lit}</p>${codigo(MAS_FRAMEWORKS.lit, "JavaScript")}`],
         ["htmx", `<p>${m.htmx}</p>${codigo(MAS_FRAMEWORKS.htmx, "HTML")}`],

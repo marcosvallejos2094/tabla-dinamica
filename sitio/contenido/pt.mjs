@@ -39,6 +39,7 @@ export default {
         copiar_comando: "Copiar comando",
         gestor: "Gerenciador de pacotes",
         github: "Ver no GitHub",
+        editores_en_linea: "Experimente em um editor online:",
         en_esta_pagina: "Nesta página",
         ejemplo: "Exemplo",
         codigo: "Código",

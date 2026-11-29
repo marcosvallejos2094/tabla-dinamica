@@ -39,6 +39,7 @@ export default {
         copiar_comando: "Copiar comando",
         gestor: "Gestor de paquetes",
         github: "Ehecha GitHub-pe",
+        editores_en_linea: "Eprova peteĩ editor en línea-pe:",
         en_esta_pagina: "Ko página-pe",
         ejemplo: "Ejemplo",
         codigo: "Código",

@@ -39,6 +39,7 @@ export default {
         copiar_comando: "Emonguatia mbohapeha",
         gestor: "Gestor de paquetes",
         github: "Ehecha GitHub-pe",
+        editores_en_linea: "Eha'ã peteĩ editor ñandutípe:",
         en_esta_pagina: "Ko kuatiaroguépe",
         ejemplo: "Techapyrã",
         codigo: "Código",
