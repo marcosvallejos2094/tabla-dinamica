@@ -320,10 +320,6 @@ export default {
     },
     casos: {
         titulo: "Exemplos em casos reais",
-        bajada: "Seis situações do dia a dia, com dados simulados e a tabela funcionando. Cada uma conta o que se resolve, o que se ganha e o código exato para fazer isso no seu projeto.",
-        registros: "{n} registros simulados",
-        ver: "Ver o exemplo",
-        todos: "Todos os exemplos",
         situacion: "A situação",
         sin: "Sem tabla-dinamica",
         ganas: "O que você ganha",
@@ -334,7 +330,6 @@ export default {
             aviso: "Exemplo de tabla-dinamica com dados simulados",
             que_ganas: "O que se ganha",
             ver_codigo: "Código",
-            volver: "Exemplos",
             cerrar: "Fechar",
         },
         items: {
@@ -350,7 +345,6 @@ export default {
                     "O % do total e a exportação para o Excel com os mesmos números que aparecem na tela.",
                 ],
                 app: {
-                    nombre: "Gestão comercial",
                     menu: ["Início", "Vendas", "Produtos", "Clientes", "Relatórios", "Ajustes"],
                 },
                 campos: { sucursal: "Filial", canal: "Canal", categoria: "Categoria", fecha: "Data", total: "Venda" },
@@ -373,7 +367,6 @@ export default {
                     "Os fornecedores são agrupados por id: dois com o mesmo nome não se misturam.",
                 ],
                 app: {
-                    nombre: "Depósitos",
                     menu: ["Início", "Estoque", "Compras", "Fornecedores", "Movimentações", "Ajustes"],
                 },
                 campos: { deposito: "Depósito", categoria: "Categoria", proveedor: "Fornecedor", bajo_minimo: "Abaixo do mínimo", existencias: "Estoque", valor: "Valor" },
@@ -396,7 +389,6 @@ export default {
                     "Média de horas por área e dia; com «atrasado» como filtro, você vê quem chega depois do horário.",
                 ],
                 app: {
-                    nombre: "Pessoas",
                     menu: ["Início", "Frequência", "Fichas", "Férias", "Relatórios", "Ajustes"],
                 },
                 campos: { area: "Área", empleado: "Pessoa", entrada: "Entrada", tarde: "Chegou atrasado", horas: "Horas trabalhadas" },
@@ -418,7 +410,6 @@ export default {
                     "O estado (níveis, filtros, ordem) é salvo e reabre igual na próxima reunião.",
                 ],
                 app: {
-                    nombre: "Finanças",
                     menu: ["Início", "Despesas", "Orçamento", "Fornecedores", "Relatórios", "Ajustes"],
                 },
                 campos: { centro: "Centro de custo", cuenta: "Conta", proveedor: "Fornecedor", fecha: "Data", monto: "Valor" },
@@ -441,7 +432,6 @@ export default {
                     "Você troca a média de minutos pela soma dos valores e tem a venda por zona e hora.",
                 ],
                 app: {
-                    nombre: "Operações",
                     menu: ["Início", "Pedidos", "Entregadores", "Zonas", "Relatórios", "Ajustes"],
                 },
                 campos: { zona: "Zona", canal: "Canal", pedido: "Pedido", minutos: "Minutos de entrega", importe: "Valor" },
@@ -463,7 +453,6 @@ export default {
                     "Contagem e horas médias lado a lado, com ordenação por qualquer coluna.",
                 ],
                 app: {
-                    nombre: "Central de ajuda",
                     menu: ["Início", "Chamados", "Clientes", "Base de conhecimento", "Relatórios", "Ajustes"],
                 },
                 campos: { prioridad: "Prioridade", estado: "Situação", etiquetas: "Etiquetas", agente: "Atendente", abierto: "Abertura", horas: "Horas até resolver" },

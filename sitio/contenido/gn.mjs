@@ -320,10 +320,6 @@ export default {
     },
     casos: {
         titulo: "Techapyrã añeteguáva",
-        bajada: "Poteĩ mba'e jajuhúva ára ha ára, mba'ekuaarã oimeraẽ ha tabla oikóva reheve. Peteĩteĩ omombe'u mba'épa omoĩporã, mba'épa rehupyty ha código hekopetéva rejapo hag̃ua ne proyecto-pe.",
-        registros: "{n} jehaipy oimeraẽ",
-        ver: "Ehecha techapyrã",
-        todos: "Opaite techapyrã",
         situacion: "Mba'éichapa oĩ",
         sin: "tabla-dinamica'ỹre",
         ganas: "Mba'épa rehupyty",
@@ -334,7 +330,6 @@ export default {
             aviso: "Techapyrã tabla-dinamica rehegua, mba'ekuaarã oimeraẽ reheve",
             que_ganas: "Mba'épa ojehupyty",
             ver_codigo: "Código",
-            volver: "Techapyrã",
             cerrar: "Emboty",
         },
         items: {
@@ -350,7 +345,6 @@ export default {
                     "% opaitégui ha ñeguenohẽ Excel-pe, umi papapy peteĩchagua ojehecháva pantalla-pe reheve.",
                 ],
                 app: {
-                    nombre: "Ñemu sãmbyhy",
                     menu: ["Ñepyrũ", "Ñemu", "Producto", "Ojoguáva", "Informe", "Ñemboheko"],
                 },
                 campos: { sucursal: "Sucursal", canal: "Canal", categoria: "Categoría", fecha: "Ára", total: "Ñemu" },
@@ -373,7 +367,6 @@ export default {
                     "Proveedor kuéra ojembyaty id rupi: mokõi hérava peteĩchagua nojehe'ái.",
                 ],
                 app: {
-                    nombre: "Depósito",
                     menu: ["Ñepyrũ", "Stock", "Jejogua", "Proveedor", "Ñemongu'e", "Ñemboheko"],
                 },
                 campos: { deposito: "Depósito", categoria: "Categoría", proveedor: "Proveedor", bajo_minimo: "Mínimo guýpe", existencias: "Oĩva", valor: "Hepykue" },
@@ -396,7 +389,6 @@ export default {
                     "Aravo mbytegua área ha ára rupi; «ndoguahẽi ijaravópe» mboguaha ramo, rehecha mávapa oguahẽ ijaravo rire.",
                 ],
                 app: {
-                    nombre: "Tapicha",
                     menu: ["Ñepyrũ", "Jeguahẽ", "Legajo", "Pytu'u", "Informe", "Ñemboheko"],
                 },
                 campos: { area: "Área", empleado: "Tapicha", entrada: "Jeike", tarde: "Ndoguahẽi ijaravópe", horas: "Aravo ojemba'apóva" },
@@ -418,7 +410,6 @@ export default {
                     "Tekotee (nivel, mboguaha, ñemboysýi) oñeñongatu ha ojeabrijey peteĩchaite ñemongeta oúvape.",
                 ],
                 app: {
-                    nombre: "Pirapire ñangareko",
                     menu: ["Ñepyrũ", "Jehepyme'ẽ", "Presupuesto", "Proveedor", "Informe", "Ñemboheko"],
                 },
                 campos: { centro: "Centro de costo", cuenta: "Cuenta", proveedor: "Proveedor", fecha: "Ára", monto: "Monto" },
@@ -441,7 +432,6 @@ export default {
                     "Remoambue minuto mbytegua monto ñembojopy rehe ha rereko ñemu zona ha aravo rupi.",
                 ],
                 app: {
-                    nombre: "Tembiapo",
                     menu: ["Ñepyrũ", "Pedido", "Motociclista", "Zona", "Informe", "Ñemboheko"],
                 },
                 campos: { zona: "Zona", canal: "Canal", pedido: "Pedido", minutos: "Minuto oguahẽ hag̃ua", importe: "Monto" },
@@ -463,7 +453,6 @@ export default {
                     "Jepapa ha aravo mbytegua ojoykére, ñemboysýi oimeraẽ yta rupi.",
                 ],
                 app: {
-                    nombre: "Mesa de ayuda",
                     menu: ["Ñepyrũ", "Ticket", "Ojoguáva", "Kuaapy ryru", "Informe", "Ñemboheko"],
                 },
                 campos: { prioridad: "Prioridad", estado: "Tekotee", etiquetas: "Teramoĩ", agente: "Pytyvõhára", abierto: "Ojeabri", horas: "Aravo omoĩporã peve" },

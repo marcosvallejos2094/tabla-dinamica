@@ -37,7 +37,7 @@ for (const idioma of IDIOMAS) {
     // Ejemplos en casos reales y el editor, en la carpeta del idioma.
     mkdirSync(ruta(`docs/${idioma.carpeta}ejemplos/`), { recursive: true });
     mkdirSync(ruta(`docs/${idioma.carpeta}editor/`), { recursive: true });
-    writeFileSync(ruta(`docs/${idioma.carpeta}ejemplos/index.html`), paginaGaleria(contenido, idioma, IDIOMAS, version, versiones));
+    writeFileSync(ruta(`docs/${idioma.carpeta}ejemplos/index.html`), paginaGaleria(contenido));
     for (const caso of CASOS) {
         writeFileSync(ruta(`docs/${idioma.carpeta}ejemplos/${caso.id}.html`), paginaCaso(contenido, idioma, IDIOMAS, version, caso, versiones));
     }
@@ -51,7 +51,7 @@ writeFileSync(ruta("docs/.nojekyll"), "");
 const SITIO = "https://marcosvallejos2094.github.io/tabla-dinamica/";
 writeFileSync(ruta("docs/robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${SITIO}sitemap.xml\n`);
 const hoy = new Date().toISOString().slice(0, 10);
-const paginas = ["", "ejemplos/", ...CASOS.map((c) => `ejemplos/${c.id}.html`), "editor/"];
+const paginas = ["", ...CASOS.map((c) => `ejemplos/${c.id}.html`), "editor/"];
 const urls = IDIOMAS.flatMap((i) => paginas.map((p) => `  <url><loc>${SITIO}${i.carpeta}${p}</loc><lastmod>${hoy}</lastmod></url>`)).join("\n");
 writeFileSync(ruta("docs/sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
 console.log(`Sitio listo en docs/: ${IDIOMAS.map((i) => `/${i.carpeta}`).join(" ")}`);

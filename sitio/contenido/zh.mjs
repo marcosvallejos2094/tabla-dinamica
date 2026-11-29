@@ -320,10 +320,6 @@ export default {
     },
     casos: {
         titulo: "真实场景示例",
-        bajada: "六个日常场景，使用模拟数据，表格可以直接操作。每个示例都说明它解决什么问题、能带来什么，以及在你的项目中实现它的完整代码。",
-        registros: "{n} 条模拟记录",
-        ver: "查看示例",
-        todos: "全部示例",
         situacion: "场景",
         sin: "不用 tabla-dinamica 时",
         ganas: "你能得到什么",
@@ -334,7 +330,6 @@ export default {
             aviso: "tabla-dinamica 示例，使用模拟数据",
             que_ganas: "你能得到什么",
             ver_codigo: "代码",
-            volver: "示例",
             cerrar: "关闭",
         },
         items: {
@@ -350,7 +345,6 @@ export default {
                     "占总计百分比和 Excel 导出，与屏幕上的数字完全一致。",
                 ],
                 app: {
-                    nombre: "销售管理",
                     menu: ["首页", "销售", "商品", "客户", "报表", "设置"],
                 },
                 campos: { sucursal: "门店", canal: "渠道", categoria: "类别", fecha: "日期", total: "销售额" },
@@ -373,7 +367,6 @@ export default {
                     "供应商按 id 分组：两个同名供应商不会混在一起。",
                 ],
                 app: {
-                    nombre: "仓库管理",
                     menu: ["首页", "库存", "采购", "供应商", "出入库", "设置"],
                 },
                 campos: { deposito: "仓库", categoria: "类别", proveedor: "供应商", bajo_minimo: "低于最低库存", existencias: "库存数量", valor: "金额" },
@@ -396,7 +389,6 @@ export default {
                     "按部门和星期统计平均工时；把“迟到”作为筛选条件，就能看到谁晚到。",
                 ],
                 app: {
-                    nombre: "人事",
                     menu: ["首页", "考勤", "员工档案", "休假", "报表", "设置"],
                 },
                 campos: { area: "部门", empleado: "人员", entrada: "上班打卡", tarde: "迟到", horas: "工作时长" },
@@ -418,7 +410,6 @@ export default {
                     "状态（层级、筛选、排序）会被保存，下次开会打开时一模一样。",
                 ],
                 app: {
-                    nombre: "财务",
                     menu: ["首页", "支出", "预算", "供应商", "报表", "设置"],
                 },
                 campos: { centro: "成本中心", cuenta: "科目", proveedor: "供应商", fecha: "日期", monto: "金额" },
@@ -441,7 +432,6 @@ export default {
                     "把平均分钟数换成金额求和，就得到按区域和小时的销售额。",
                 ],
                 app: {
-                    nombre: "运营",
                     menu: ["首页", "订单", "骑手", "区域", "报表", "设置"],
                 },
                 campos: { zona: "区域", canal: "渠道", pedido: "订单", minutos: "配送分钟数", importe: "金额" },
@@ -463,7 +453,6 @@ export default {
                     "计数和平均小时数并排显示，可按任意列排序。",
                 ],
                 app: {
-                    nombre: "服务台",
                     menu: ["首页", "工单", "客户", "知识库", "报表", "设置"],
                 },
                 campos: { prioridad: "优先级", estado: "状态", etiquetas: "标签", agente: "客服", abierto: "创建时间", horas: "解决用时（小时）" },

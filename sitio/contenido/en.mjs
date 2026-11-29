@@ -320,10 +320,6 @@ export default {
     },
     casos: {
         titulo: "Real-world examples",
-        bajada: "Six everyday situations, with simulated data and the table working. Each one explains what it solves, what you gain and the exact code to do it in your project.",
-        registros: "{n} simulated records",
-        ver: "See the example",
-        todos: "All examples",
         situacion: "The situation",
         sin: "Without tabla-dinamica",
         ganas: "What you gain",
@@ -334,7 +330,6 @@ export default {
             aviso: "tabla-dinamica example with simulated data",
             que_ganas: "What you gain",
             ver_codigo: "Code",
-            volver: "Examples",
             cerrar: "Close",
         },
         items: {
@@ -350,7 +345,6 @@ export default {
                     "% of total and Excel export with the same numbers you see on screen.",
                 ],
                 app: {
-                    nombre: "Sales management",
                     menu: ["Home", "Sales", "Products", "Customers", "Reports", "Settings"],
                 },
                 campos: { sucursal: "Branch", canal: "Channel", categoria: "Category", fecha: "Date", total: "Sales" },
@@ -373,7 +367,6 @@ export default {
                     "Suppliers are grouped by id: two with the same name are kept apart.",
                 ],
                 app: {
-                    nombre: "Warehouses",
                     menu: ["Home", "Stock", "Purchasing", "Suppliers", "Movements", "Settings"],
                 },
                 campos: { deposito: "Warehouse", categoria: "Category", proveedor: "Supplier", bajo_minimo: "Below minimum", existencias: "On hand", valor: "Value" },
@@ -396,7 +389,6 @@ export default {
                     "Average hours by department and day; with “late” as a filter, you see who clocks in late.",
                 ],
                 app: {
-                    nombre: "People",
                     menu: ["Home", "Attendance", "Employee files", "Time off", "Reports", "Settings"],
                 },
                 campos: { area: "Department", empleado: "Person", entrada: "Check-in", tarde: "Late", horas: "Hours worked" },
@@ -418,7 +410,6 @@ export default {
                     "The state (levels, filters, sorting) is saved and reopens the same at the next meeting.",
                 ],
                 app: {
-                    nombre: "Finance",
                     menu: ["Home", "Expenses", "Budget", "Suppliers", "Reports", "Settings"],
                 },
                 campos: { centro: "Cost center", cuenta: "Account", proveedor: "Supplier", fecha: "Date", monto: "Amount" },
@@ -441,7 +432,6 @@ export default {
                     "Swap average minutes for the sum of amounts and you get sales by zone and hour.",
                 ],
                 app: {
-                    nombre: "Operations",
                     menu: ["Home", "Orders", "Riders", "Zones", "Reports", "Settings"],
                 },
                 campos: { zona: "Zone", canal: "Channel", pedido: "Order", minutos: "Delivery minutes", importe: "Amount" },
@@ -463,7 +453,6 @@ export default {
                     "Count and average hours side by side, sortable by any column.",
                 ],
                 app: {
-                    nombre: "Help desk",
                     menu: ["Home", "Tickets", "Customers", "Knowledge base", "Reports", "Settings"],
                 },
                 campos: { prioridad: "Priority", estado: "Status", etiquetas: "Tags", agente: "Agent", abierto: "Opened", horas: "Hours to resolve" },

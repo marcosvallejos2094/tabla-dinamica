@@ -41,12 +41,14 @@
     white-space: nowrap;
 }
 
-.app-nombre {
-    min-width: 0;
-    overflow: hidden;
-    color: var(--texto);
-    font-weight: 650;
-    text-overflow: ellipsis;
+.app-marca {
+    display: inline-flex;
+    flex: none;
+}
+
+.app-marca svg {
+    width: auto;
+    height: 1.5rem;
 }
 
 .app-secciones,
@@ -56,27 +58,43 @@
     min-width: 0;
 }
 
+/* Los ejemplos como pestañas: el actual, en el color del texto y subrayado
+   sobre la línea del encabezado; los demás, suaves. */
+.app-secciones {
+    align-self: stretch;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
 .app-secciones a {
+    display: flex;
+    flex: none;
+    align-items: center;
+    border-bottom: 2px solid transparent;
     color: var(--texto-suave);
 }
 
 .app-secciones a[aria-current="page"] {
+    border-bottom-color: var(--texto);
     color: var(--texto);
+    font-weight: 550;
 }
 
 .app-secciones a:hover,
-.app-ejemplo a:hover,
-.app-ejemplo button:hover {
+.app-ejemplo > a:hover,
+.app-ejemplo > button:hover {
     color: var(--texto);
     text-decoration: none;
 }
 
 .app-ejemplo {
+    flex: none;
+    align-items: center;
     margin-left: auto;
 }
 
-.app-ejemplo a,
-.app-ejemplo button {
+.app-ejemplo > a,
+.app-ejemplo > button {
     padding: 0;
     border: 0;
     background: none;
@@ -222,27 +240,47 @@
     margin-top: 1rem;
 }
 
-/* --- Pantallas chicas -------------------------------------------------------------------- */
+/* --- Pantallas chicas: los ejemplos bajan a una segunda fila desplazable ------------- */
 
 @media (max-width: 900px) {
-    .app-secciones,
+    .app-cabecera {
+        flex-wrap: wrap;
+        gap: 0 1rem;
+        height: auto;
+        padding: 0.5rem 1rem 0;
+    }
+
+    .app-ejemplo {
+        gap: 0.9rem;
+        font-size: 0.8125rem;
+    }
+
+    .app-secciones {
+        order: 3;
+        flex-basis: 100%;
+        gap: 1.25rem;
+        height: 2.5rem;
+        margin-top: 0.4rem;
+    }
+
     .app-aviso {
         display: none;
     }
 
-    .app-cabecera,
     .app-contenido {
         padding-right: 1rem;
         padding-left: 1rem;
     }
+}
 
-    .app-cabecera {
-        gap: 1rem;
-    }
+/* El sitio esconde su selector de tema en pantallas chicas; en la demo se queda. */
+.app-cabecera .selector-tema {
+    display: inline-flex;
+}
 
-    .app-ejemplo {
-        flex: none;
-        gap: 0.9rem;
-        font-size: 0.8125rem;
+@media (max-width: 480px) {
+    /* En el celular, el tema va en Claro u Oscuro: «Auto» no entra. */
+    .app-ejemplo .selector-tema [data-tema="auto"] {
+        display: none;
     }
 }

@@ -320,10 +320,6 @@ export default {
     },
     casos: {
         titulo: "Ejemplos en casos reales",
-        bajada: "Seis situaciones de todos los días, datos simulados ha la tabla oikóva reheve. Cada uno omombe'u mba'épa osoluciona, mba'épa regana ha el código exacto rejapo hag̃ua nde proyecto-pe.",
-        registros: "{n} registros simulados",
-        ver: "Ehecha el ejemplo",
-        todos: "Opa ejemplos",
         situacion: "La situación",
         sin: "tabla-dinamica'ỹre",
         ganas: "Mba'épa regana",
@@ -334,7 +330,6 @@ export default {
             aviso: "Ejemplo de tabla-dinamica datos simulados reheve",
             que_ganas: "Mba'épa ojegana",
             ver_codigo: "Código",
-            volver: "Ejemplos",
             cerrar: "Mboty",
         },
         items: {
@@ -350,7 +345,6 @@ export default {
                     "El % del total ha la exportación a Excel con los mismos números ojehecháva pantalla-pe.",
                 ],
                 app: {
-                    nombre: "Gestión comercial",
                     menu: ["Inicio", "Ventas", "Productos", "Clientes", "Informes", "Ajustes"],
                 },
                 campos: { sucursal: "Sucursal", canal: "Canal", categoria: "Categoría", fecha: "Fecha", total: "Venta" },
@@ -373,7 +367,6 @@ export default {
                     "Los proveedores ojeagrupa id rupi: mokõi oguerekóva el mismo nombre ndojehe'ái.",
                 ],
                 app: {
-                    nombre: "Depósitos",
                     menu: ["Inicio", "Stock", "Compras", "Proveedores", "Movimientos", "Ajustes"],
                 },
                 campos: { deposito: "Depósito", categoria: "Categoría", proveedor: "Proveedor", bajo_minimo: "Bajo mínimo", existencias: "Existencias", valor: "Valor" },
@@ -396,7 +389,6 @@ export default {
                     "Promedio de horas por área ha día; «tarde» filtro ramo, rehecha mávapa oguahẽ después de hora.",
                 ],
                 app: {
-                    nombre: "Personas",
                     menu: ["Inicio", "Asistencia", "Legajos", "Vacaciones", "Informes", "Ajustes"],
                 },
                 campos: { area: "Área", empleado: "Persona", entrada: "Entrada", tarde: "Oguahẽ tarde", horas: "Horas trabajadas" },
@@ -418,7 +410,6 @@ export default {
                     "El estado (niveles, filtros, orden) oñeñongatu ha ojeabrijey igual la próxima reunión-pe.",
                 ],
                 app: {
-                    nombre: "Finanzas",
                     menu: ["Inicio", "Gastos", "Presupuesto", "Proveedores", "Informes", "Ajustes"],
                 },
                 campos: { centro: "Centro de costo", cuenta: "Cuenta", proveedor: "Proveedor", fecha: "Fecha", monto: "Monto" },
@@ -441,7 +432,6 @@ export default {
                     "Remoambue el promedio de minutos la suma de importes-re ha rereko la venta por zona ha hora.",
                 ],
                 app: {
-                    nombre: "Operaciones",
                     menu: ["Inicio", "Pedidos", "Repartidores", "Zonas", "Informes", "Ajustes"],
                 },
                 campos: { zona: "Zona", canal: "Canal", pedido: "Pedido", minutos: "Minutos de entrega", importe: "Importe" },
@@ -463,7 +453,6 @@ export default {
                     "Recuento ha horas promedio lado a lado, ha ikatu reordena cualquier columna rupi.",
                 ],
                 app: {
-                    nombre: "Mesa de ayuda",
                     menu: ["Inicio", "Tickets", "Clientes", "Base de conocimiento", "Informes", "Ajustes"],
                 },
                 campos: { prioridad: "Prioridad", estado: "Estado", etiquetas: "Etiquetas", agente: "Agente", abierto: "Apertura", horas: "Horas hasta resolver" },

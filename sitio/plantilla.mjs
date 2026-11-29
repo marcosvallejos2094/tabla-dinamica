@@ -98,7 +98,7 @@ export function pagina(c, idioma, version = "", resultados = null, versiones = [
             <a href="#implementacion">${escapar(c.nav_corto.implementacion)}</a>
             <a href="#referencia" data-prioridad="2">${escapar(c.nav_corto.referencia)}</a>
             <a href="#comparacion" data-prioridad="2">${escapar(c.nav_corto.comparacion)}</a>
-            <a href="ejemplos/index.html">${escapar(c.nav_corto.ejemplos)}</a>
+            <a href="ejemplos/ventas.html">${escapar(c.nav_corto.ejemplos)}</a>
             <a href="editor/index.html">${escapar(c.nav_corto.editor)}</a>
         </nav>
         <div class="cabecera-derecha">

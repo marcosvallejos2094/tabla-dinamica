@@ -320,10 +320,6 @@ export default {
     },
     casos: {
         titulo: "Ejemplos en casos reales",
-        bajada: "Seis situaciones de todos los días, con datos simulados y la tabla funcionando. Cada una cuenta qué se resuelve, qué se gana y el código exacto para hacerlo en tu proyecto.",
-        registros: "{n} registros simulados",
-        ver: "Ver el ejemplo",
-        todos: "Todos los ejemplos",
         situacion: "La situación",
         sin: "Sin tabla-dinamica",
         ganas: "Lo que ganás",
@@ -334,7 +330,6 @@ export default {
             aviso: "Ejemplo de tabla-dinamica con datos simulados",
             que_ganas: "Qué se gana",
             ver_codigo: "Código",
-            volver: "Ejemplos",
             cerrar: "Cerrar",
         },
         items: {
@@ -350,7 +345,6 @@ export default {
                     "El % del total y la exportación a Excel con los mismos números que se ven en pantalla.",
                 ],
                 app: {
-                    nombre: "Gestión comercial",
                     menu: ["Inicio", "Ventas", "Productos", "Clientes", "Informes", "Ajustes"],
                 },
                 campos: { sucursal: "Sucursal", canal: "Canal", categoria: "Categoría", fecha: "Fecha", total: "Venta" },
@@ -373,7 +367,6 @@ export default {
                     "Los proveedores se agrupan por id: dos con el mismo nombre no se mezclan.",
                 ],
                 app: {
-                    nombre: "Depósitos",
                     menu: ["Inicio", "Stock", "Compras", "Proveedores", "Movimientos", "Ajustes"],
                 },
                 campos: { deposito: "Depósito", categoria: "Categoría", proveedor: "Proveedor", bajo_minimo: "Bajo mínimo", existencias: "Existencias", valor: "Valor" },
@@ -396,7 +389,6 @@ export default {
                     "Promedio de horas por área y día; con «tarde» como filtro, ves quién llega después de hora.",
                 ],
                 app: {
-                    nombre: "Personas",
                     menu: ["Inicio", "Asistencia", "Legajos", "Vacaciones", "Informes", "Ajustes"],
                 },
                 campos: { area: "Área", empleado: "Persona", entrada: "Entrada", tarde: "Llegó tarde", horas: "Horas trabajadas" },
@@ -418,7 +410,6 @@ export default {
                     "El estado (niveles, filtros, orden) se guarda y se vuelve a abrir igual en la próxima reunión.",
                 ],
                 app: {
-                    nombre: "Finanzas",
                     menu: ["Inicio", "Gastos", "Presupuesto", "Proveedores", "Informes", "Ajustes"],
                 },
                 campos: { centro: "Centro de costo", cuenta: "Cuenta", proveedor: "Proveedor", fecha: "Fecha", monto: "Monto" },
@@ -441,7 +432,6 @@ export default {
                     "Cambiás el promedio de minutos por la suma de importes y tenés la venta por zona y hora.",
                 ],
                 app: {
-                    nombre: "Operaciones",
                     menu: ["Inicio", "Pedidos", "Repartidores", "Zonas", "Informes", "Ajustes"],
                 },
                 campos: { zona: "Zona", canal: "Canal", pedido: "Pedido", minutos: "Minutos de entrega", importe: "Importe" },
@@ -463,7 +453,6 @@ export default {
                     "Recuento y horas promedio lado a lado, con orden por cualquier columna.",
                 ],
                 app: {
-                    nombre: "Mesa de ayuda",
                     menu: ["Inicio", "Tickets", "Clientes", "Base de conocimiento", "Informes", "Ajustes"],
                 },
                 campos: { prioridad: "Prioridad", estado: "Estado", etiquetas: "Etiquetas", agente: "Agente", abierto: "Apertura", horas: "Horas hasta resolver" },

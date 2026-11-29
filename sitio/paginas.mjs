@@ -126,7 +126,7 @@ function cabecera(c, idioma, idiomas, version, ruta, actual, versiones) {
             ${enlace(`${inicio}#implementacion`, nav.implementacion)}
             ${enlace(`${inicio}#referencia`, nav.referencia, "", 2)}
             ${enlace(`${inicio}#comparacion`, nav.comparacion, "", 2)}
-            ${enlace(`${base}ejemplos/index.html`, nav.ejemplos, "ejemplos")}
+            ${enlace(`${base}ejemplos/ventas.html`, nav.ejemplos, "ejemplos")}
             ${enlace(`${base}editor/index.html`, nav.editor, "editor")}
         </nav>
         <div class="cabecera-derecha">
@@ -174,33 +174,21 @@ function idiomaDeTabla(c) {
 
 const formatoCantidad = (n, locale) => n.toLocaleString(locale);
 
-export function paginaGaleria(c, idioma, idiomas, version, versiones = []) {
-    const k = c.casos;
-    const filas = CASOS.map((caso) => {
-        const t = k.items[caso.id];
-        return `
-            <li>
-                <a href="${caso.id}.html">
-                    <span class="caso-sector">${escapar(t.sector)}</span>
-                    <span class="caso-titulo">${escapar(t.titulo)}</span>
-                    <span class="caso-resumen">${escapar(t.resumen)}</span>
-                    <span class="caso-registros">${escapar(k.registros.replace("{n}", formatoCantidad(caso.registros, c.locale)))}</span>
-                </a>
-            </li>`;
-    }).join("");
-    const cuerpo = `
-        <div class="pagina-angosta">
-            <header class="pagina-encabezado">
-                <h1>${escapar(k.titulo)}</h1>
-                <p class="bajada">${escapar(k.bajada)}</p>
-            </header>
-            <ul class="lista-casos">${filas}
-            </ul>
-        </div>`;
-    return documento({
-        c, idioma, idiomas, version, versiones, ruta: "ejemplos/index.html", actual: "ejemplos",
-        titulo: `${k.titulo} — tabla-dinamica`, descripcion: k.bajada, cuerpo,
-    });
+/** «/ejemplos/» no tiene lista: lleva directo a la primera demo. */
+export function paginaGaleria(c) {
+    const primera = CASOS[0].id;
+    return `<!doctype html>
+<html lang="${c.html_lang}">
+<head>
+<meta charset="utf-8">
+<title>${escapar(c.casos.titulo)} — tabla-dinamica</title>
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=${primera}.html">
+<link rel="canonical" href="${primera}.html">
+</head>
+<body><a href="${primera}.html">${escapar(c.casos.items[primera].titulo)}</a></body>
+</html>
+`;
 }
 
 /**
@@ -214,8 +202,10 @@ export function paginaCaso(c, idioma, idiomas, version, caso, versiones = []) {
     const t = k.items[caso.id];
     const idiomaTabla = idiomaDeTabla(c);
     const { raiz, url } = rutas(idioma, `ejemplos/${caso.id}.html`);
-    const secciones = t.app.menu.slice(1, 5).map((texto, i) =>
-        `<a href="#"${i === 0 ? ' aria-current="page"' : ""}>${escapar(texto)}</a>`).join("");
+    // Las demás demos, con el nombre de su sección (Ventas, Stock, Asistencia…).
+    const ejemplos = CASOS.map((otro) =>
+        `<a href="${otro.id}.html"${otro.id === caso.id ? ' aria-current="page"' : ""}>${escapar(k.items[otro.id].app.menu[1])}</a>`).join("");
+    const ui = c.ui;
     const textosApp = { ui: c.ui, locale: c.locale, caso: { id: caso.id, campos: t.campos, valores: t.valores } };
     return `<!doctype html>
 <html lang="${c.html_lang}">
@@ -225,13 +215,17 @@ ${cabeza({
     })}
 <body class="cuerpo-app">
     <header class="app-cabecera">
-        <span class="app-nombre">${escapar(t.app.nombre)}</span>
-        <nav class="app-secciones" aria-label="${escapar(t.app.nombre)}">${secciones}</nav>
-        <nav class="app-ejemplo" aria-label="tabla-dinamica">
+        <a class="app-marca" href="../index.html" title="tabla-dinamica">${LOGO}<span class="oculto">tabla-dinamica</span></a>
+        <nav class="app-secciones" aria-label="${escapar(k.titulo)}">${ejemplos}</nav>
+        <div class="app-ejemplo">
             <button type="button" data-explicar="ganas">${escapar(a.que_ganas)}</button>
             <button type="button" data-explicar="codigo">${escapar(a.ver_codigo)}</button>
-            <a href="index.html">${escapar(a.volver)}</a>
-        </nav>
+            <div class="selector-tema" role="group" aria-label="${escapar(ui.tema)}">
+                <button type="button" data-tema="auto">${escapar(ui.tema_auto)}</button>
+                <button type="button" data-tema="light">${escapar(ui.tema_claro)}</button>
+                <button type="button" data-tema="dark">${escapar(ui.tema_oscuro)}</button>
+            </div>
+        </div>
     </header>
     <main class="app-contenido" id="contenido">
         <div class="app-titulo">

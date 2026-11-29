@@ -11,11 +11,6 @@ const { caso: textos } = JSON.parse(document.getElementById("textos-sitio").text
 const caso = CASOS.find((c) => c.id === textos.id);
 const tabla = document.querySelector(`tabla-dinamica[data-caso="${caso.id}"]`);
 
-// Las secciones del encabezado son de muestra: no navegan.
-for (const enlace of document.querySelectorAll(".app-secciones a")) {
-    enlace.addEventListener("click", (evento) => evento.preventDefault());
-}
-
 const explicacion = document.querySelector("dialog.explicacion");
 for (const boton of document.querySelectorAll("[data-explicar]")) {
     boton.addEventListener("click", () => {

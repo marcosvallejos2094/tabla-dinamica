@@ -199,7 +199,7 @@ export function pie(c, idiomas, raiz, inicio = "", base = "") {
                     ${enlace(`${inicio}#referencia`, nav.referencia)}
                     ${enlace(`${inicio}#comparacion`, nav.comparacion)}
                     ${enlace(`${inicio}#probar`, nav.probar)}
-                    ${enlace(`${base}ejemplos/index.html`, nav.ejemplos)}
+                    ${enlace(`${base}ejemplos/ventas.html`, nav.ejemplos)}
                     ${enlace(`${base}editor/index.html`, nav.editor)}
                 </ul>
             </nav>
