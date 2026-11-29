@@ -6,7 +6,7 @@ import { EJEMPLOS, FRAMEWORKS } from "./codigos.mjs";
 import { MAS_FRAMEWORKS } from "./codigos_frameworks.mjs";
 import { ICONO_GITHUB, LOGO, REPO, SITIO } from "./iconos.mjs";
 import { seccionRendimiento } from "./rendimiento.mjs";
-import { GESTORES, cafeFlotante, comparacion, escapar, funcionaCon, instalador, pie, senales, tituloAnimado } from "./partes.mjs";
+import { GESTORES, cafeFlotante, comparacion, escapar, funcionaCon, instalador, pie, selectorVersion, senales, tituloAnimado } from "./partes.mjs";
 
 export const IDIOMAS = [
     { codigo: "es", carpeta: "", nombre: "Español" },
@@ -57,7 +57,7 @@ function tabla(filas, encabezados) {
     return `<table class="tabla-doc"><thead><tr>${encabezados.map((e) => `<th>${escapar(e)}</th>`).join("")}</tr></thead><tbody>${cuerpo}</tbody></table>`;
 }
 
-export function pagina(c, idioma, version = "", resultados = null) {
+export function pagina(c, idioma, version = "", resultados = null, versiones = []) {
     const raiz = idioma.carpeta ? "../" : "";
     const t = c.ui;
     // Guaraní y jopara no tienen formato propio en Intl: la tabla los resuelve con su paquete.
@@ -92,15 +92,14 @@ export function pagina(c, idioma, version = "", resultados = null) {
     const cabecera = `
     <header class="cabecera">
         <a class="marca" href="#introduccion">${LOGO}<span>tabla-dinamica</span></a>
-        ${version ? `<a class="version" href="${REPO}/releases" target="_blank" rel="noopener" title="${escapar(t.notas_version)}">v${escapar(version)}</a>` : ""}
+        ${selectorVersion(version, versiones, t, c.locale)}
         <nav class="nav-principal" aria-label="${escapar(t.menu)}">
-            <a href="#funcionalidades">${escapar(nav.funcionalidades)}</a>
-            <a href="#implementacion">${escapar(nav.implementacion)}</a>
-            <a href="#referencia">${escapar(nav.referencia)}</a>
-            <a href="#comparacion">${escapar(nav.comparacion)}</a>
-            <a href="#probar">${escapar(nav.probar)}</a>
-            <a href="ejemplos/index.html">${escapar(nav.ejemplos)}</a>
-            <a href="editor/index.html">${escapar(nav.editor)}</a>
+            <a href="#funcionalidades">${escapar(c.nav_corto.funcionalidades)}</a>
+            <a href="#implementacion">${escapar(c.nav_corto.implementacion)}</a>
+            <a href="#referencia" data-prioridad="2">${escapar(c.nav_corto.referencia)}</a>
+            <a href="#comparacion" data-prioridad="2">${escapar(c.nav_corto.comparacion)}</a>
+            <a href="ejemplos/index.html">${escapar(c.nav_corto.ejemplos)}</a>
+            <a href="editor/index.html">${escapar(c.nav_corto.editor)}</a>
         </nav>
         <div class="cabecera-derecha">
             <label class="selector-idioma">

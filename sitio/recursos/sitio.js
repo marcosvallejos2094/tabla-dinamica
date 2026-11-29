@@ -24,6 +24,21 @@ document.addEventListener("click", (evento) => {
     localStorage.setItem(CLAVE_TEMA, boton.dataset.tema);
 });
 
+// --- Menús desplegables (<details data-menu>): se cierran al tocar afuera o con Esc. ---
+
+document.addEventListener("click", (evento) => {
+    for (const menu of document.querySelectorAll("details[data-menu][open]")) {
+        if (!menu.contains(evento.target)) menu.open = false;
+    }
+});
+document.addEventListener("keydown", (evento) => {
+    if (evento.key !== "Escape") return;
+    for (const menu of document.querySelectorAll("details[data-menu][open]")) {
+        menu.open = false;
+        menu.querySelector("summary")?.focus();
+    }
+});
+
 // --- Año actual del pie, calculado al abrir la página (el de publicación es fijo). ---
 
 for (const anio of document.querySelectorAll("[data-anio-actual]")) {

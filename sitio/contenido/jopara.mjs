@@ -20,7 +20,18 @@ export default {
         ejemplos: "Ejemplos",
         editor: "Editor",
     },
+    nav_corto: {
+        funcionalidades: "Mba'e ojapo",
+        implementacion: "Implementar",
+        referencia: "Referencia",
+        comparacion: "Comparación",
+        ejemplos: "Ejemplos",
+        editor: "Editor",
+    },
     ui: {
+        versiones: "Versiones",
+        version_actual: "ko'ág̃a",
+        todos_los_cambios: "Todos los cambios",
         notas_version: "Mba'e pyahu de cada versión",
         estrellas: "estrellas en GitHub",
         descargas: "descargas ko jasýpe",

@@ -184,29 +184,128 @@ a:hover {
     height: 1.6rem;
 }
 
-/* Versión publicada, junto a la marca: lleva a las notas de cada versión. */
+/* Versión junto a la marca: una pastilla que despliega la lista de versiones. */
 .version {
+    position: relative;
+    flex: none;
     margin-left: -1.25rem;
+}
+
+.version summary {
     padding: 0.1rem 0.45rem;
     border: 1px solid var(--borde);
     border-radius: 999px;
     color: var(--texto-suave);
     font: 500 0.72rem var(--fuente-codigo);
+    list-style: none;
+    cursor: pointer;
 }
 
-.version:hover {
+.version summary::-webkit-details-marker {
+    display: none;
+}
+
+.version summary::after {
+    content: "";
+    display: inline-block;
+    width: 0.32rem;
+    height: 0.32rem;
+    margin: 0 0.05rem 0.15rem 0.4rem;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);
+}
+
+.version summary:hover,
+.version[open] summary {
     color: var(--texto);
+}
+
+.version-lista {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    z-index: 40;
+    width: 17rem;
+    padding: 0.4rem;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-grande);
+    background: var(--fondo);
+    box-shadow: 0 12px 32px oklch(0.141 0.005 285.823 / 0.12);
+}
+
+.version-titulo {
+    margin: 0.3rem 0.6rem 0.4rem;
+    color: var(--texto-suave);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.version-lista ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.version-lista a {
+    display: flex;
+    gap: 0.6rem;
+    align-items: baseline;
+    padding: 0.45rem 0.6rem;
+    border-radius: var(--radio);
+    color: var(--texto);
+    font-size: 0.8125rem;
+}
+
+.version-lista a:hover {
+    background: var(--fondo-codigo);
     text-decoration: none;
 }
 
+.version-numero {
+    font: 500 0.78rem var(--fuente-codigo);
+}
+
+.version-fecha {
+    color: var(--texto-suave);
+    font-variant-numeric: tabular-nums;
+}
+
+.version-actual {
+    margin-left: auto;
+    color: var(--enlace);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.version-lista .version-todos {
+    margin-top: 0.25rem;
+    border-top: 1px solid var(--borde);
+    border-radius: 0 0 var(--radio) var(--radio);
+    color: var(--enlace);
+}
+
+/* El menú va siempre en una línea: si no entra, primero se esconden los de
+   prioridad 2 (siguen en el índice de la página) y, más angosto, todo. */
 .nav-principal {
     display: flex;
     gap: 1.5rem;
+    min-width: 0;
     font-size: 0.875rem;
+    white-space: nowrap;
 }
 
 .nav-principal a {
+    flex: none;
     color: var(--texto-suave);
+}
+
+@media (max-width: 1240px) {
+    .nav-principal [data-prioridad="2"] {
+        display: none;
+    }
 }
 
 .nav-principal a:hover {

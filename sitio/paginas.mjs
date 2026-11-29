@@ -4,7 +4,7 @@
 
 import { CASOS } from "./recursos/casos_datos.js";
 import { ICONO_GITHUB, LOGO, REPO, SITIO } from "./iconos.mjs";
-import { cafeFlotante, escapar, pie } from "./partes.mjs";
+import { cafeFlotante, escapar, pie, selectorVersion } from "./partes.mjs";
 
 /** Zona horaria de los datos simulados con fecha y hora. */
 export const ZONA_EJEMPLOS = "America/Asuncion";
@@ -108,23 +108,23 @@ function alternos(idiomas, ruta) {
     ].join("\n    ");
 }
 
-function cabecera(c, idioma, idiomas, version, ruta, actual) {
+function cabecera(c, idioma, idiomas, version, ruta, actual, versiones) {
     const t = c.ui;
-    const nav = c.nav;
+    const nav = c.nav_corto;
     const { base, raiz, inicio } = rutas(idioma, ruta);
     const opciones = idiomas.map((i) =>
         `<option value="${raiz}${i.carpeta}${ruta}"${i.codigo === idioma.codigo ? " selected" : ""}>${i.nombre}</option>`).join("");
-    const enlace = (href, texto, propio) =>
-        `<a href="${href}"${propio === actual ? ' aria-current="page"' : ""}>${escapar(texto)}</a>`;
+    const enlace = (href, texto, propio, prioridad) =>
+        `<a href="${href}"${propio && propio === actual ? ' aria-current="page"' : ""}${prioridad ? ` data-prioridad="${prioridad}"` : ""}>${escapar(texto)}</a>`;
     return `
     <header class="cabecera">
         <a class="marca" href="${inicio}">${LOGO}<span>tabla-dinamica</span></a>
-        ${version ? `<a class="version" href="${REPO}/releases" target="_blank" rel="noopener" title="${escapar(t.notas_version)}">v${escapar(version)}</a>` : ""}
+        ${selectorVersion(version, versiones, t, c.locale)}
         <nav class="nav-principal" aria-label="${escapar(t.menu)}">
             ${enlace(`${inicio}#funcionalidades`, nav.funcionalidades)}
             ${enlace(`${inicio}#implementacion`, nav.implementacion)}
-            ${enlace(`${inicio}#referencia`, nav.referencia)}
-            ${enlace(`${inicio}#comparacion`, nav.comparacion)}
+            ${enlace(`${inicio}#referencia`, nav.referencia, "", 2)}
+            ${enlace(`${inicio}#comparacion`, nav.comparacion, "", 2)}
             ${enlace(`${base}ejemplos/index.html`, nav.ejemplos, "ejemplos")}
             ${enlace(`${base}editor/index.html`, nav.editor, "editor")}
         </nav>
@@ -144,7 +144,7 @@ function cabecera(c, idioma, idiomas, version, ruta, actual) {
 }
 
 /** Esqueleto común: cabecera, contenido, pie y los scripts del sitio. */
-function documento({ c, idioma, idiomas, version, ruta, actual, titulo, descripcion, cuerpo, datos = {}, scripts = [], estilos = [] }) {
+function documento({ c, idioma, idiomas, version, versiones = [], ruta, actual, titulo, descripcion, cuerpo, datos = {}, scripts = [], estilos = [] }) {
     const { base, raiz, inicio, url } = rutas(idioma, ruta);
     const textosSitio = { ui: c.ui, locale: c.locale, ...datos };
     return `<!doctype html>
@@ -152,7 +152,7 @@ function documento({ c, idioma, idiomas, version, ruta, actual, titulo, descripc
 ${cabeza({ titulo, descripcion, url, raiz, c, alternos: alternos(idiomas, ruta), estilos })}
 <body>
     <a class="saltar" href="#contenido">${escapar(c.ui.saltar)}</a>
-    ${cabecera(c, idioma, idiomas, version, ruta, actual)}
+    ${cabecera(c, idioma, idiomas, version, ruta, actual, versiones)}
     <main id="contenido" class="pagina-aparte">
 ${cuerpo}
     </main>
@@ -173,7 +173,7 @@ function idiomaDeTabla(c) {
 
 const formatoCantidad = (n, locale) => n.toLocaleString(locale);
 
-export function paginaGaleria(c, idioma, idiomas, version) {
+export function paginaGaleria(c, idioma, idiomas, version, versiones = []) {
     const k = c.casos;
     const filas = CASOS.map((caso) => {
         const t = k.items[caso.id];
@@ -197,12 +197,12 @@ export function paginaGaleria(c, idioma, idiomas, version) {
             </ul>
         </div>`;
     return documento({
-        c, idioma, idiomas, version, ruta: "ejemplos/index.html", actual: "ejemplos",
+        c, idioma, idiomas, version, versiones, ruta: "ejemplos/index.html", actual: "ejemplos",
         titulo: `${k.titulo} — tabla-dinamica`, descripcion: k.bajada, cuerpo,
     });
 }
 
-export function paginaCaso(c, idioma, idiomas, version, caso) {
+export function paginaCaso(c, idioma, idiomas, version, caso, versiones = []) {
     const k = c.casos;
     const t = k.items[caso.id];
     const idiomaTabla = idiomaDeTabla(c);
@@ -243,14 +243,14 @@ export function paginaCaso(c, idioma, idiomas, version, caso) {
             </nav>
         </div>`;
     return documento({
-        c, idioma, idiomas, version, ruta: `ejemplos/${caso.id}.html`, actual: "ejemplos",
+        c, idioma, idiomas, version, versiones, ruta: `ejemplos/${caso.id}.html`, actual: "ejemplos",
         titulo: `${t.titulo} — ${k.titulo} — tabla-dinamica`, descripcion: t.resumen, cuerpo,
         datos: { caso: { id: caso.id, campos: t.campos, valores: t.valores } },
         scripts: ["casos.js"],
     });
 }
 
-export function paginaEditor(c, idioma, idiomas, version) {
+export function paginaEditor(c, idioma, idiomas, version, versiones = []) {
     const k = c.editor;
     const opciones = [`<option value="minimo">${escapar(k.en_blanco)}</option>`,
         ...CASOS.map((caso) => `<option value="${caso.id}">${escapar(c.casos.items[caso.id].titulo)}</option>`)].join("");
@@ -287,7 +287,7 @@ export function paginaEditor(c, idioma, idiomas, version) {
             <p class="texto-suave nota-chica">${escapar(k.bajada)} ${escapar(k.aviso)}</p>
         </div>`;
     return documento({
-        c, idioma, idiomas, version, ruta: "editor/index.html", actual: "editor",
+        c, idioma, idiomas, version, versiones, ruta: "editor/index.html", actual: "editor",
         titulo: `${k.titulo} — tabla-dinamica`, descripcion: k.bajada, cuerpo,
         datos: { editor: k, casos, idiomaTabla: idiomaDeTabla(c), zona: ZONA_EJEMPLOS },
         scripts: ["editor.js"],

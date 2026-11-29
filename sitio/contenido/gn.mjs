@@ -20,7 +20,18 @@ export default {
         ejemplos: "Techapyrã",
         editor: "Editor",
     },
+    nav_corto: {
+        funcionalidades: "Mba'e ojapo",
+        implementacion: "Jeporu",
+        referencia: "Referencia",
+        comparacion: "Ñembojoja",
+        ejemplos: "Techapyrã",
+        editor: "Editor",
+    },
     ui: {
+        versiones: "Versión kuéra",
+        version_actual: "ko'ag̃agua",
+        todos_los_cambios: "Opaite ñemoambue",
         notas_version: "Mba'e pyahu peteĩteĩ versión-pe",
         estrellas: "mbyja GitHub-pe",
         descargas: "ñemboguejy ko jasýpe",

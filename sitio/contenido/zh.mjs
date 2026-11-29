@@ -20,7 +20,18 @@ export default {
         ejemplos: "示例",
         editor: "编辑器",
     },
+    nav_corto: {
+        funcionalidades: "功能",
+        implementacion: "安装",
+        referencia: "参考",
+        comparacion: "对比",
+        ejemplos: "示例",
+        editor: "编辑器",
+    },
     ui: {
+        versiones: "版本",
+        version_actual: "当前",
+        todos_los_cambios: "全部更新",
         notas_version: "各版本更新内容",
         estrellas: "GitHub 星标",
         descargas: "本月下载量",

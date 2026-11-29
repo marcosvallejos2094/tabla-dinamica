@@ -28,6 +28,43 @@ export function tituloAnimado(texto) {
 /** Año en que se publicó la librería; el actual lo calcula el navegador (sitio.js). */
 export const ANIO_PUBLICACION = 2026;
 
+/**
+ * Versiones publicadas, de la más nueva a la más vieja, leídas de los títulos
+ * del CHANGELOG («## [0.2.0] - 2026-12-01»). «Sin publicar» no cuenta.
+ * @returns {{ version: string, fecha: string }[]}
+ */
+export function versionesDelChangelog(texto) {
+    return [...texto.matchAll(/^## \[(\d+\.\d+\.\d+[^\]]*)\](?: - (\d{4}-\d{2}-\d{2}))?/gm)]
+        .map(([, version, fecha = ""]) => ({ version, fecha }));
+}
+
+/**
+ * Versión junto a la marca: una lista desplegable con cada versión publicada
+ * (lleva a sus notas en GitHub) y el historial completo de cambios.
+ */
+export function selectorVersion(version, versiones, t, locale) {
+    if (!version) return "";
+    const lista = versiones.length ? versiones : [{ version, fecha: "" }];
+    const fecha = (iso) => (iso
+        ? new Date(`${iso}T12:00:00Z`).toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })
+        : "");
+    const filas = lista.map((v) => `
+                <li><a href="${REPO}/releases/tag/v${escapar(v.version)}" target="_blank" rel="noopener"${v.version === version ? ' aria-current="true"' : ""}>
+                    <span class="version-numero">v${escapar(v.version)}</span>
+                    <span class="version-fecha">${escapar(fecha(v.fecha))}</span>
+                    ${v.version === version ? `<span class="version-actual">${escapar(t.version_actual)}</span>` : ""}
+                </a></li>`).join("");
+    return `<details class="version" data-menu>
+            <summary title="${escapar(t.versiones)}">v${escapar(version)}</summary>
+            <div class="version-lista">
+                <p class="version-titulo">${escapar(t.versiones)}</p>
+                <ul>${filas}
+                </ul>
+                <a class="version-todos" href="${REPO}/blob/main/CHANGELOG.md" target="_blank" rel="noopener">${escapar(t.todos_los_cambios)}</a>
+            </div>
+        </details>`;
+}
+
 /** Comando de instalación de cada gestor de paquetes. */
 export const GESTORES = [
     ["npm", "npm install tabla-dinamica"],

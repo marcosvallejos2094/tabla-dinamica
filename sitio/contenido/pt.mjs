@@ -20,7 +20,18 @@ export default {
         ejemplos: "Exemplos",
         editor: "Editor",
     },
+    nav_corto: {
+        funcionalidades: "Recursos",
+        implementacion: "Instalar",
+        referencia: "Referência",
+        comparacion: "Comparar",
+        ejemplos: "Exemplos",
+        editor: "Editor",
+    },
     ui: {
+        versiones: "Versões",
+        version_actual: "atual",
+        todos_los_cambios: "Todas as mudanças",
         notas_version: "Novidades de cada versão",
         estrellas: "estrelas no GitHub",
         descargas: "downloads este mês",

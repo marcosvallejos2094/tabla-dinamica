@@ -7,6 +7,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } fr
 import { IDIOMAS, pagina } from "../sitio/plantilla.mjs";
 import { paginaCaso, paginaEditor, paginaGaleria } from "../sitio/paginas.mjs";
 import { CASOS } from "../sitio/recursos/casos_datos.js";
+import { versionesDelChangelog } from "../sitio/partes.mjs";
 
 const raiz = new URL("../", import.meta.url);
 const ruta = (relativa) => new URL(relativa, raiz);
@@ -22,6 +23,8 @@ cpSync(ruta("sitio/recursos/"), ruta("docs/recursos/"), { recursive: true });
 
 // La versión del paquete se muestra en la cabecera del sitio.
 const { version } = JSON.parse(readFileSync(ruta("package.json"), "utf8"));
+// Lista de versiones publicadas para el selector de la cabecera.
+const versiones = versionesDelChangelog(readFileSync(ruta("CHANGELOG.md"), "utf8"));
 // Resultados medidos (rendimiento/medir.mjs): si no están, la sección no se muestra.
 const resultados = existsSync(ruta("rendimiento/resultados.json"))
     ? JSON.parse(readFileSync(ruta("rendimiento/resultados.json"), "utf8"))
@@ -30,15 +33,15 @@ const resultados = existsSync(ruta("rendimiento/resultados.json"))
 for (const idioma of IDIOMAS) {
     const { default: contenido } = await import(new URL(`../sitio/contenido/${idioma.codigo}.mjs`, import.meta.url));
     mkdirSync(ruta(`docs/${idioma.carpeta}`), { recursive: true });
-    writeFileSync(ruta(`docs/${idioma.carpeta}index.html`), pagina(contenido, idioma, version, resultados));
+    writeFileSync(ruta(`docs/${idioma.carpeta}index.html`), pagina(contenido, idioma, version, resultados, versiones));
     // Ejemplos en casos reales y el editor, en la carpeta del idioma.
     mkdirSync(ruta(`docs/${idioma.carpeta}ejemplos/`), { recursive: true });
     mkdirSync(ruta(`docs/${idioma.carpeta}editor/`), { recursive: true });
-    writeFileSync(ruta(`docs/${idioma.carpeta}ejemplos/index.html`), paginaGaleria(contenido, idioma, IDIOMAS, version));
+    writeFileSync(ruta(`docs/${idioma.carpeta}ejemplos/index.html`), paginaGaleria(contenido, idioma, IDIOMAS, version, versiones));
     for (const caso of CASOS) {
-        writeFileSync(ruta(`docs/${idioma.carpeta}ejemplos/${caso.id}.html`), paginaCaso(contenido, idioma, IDIOMAS, version, caso));
+        writeFileSync(ruta(`docs/${idioma.carpeta}ejemplos/${caso.id}.html`), paginaCaso(contenido, idioma, IDIOMAS, version, caso, versiones));
     }
-    writeFileSync(ruta(`docs/${idioma.carpeta}editor/index.html`), paginaEditor(contenido, idioma, IDIOMAS, version));
+    writeFileSync(ruta(`docs/${idioma.carpeta}editor/index.html`), paginaEditor(contenido, idioma, IDIOMAS, version, versiones));
 }
 
 // GitHub Pages: sin procesar con Jekyll (carpetas y archivos tal cual).
