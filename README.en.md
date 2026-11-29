@@ -6,7 +6,7 @@
 
 # tabla-dinamica
 
-[![tests](https://github.com/marcosvallejos2094/tabla-dinamica/actions/workflows/pruebas.yml/badge.svg)](https://github.com/marcosvallejos2094/tabla-dinamica/actions/workflows/pruebas.yml) [![license](https://img.shields.io/badge/license-Apache%202.0-0b6e8f)](LICENSE) [![dependencies](https://img.shields.io/badge/dependencies-0-0b6e8f)](package.json) [![docs](https://img.shields.io/badge/docs-6%20languages-0b6e8f)](https://marcosvallejos2094.github.io/tabla-dinamica/en/)
+[![tests](https://github.com/marcosvallejos2094/tabla-dinamica/actions/workflows/pruebas.yml/badge.svg)](https://github.com/marcosvallejos2094/tabla-dinamica/actions/workflows/pruebas.yml) [![npm](https://img.shields.io/npm/v/tabla-dinamica?color=0b6e8f&label=npm)](https://www.npmjs.com/package/tabla-dinamica) [![downloads](https://img.shields.io/npm/dm/tabla-dinamica?color=0b6e8f&label=downloads)](https://www.npmjs.com/package/tabla-dinamica) [![license](https://img.shields.io/badge/license-Apache%202.0-0b6e8f)](LICENSE) [![dependencies](https://img.shields.io/badge/dependencies-0-0b6e8f)](package.json) [![docs](https://img.shields.io/badge/docs-6%20languages-0b6e8f)](https://marcosvallejos2094.github.io/tabla-dinamica/en/)
 
 **A pivot table for the web, with zero dependencies.**
 
@@ -107,7 +107,8 @@ How to use it in React, Next.js, Vue, Angular, Solid or Node: [How to use it](ht
 | Bun | `bun add tabla-dinamica` |
 | Deno | `deno add npm:tabla-dinamica` |
 
-They all install the same package from the npm registry. No bundler setup and no
+They all install the same package, published at
+[npmjs.com/package/tabla-dinamica](https://www.npmjs.com/package/tabla-dinamica). No bundler setup and no
 `.wasm` to serve: the WebAssembly core ships inside the JS.
 
 **Without installing anything**, from a CDN, in any HTML page:

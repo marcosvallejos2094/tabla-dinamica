@@ -1,7 +1,7 @@
 // Partes de la página que no son documentación de la API: frameworks de la portada,
 // comparación, pie con créditos y el café flotante.
 
-import { BANDERA_PARAGUAY, FRAMEWORKS_ICONOS, GITHUB, ICONO_CAFE, ICONO_GITHUB, LOGO, REPO } from "./iconos.mjs";
+import { BANDERA_PARAGUAY, FRAMEWORKS_ICONOS, GITHUB, ICONO_CAFE, ICONO_GITHUB, LOGO, NPM, REPO } from "./iconos.mjs";
 
 export function escapar(texto) {
     return String(texto).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
@@ -101,7 +101,7 @@ export function senales(t) {
         visitas: '<path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="8" r="2" fill="currentColor"/>',
     };
     const item = (clave, href) => `<a class="senal" data-senal="${clave}" href="${href}" target="_blank" rel="noopener" hidden><svg viewBox="0 0 16 16" aria-hidden="true">${icono[clave]}</svg><b>—</b><span>${escapar(t[clave])}</span></a>`;
-    return `<div class="senales">${item("estrellas", REPO)}${item("descargas", "https://www.npmjs.com/package/tabla-dinamica")}${item("visitas", "https://tabla-dinamica.goatcounter.com/")}</div>`;
+    return `<div class="senales">${item("estrellas", REPO)}${item("descargas", NPM)}${item("visitas", "https://tabla-dinamica.goatcounter.com/")}</div>`;
 }
 
 /** «Funciona con» y los íconos de cada framework, debajo del título. */
@@ -207,6 +207,7 @@ export function pie(c, idiomas, raiz, inicio = "", base = "") {
                 <h2>${escapar(k.proyecto)}</h2>
                 <ul>
                     ${enlace(REPO, k.codigo_fuente, true)}
+                    ${enlace(NPM, "npm", true)}
                     ${enlace(`${REPO}/blob/main/LICENSE`, `${k.licencia_corta} Apache 2.0`, true)}
                     ${enlace(`${REPO}/blob/main/NOTICE`, k.aviso, true)}
                     ${enlace(`${REPO}/issues`, "Issues", true)}

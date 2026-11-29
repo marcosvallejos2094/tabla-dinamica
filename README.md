@@ -6,7 +6,7 @@
 
 # tabla-dinamica
 
-[![pruebas](https://github.com/marcosvallejos2094/tabla-dinamica/actions/workflows/pruebas.yml/badge.svg)](https://github.com/marcosvallejos2094/tabla-dinamica/actions/workflows/pruebas.yml) [![licencia](https://img.shields.io/badge/licencia-Apache%202.0-0b6e8f)](LICENSE) [![dependencias](https://img.shields.io/badge/dependencias-0-0b6e8f)](package.json) [![documentación](https://img.shields.io/badge/documentación-6%20idiomas-0b6e8f)](https://marcosvallejos2094.github.io/tabla-dinamica/)
+[![pruebas](https://github.com/marcosvallejos2094/tabla-dinamica/actions/workflows/pruebas.yml/badge.svg)](https://github.com/marcosvallejos2094/tabla-dinamica/actions/workflows/pruebas.yml) [![npm](https://img.shields.io/npm/v/tabla-dinamica?color=0b6e8f&label=npm)](https://www.npmjs.com/package/tabla-dinamica) [![descargas](https://img.shields.io/npm/dm/tabla-dinamica?color=0b6e8f&label=descargas)](https://www.npmjs.com/package/tabla-dinamica) [![licencia](https://img.shields.io/badge/licencia-Apache%202.0-0b6e8f)](LICENSE) [![dependencias](https://img.shields.io/badge/dependencias-0-0b6e8f)](package.json) [![documentación](https://img.shields.io/badge/documentación-6%20idiomas-0b6e8f)](https://marcosvallejos2094.github.io/tabla-dinamica/)
 
 **Tabla dinámica (pivot) para la web, sin dependencias.**
 
@@ -115,7 +115,8 @@ Cómo usarla en React, Next.js, Vue, Angular, Solid o Node: [Cómo implementar](
 | Bun | `bun add tabla-dinamica` |
 | Deno | `deno add npm:tabla-dinamica` |
 
-Todos instalan el mismo paquete del registro de npm. No hace falta configurar el
+Todos instalan el mismo paquete, publicado en
+[npmjs.com/package/tabla-dinamica](https://www.npmjs.com/package/tabla-dinamica). No hace falta configurar el
 empaquetador ni servir un `.wasm`: el núcleo WebAssembly viaja dentro del JS.
 
 **Sin instalar nada**, desde un CDN, en cualquier página HTML:

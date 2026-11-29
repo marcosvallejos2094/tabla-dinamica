@@ -4,7 +4,7 @@
 
 import { EJEMPLOS, FRAMEWORKS } from "./codigos.mjs";
 import { MAS_FRAMEWORKS } from "./codigos_frameworks.mjs";
-import { ICONO_GITHUB, LOGO, REPO, SITIO } from "./iconos.mjs";
+import { ICONO_GITHUB, ICONO_NPM, LOGO, NPM, REPO, SITIO } from "./iconos.mjs";
 import { seccionRendimiento } from "./rendimiento.mjs";
 import { GESTORES, cafeFlotante, comparacion, escapar, funcionaCon, instalador, pie, selectorVersion, senales, tituloAnimado } from "./partes.mjs";
 
@@ -79,6 +79,7 @@ export function pagina(c, idioma, version = "", resultados = null, versiones = [
         description: c.descripcion,
         url: `${SITIO}${idioma.carpeta}`,
         codeRepository: REPO,
+        downloadUrl: NPM,
         programmingLanguage: ["JavaScript", "WebAssembly", "Rust"],
         runtimePlatform: "Web browser",
         license: "https://www.apache.org/licenses/LICENSE-2.0",
@@ -111,6 +112,7 @@ export function pagina(c, idioma, version = "", resultados = null, versiones = [
                 <button type="button" data-tema="light">${escapar(t.tema_claro)}</button>
                 <button type="button" data-tema="dark">${escapar(t.tema_oscuro)}</button>
             </div>
+            <a class="enlace-github" href="${NPM}" target="_blank" rel="noopener" aria-label="npm" title="npm">${ICONO_NPM}</a>
             <a class="enlace-github" href="${REPO}" target="_blank" rel="noopener" aria-label="${escapar(t.github)}" title="${escapar(t.github)}">${ICONO_GITHUB}</a>
             <button type="button" class="boton-menu" aria-expanded="false" aria-controls="indice">${escapar(t.indice)}</button>
         </div>
@@ -221,7 +223,7 @@ export function pagina(c, idioma, version = "", resultados = null, versiones = [
                 <h2>${escapar(m.titulo)}</h2>
                 <p class="bajada">${m.bajada}</p>
                 <h3 id="instalar">${escapar(m.instalar.titulo)}</h3>
-                <p>${m.instalar.texto}</p>
+                <p>${m.instalar.texto} <a href="${NPM}" target="_blank" rel="noopener">npmjs.com/package/tabla-dinamica</a></p>
                 ${pestanas("gestores", GESTORES.map(([nombre, comando]) => [nombre, codigo(comando, "Terminal")]), t.gestor)}
                 <p>${m.instalar.cdn}</p>
                 ${codigo(`<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tabla-dinamica/dist/tabla_dinamica.css">\n<script type="module" src="https://cdn.jsdelivr.net/npm/tabla-dinamica/dist/tabla_dinamica.js"></script>`, "HTML")}

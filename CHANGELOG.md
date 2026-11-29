@@ -8,6 +8,9 @@ Todas las versiones de `tabla-dinamica`. El formato sigue
 
 ## [0.2.0] - 2026-11-29
 
+Primera versión publicada en npm:
+[npmjs.com/package/tabla-dinamica](https://www.npmjs.com/package/tabla-dinamica).
+
 ### Agregado
 
 - Versión ligera `tabla-dinamica/ligera`: la misma API, con el núcleo WebAssembly
