@@ -262,7 +262,7 @@ export default {
         ],
         columnas: ["", "tabla-dinamica", "PivotTable.js", "WebDataRocks", "Flexmonster", "AG Grid", "Perspective"],
         filas: [
-            ["Ñemoneĩkuatia", "Apache 2.0, rei", "MIT, rei", "Rei, código ñemi", "Ojepaga, USD 799 ary ary guive", "Pivot Enterprise-pe añónte (ojepaga)", "Apache 2.0, rei"],
+            ["Ñemoneĩkuatia", "Apache 2.0, rei", "MIT, rei", "Rei, código ñemi", "Ojepaga", "Pivot Enterprise-pe añónte (ojepaga)", "Apache 2.0, rei"],
             ["Límite mba'ekuaarã rei", "Límite'ỹre", "Límite'ỹre", "1 MB", "Ñeha'ã 30 ára", "Ndaipóri pivot rei", "Límite'ỹre"],
             ["Dependencia", "Mba'eve", "jQuery", "Mba'eve", "Mba'eve", "Mba'eve", "Mba'eve"],
             ["Mba'e omopapáva", "WebAssembly", "JavaScript", "JavaScript", "JavaScript térã mohendavusu", "JavaScript térã mohendavusu", "WebAssembly"],
@@ -280,7 +280,9 @@ export default {
             ["Ta'ãnga ipype", "Ndaipóri gueteri", "Aranduka'aty okapegua ndive", "Nahániri", "Héẽ", "Héẽ, Enterprise-pe", "Héẽ"],
             ["Mba'ekuaarã mohendavusúpe", "Nahániri", "Nahániri", "Nahániri", "Héẽ", "Héẽ, Enterprise-pe", "Héẽ"],
         ],
-        nota: "Marandu ojegueru kuatiaita oficial ha repositorio peteĩteĩ producto-gui 28 jasypateĩ 2026-pe. Marca kuéra ijára mba'e. Oñemoambue piko oimeraẽ mba'e? Emombe'u GitHub-pe.",
+        gana: "tabla-dinamica oĩ tenondete",
+        empata: "Ojoja iporãvéva ndive",
+        nota: "Marandu ojegueru kuatiaita oficial ha repositorio peteĩteĩ producto-gui 28 jasypateĩ 2026-pe. Téra kuéra ohechauka peteĩteĩ producto añónte: marca kuéra ijára mba'e ha ndaipóri joaju hendivekuéra. Oñemoambue piko oimeraẽ mba'e? Emombe'u GitHub-pe ha ñamyatyrõta.",
     },
     creditos: {
         cafe_boton: "Pytyvõ",

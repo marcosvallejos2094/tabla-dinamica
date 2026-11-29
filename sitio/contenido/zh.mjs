@@ -262,7 +262,7 @@ export default {
         ],
         columnas: ["", "tabla-dinamica", "PivotTable.js", "WebDataRocks", "Flexmonster", "AG Grid", "Perspective"],
         filas: [
-            ["许可证", "Apache 2.0，免费", "MIT，免费", "免费，闭源", "付费，每年 799 美元起", "透视仅限 Enterprise（付费）", "Apache 2.0，免费"],
+            ["许可证", "Apache 2.0，免费", "MIT，免费", "免费，闭源", "付费", "透视仅限 Enterprise（付费）", "Apache 2.0，免费"],
             ["免费版数据限制", "无限制", "无限制", "1 MB", "30 天试用", "免费版无透视", "无限制"],
             ["依赖", "无", "jQuery", "无", "无", "无", "无"],
             ["计算引擎", "WebAssembly", "JavaScript", "JavaScript", "JavaScript 或服务器", "JavaScript 或服务器", "WebAssembly"],
@@ -280,7 +280,9 @@ export default {
             ["内置图表", "暂无", "需外部库", "否", "是", "是（Enterprise）", "是"],
             ["服务器端数据", "否", "否", "否", "是", "是（Enterprise）", "是"],
         ],
-        nota: "数据取自各产品 2026 年 11 月 28 日的官方文档和代码仓库。商标归其所有者。有变化？请在 GitHub 告诉我们。",
+        gana: "tabla-dinamica 领先",
+        empata: "与最佳持平",
+        nota: "数据取自各产品 2026 年 11 月 28 日的官方文档和代码仓库。名称仅用于指明各产品，商标归其所有者，我们与其没有任何关联。有变化？请在 GitHub 告诉我们，我们会更正。",
     },
     creditos: {
         cafe_boton: "捐助",

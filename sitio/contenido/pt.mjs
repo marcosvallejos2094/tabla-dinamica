@@ -262,7 +262,7 @@ export default {
         ],
         columnas: ["", "tabla-dinamica", "PivotTable.js", "WebDataRocks", "Flexmonster", "AG Grid", "Perspective"],
         filas: [
-            ["Licença", "Apache 2.0, grátis", "MIT, grátis", "Grátis, código fechado", "Paga, a partir de USD 799/ano", "Pivot só no Enterprise (pago)", "Apache 2.0, grátis"],
+            ["Licença", "Apache 2.0, grátis", "MIT, grátis", "Grátis, código fechado", "Paga", "Pivot só no Enterprise (pago)", "Apache 2.0, grátis"],
             ["Limite de dados grátis", "Sem limite", "Sem limite", "1 MB", "Teste de 30 dias", "Sem pivot grátis", "Sem limite"],
             ["Dependências", "Nenhuma", "jQuery", "Nenhuma", "Nenhuma", "Nenhuma", "Nenhuma"],
             ["Motor de cálculo", "WebAssembly", "JavaScript", "JavaScript", "JavaScript ou servidor", "JavaScript ou servidor", "WebAssembly"],
@@ -280,7 +280,9 @@ export default {
             ["Gráficos integrados", "Ainda não", "Com bibliotecas externas", "Não", "Sim", "Sim, no Enterprise", "Sim"],
             ["Dados em servidor", "Não", "Não", "Não", "Sim", "Sim, no Enterprise", "Sim"],
         ],
-        nota: "Dados da documentação oficial e do repositório de cada produto em 28 de novembro de 2026. As marcas pertencem aos seus donos. Algo mudou? Avise no GitHub.",
+        gana: "Vantagem da tabla-dinamica",
+        empata: "Empata com a melhor",
+        nota: "Dados da documentação oficial e do repositório de cada produto em 28 de novembro de 2026. Os nomes só identificam cada produto: as marcas pertencem aos seus donos e não temos vínculo com eles. Algo mudou? Avise no GitHub e corrigimos.",
     },
     creditos: {
         cafe_boton: "Doar",

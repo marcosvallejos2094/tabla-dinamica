@@ -75,10 +75,47 @@ export function funcionaCon(etiqueta) {
 }
 
 /** Tabla comparativa; la columna propia va resaltada. */
+/**
+ * Cómo queda tabla-dinamica en cada fila de la comparación, en el mismo orden
+ * que `comparacion.filas` de cada idioma: «gana» si solo ella lo tiene (o lo
+ * tiene mejor), «empata» si está a la par de la mejor y null si otra está
+ * mejor. Se marca con criterio conservador: ante la duda, empate.
+ */
+const RESULTADOS_COMPARACION = [
+    "empata", // Licencia
+    "empata", // Límite de datos gratis
+    "empata", // Dependencias
+    "empata", // Motor de cálculo
+    "empata", // Elemento HTML estándar
+    "empata", // Exporta a Excel
+    "empata", // % del total
+    "empata", // Acumulado
+    "gana", // Ranking
+    "empata", // Diferencia y variación
+    "empata", // Fechas por año, trimestre, mes y día
+    "gana", // Día de la semana y hora sin preparar los datos
+    "empata", // Tema oscuro
+    "gana", // Variables de Bootstrap
+    null, // Idiomas incluidos
+    null, // Gráficos integrados
+    null, // Datos en un servidor
+];
+
 export function comparacion(k) {
+    if (k.filas.length !== RESULTADOS_COMPARACION.length) {
+        throw new Error("comparacion.filas y RESULTADOS_COMPARACION no tienen las mismas filas.");
+    }
     const encabezado = k.columnas.map((titulo, i) => `<th scope="col"${i === 1 ? ' class="propia"' : ""}>${escapar(titulo)}</th>`).join("");
-    const filas = k.filas.map(([criterio, ...valores]) =>
-        `<tr><th scope="row">${escapar(criterio)}</th>${valores.map((v, i) => `<td${i === 0 ? ' class="propia"' : ""}>${escapar(v)}</td>`).join("")}</tr>`).join("");
+    // El punto se ve; el texto oculto lo dice para el lector de pantalla.
+    // Sin resultado queda un hueco del mismo ancho: el texto de la columna sigue alineado.
+    const marca = (resultado) => resultado
+        ? `<span class="resultado resultado-${resultado}"><span class="oculto">${escapar(k[resultado])}: </span></span>`
+        : `<span class="resultado"></span>`;
+    const filas = k.filas.map(([criterio, ...valores], fila) =>
+        `<tr><th scope="row">${escapar(criterio)}</th>${valores.map((v, i) => i === 0
+            ? `<td class="propia"><span class="con-resultado">${marca(RESULTADOS_COMPARACION[fila])}<span>${escapar(v)}</span></span></td>`
+            : `<td>${escapar(v)}</td>`).join("")}</tr>`).join("");
+    const leyenda = `<p class="leyenda-resultados" aria-hidden="true"><span><span class="resultado resultado-gana"></span>${escapar(k.gana)}</span><span><span class="resultado resultado-empata"></span>${escapar(k.empata)}</span></p>`;
     return `
             <section id="comparacion">
                 <h2>${escapar(k.titulo)}</h2>
@@ -87,6 +124,7 @@ export function comparacion(k) {
                 <ul class="virtudes">
                     ${k.virtudes.map(([titulo, texto]) => `<li><strong>${escapar(titulo)}</strong><span>${escapar(texto)}</span></li>`).join("\n                    ")}
                 </ul>
+                ${leyenda}
                 <div class="comparacion-marco"><table class="comparacion"><thead><tr>${encabezado}</tr></thead><tbody>${filas}</tbody></table></div>
                 <p class="texto-suave nota-chica">${escapar(k.nota)}</p>
             </section>`;

@@ -262,7 +262,7 @@ export default {
         ],
         columnas: ["", "tabla-dinamica", "PivotTable.js", "WebDataRocks", "Flexmonster", "AG Grid", "Perspective"],
         filas: [
-            ["License", "Apache 2.0, free", "MIT, free", "Free, closed source", "Paid, from USD 799/year", "Pivot only in Enterprise (paid)", "Apache 2.0, free"],
+            ["License", "Apache 2.0, free", "MIT, free", "Free, closed source", "Paid", "Pivot only in Enterprise (paid)", "Apache 2.0, free"],
             ["Free data limit", "No limit", "No limit", "1 MB", "30-day trial", "No free pivot", "No limit"],
             ["Dependencies", "None", "jQuery", "None", "None", "None", "None"],
             ["Engine", "WebAssembly", "JavaScript", "JavaScript", "JavaScript or server", "JavaScript or server", "WebAssembly"],
@@ -280,7 +280,9 @@ export default {
             ["Built-in charts", "Not yet", "With external libraries", "No", "Yes", "Yes, in Enterprise", "Yes"],
             ["Server-side data", "No", "No", "No", "Yes", "Yes, in Enterprise", "Yes"],
         ],
-        nota: "Taken from each product's official documentation and repository on November 28, 2026. Trademarks belong to their owners. Something changed? Let us know on GitHub.",
+        gana: "tabla-dinamica leads",
+        empata: "On par with the best",
+        nota: "Taken from each product's official documentation and repository on November 28, 2026. Names only identify each product: trademarks belong to their owners and we have no affiliation with them. Something changed? Let us know on GitHub and we will fix it.",
     },
     creditos: {
         cafe_boton: "Donate",

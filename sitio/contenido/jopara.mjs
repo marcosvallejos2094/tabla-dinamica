@@ -262,7 +262,7 @@ export default {
         ],
         columnas: ["", "tabla-dinamica", "PivotTable.js", "WebDataRocks", "Flexmonster", "AG Grid", "Perspective"],
         filas: [
-            ["Licencia", "Apache 2.0, gratis", "MIT, gratis", "Gratis, código cerrado", "Ojepaga, desde USD 799 al año", "Pivot Enterprise-pe-nte (ojepaga)", "Apache 2.0, gratis"],
+            ["Licencia", "Apache 2.0, gratis", "MIT, gratis", "Gratis, código cerrado", "Ojepaga", "Pivot Enterprise-pe-nte (ojepaga)", "Apache 2.0, gratis"],
             ["Límite de datos gratis", "Sin límite", "Sin límite", "1 MB", "Prueba de 30 días", "Ndaipóri pivot gratis", "Sin límite"],
             ["Dependencias", "Ninguna", "jQuery", "Ninguna", "Ninguna", "Ninguna", "Ninguna"],
             ["Motor de cálculo", "WebAssembly", "JavaScript", "JavaScript", "JavaScript o servidor", "JavaScript o servidor", "WebAssembly"],
@@ -280,7 +280,9 @@ export default {
             ["Gráficos integrados", "Ndaipóri gueteri", "Con librerías externas", "No", "Sí", "Sí, en Enterprise", "Sí"],
             ["Datos en un servidor", "No", "No", "No", "Sí", "Sí, en Enterprise", "Sí"],
         ],
-        nota: "Datos de la documentación oficial ha el repositorio de cada producto, 28 de noviembre de 2026. Las marcas son de sus dueños. ¿Oñemoambue algo? Avisá en GitHub.",
+        gana: "Ventaja de tabla-dinamica",
+        empata: "A la par con la mejor",
+        nota: "Datos de la documentación oficial ha el repositorio de cada producto, 28 de noviembre de 2026. Los nombres identifican nomás cada producto: las marcas son de sus dueños ha ndaipóri relación con ellos. ¿Oñemoambue algo? Avisá en GitHub ha ñamyatyrõ.",
     },
     creditos: {
         cafe_boton: "Donación",
