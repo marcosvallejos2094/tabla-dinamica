@@ -4,7 +4,7 @@
 
 import { EJEMPLOS, FRAMEWORKS } from "./codigos.mjs";
 import { ICONO_GITHUB, LOGO, REPO } from "./iconos.mjs";
-import { GESTORES, cafeFlotante, comparacion, escapar, funcionaCon, instalador, pie } from "./partes.mjs";
+import { GESTORES, cafeFlotante, comparacion, escapar, funcionaCon, instalador, pie, senales } from "./partes.mjs";
 
 export const IDIOMAS = [
     { codigo: "es", carpeta: "", nombre: "Español" },
@@ -101,6 +101,7 @@ export function pagina(c, idioma) {
                 <a class="boton" href="#probar">${escapar(i.probar)}</a>
             </div>
             ${instalador(t)}
+            ${senales(t)}
             ${funcionaCon(i.funciona_con)}
         </div>
         <div class="escena" data-escena>
@@ -265,8 +266,10 @@ export function pagina(c, idioma) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>${escapar(c.titulo)}</title>
     <meta name="description" content="${escapar(c.descripcion)}">
+    <link rel="icon" href="${raiz}recursos/logo.svg" type="image/svg+xml">
     ${enlacesIdioma}
     <link rel="stylesheet" href="${raiz}recursos/base.css">
+    <link rel="stylesheet" href="${raiz}recursos/fondo.css">
     <link rel="stylesheet" href="${raiz}recursos/codigo.css">
     <link rel="stylesheet" href="${raiz}recursos/portada.css">
     <link rel="stylesheet" href="${raiz}recursos/cierre.css">
@@ -298,6 +301,7 @@ export function pagina(c, idioma) {
     <script type="application/json" id="textos-sitio">${JSON.stringify(textosSitio).replaceAll("<", "\\u003c")}</script>
     <script type="module" src="${raiz}recursos/sitio.js"></script>
     <script type="module" src="${raiz}recursos/movimiento.js"></script>
+    <script type="module" src="${raiz}recursos/senales.js"></script>
     <script type="module" src="${raiz}recursos/ejemplos.js"></script>
     <script type="module" src="${raiz}recursos/probar.js"></script>
 </body>

@@ -68,9 +68,8 @@ function elegirGestor(nombre) {
         const elegido = instalador.querySelector(`[data-gestor="${nombre}"]`);
         if (!elegido) continue;
         for (const boton of instalador.querySelectorAll("[data-gestor]")) boton.setAttribute("aria-pressed", String(boton === elegido));
-        const copiar = instalador.querySelector("[data-copiar-texto]");
-        copiar.dataset.copiarTexto = elegido.dataset.comando;
-        copiar.querySelector("code").textContent = elegido.dataset.comando;
+        instalador.querySelector("[data-copiar-texto]").dataset.copiarTexto = elegido.dataset.comando;
+        instalador.querySelector(".instalar-linea code").textContent = elegido.dataset.comando;
     }
     const pestana = [...document.querySelectorAll('[id^="pt-gestores-"]')].find((p) => p.textContent === nombre);
     if (pestana) elegirPestana(pestana.closest('[role="tablist"]'), pestana);

@@ -18,6 +18,10 @@ export default {
         creditos: "Créditos",
     },
     ui: {
+        estrellas: "estrellas en GitHub",
+        descargas: "descargas este mes",
+        visitas: "visitas",
+        copiar_comando: "Copiar comando",
         gestor: "Gestor de paquetes",
         github: "Ver en GitHub",
         en_esta_pagina: "En esta página",

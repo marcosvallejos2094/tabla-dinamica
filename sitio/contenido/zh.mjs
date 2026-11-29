@@ -18,6 +18,10 @@ export default {
         creditos: "致谢",
     },
     ui: {
+        estrellas: "GitHub 星标",
+        descargas: "本月下载量",
+        visitas: "访问量",
+        copiar_comando: "复制命令",
         gestor: "包管理器",
         github: "在 GitHub 上查看",
         en_esta_pagina: "本页内容",

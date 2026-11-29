@@ -16,14 +16,34 @@ export const GESTORES = [
     ["deno", "deno add npm:tabla-dinamica"],
 ];
 
+const ICONO_COPIAR = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
+
 /** Instalador de la portada: se elige el gestor y se copia su comando (lo maneja sitio.js). */
 export function instalador(t) {
     const botones = GESTORES.map(([nombre, comando], i) =>
         `<button type="button" data-gestor="${nombre}" data-comando="${escapar(comando)}" aria-pressed="${i === 0}">${nombre}</button>`).join("");
     return `<div class="instalador" data-instalador>
                 <div class="instalador-gestores" role="group" aria-label="${escapar(t.gestor)}">${botones}</div>
-                <button type="button" class="instalar" data-copiar-texto="${escapar(GESTORES[0][1])}" title="${escapar(t.copiar)}"><span aria-hidden="true">$</span> <code>${escapar(GESTORES[0][1])}</code></button>
+                <div class="instalar-linea">
+                    <span class="instalar-prompt" aria-hidden="true">$</span>
+                    <code>${escapar(GESTORES[0][1])}</code>
+                    <button type="button" class="instalar" data-copiar-texto="${escapar(GESTORES[0][1])}" aria-label="${escapar(t.copiar_comando)}" title="${escapar(t.copiar_comando)}">${ICONO_COPIAR}<span class="instalar-etiqueta">${escapar(t.copiar)}</span></button>
+                </div>
             </div>`;
+}
+
+/**
+ * Cifras en vivo debajo del instalador: estrellas del repo, descargas de npm y
+ * visitas. Empiezan ocultas; sitio.js las muestra solo si el servicio responde.
+ */
+export function senales(t) {
+    const icono = {
+        estrellas: '<path d="M8 1.5l1.9 4 4.3.5-3.2 3 .9 4.3L8 11.1l-3.9 2.2.9-4.3-3.2-3 4.3-.5z" fill="currentColor"/>',
+        descargas: '<path d="M8 2v8m0 0L4.8 6.8M8 10l3.2-3.2M2.5 13.5h11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>',
+        visitas: '<path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="8" r="2" fill="currentColor"/>',
+    };
+    const item = (clave, href) => `<a class="senal" data-senal="${clave}" href="${href}" target="_blank" rel="noopener" hidden><svg viewBox="0 0 16 16" aria-hidden="true">${icono[clave]}</svg><b>—</b><span>${escapar(t[clave])}</span></a>`;
+    return `<div class="senales">${item("estrellas", REPO)}${item("descargas", "https://www.npmjs.com/package/tabla-dinamica")}${item("visitas", "https://tabla-dinamica.goatcounter.com/")}</div>`;
 }
 
 /** «Funciona con» y los íconos de cada framework, debajo del título. */

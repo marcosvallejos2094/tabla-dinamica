@@ -18,6 +18,10 @@ export default {
         creditos: "Mávapa ojapo",
     },
     ui: {
+        estrellas: "mbyja GitHub-pe",
+        descargas: "ñemboguejy ko jasýpe",
+        visitas: "jeho",
+        copiar_comando: "Ekopia comando",
         gestor: "Gestor de paquetes",
         github: "Ehecha GitHub-pe",
         en_esta_pagina: "Ko kuatiaroguépe",

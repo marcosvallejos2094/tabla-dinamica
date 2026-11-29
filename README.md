@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="imagenes/logo.svg" width="64" height="64" alt="">
+<img src="imagenes/logo.svg" height="96" alt="">
 
 # tabla-dinamica
 

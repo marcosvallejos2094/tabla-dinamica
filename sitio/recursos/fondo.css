@@ -1,0 +1,68 @@
+/* Fondo artístico de la portada: una aurora suave con los colores de la marca y
+   una trama isométrica muy tenue (las líneas a 30° de los cubos del logo). Vive
+   solo arriba de la página y se desvanece al bajar, para no competir con la lectura. */
+
+:root {
+    --aurora-1: oklch(0.86 0.09 205 / 0.55);
+    --aurora-2: oklch(0.9 0.08 170 / 0.45);
+    --aurora-3: oklch(0.9 0.06 250 / 0.4);
+    --trama: oklch(0.55 0.04 220 / 0.1);
+}
+
+:root[data-theme="dark"] {
+    --aurora-1: oklch(0.42 0.1 215 / 0.45);
+    --aurora-2: oklch(0.4 0.09 175 / 0.35);
+    --aurora-3: oklch(0.38 0.08 255 / 0.35);
+    --trama: oklch(0.8 0.03 220 / 0.07);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --aurora-1: oklch(0.42 0.1 215 / 0.45);
+        --aurora-2: oklch(0.4 0.09 175 / 0.35);
+        --aurora-3: oklch(0.38 0.08 255 / 0.35);
+        --trama: oklch(0.8 0.03 220 / 0.07);
+    }
+}
+
+body {
+    position: relative;
+}
+
+/* Aurora: tres manchas difusas detrás de la portada. */
+body::before,
+body::after {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: -1;
+    height: min(1150px, 135vh);
+    pointer-events: none;
+    content: "";
+}
+
+body::before {
+    background:
+        radial-gradient(42% 38% at 78% 22%, var(--aurora-1), transparent 70%),
+        radial-gradient(34% 34% at 58% 48%, var(--aurora-2), transparent 70%),
+        radial-gradient(36% 32% at 14% 12%, var(--aurora-3), transparent 70%);
+    filter: blur(20px);
+}
+
+/* Trama isométrica: tres familias de líneas (30°, 150° y verticales). */
+body::after {
+    background:
+        repeating-linear-gradient(30deg, var(--trama) 0 1px, transparent 1px 34px),
+        repeating-linear-gradient(150deg, var(--trama) 0 1px, transparent 1px 34px),
+        repeating-linear-gradient(90deg, var(--trama) 0 1px, transparent 1px 39.26px);
+    -webkit-mask-image: radial-gradient(70% 60% at 65% 30%, #000 10%, transparent 75%);
+    mask-image: radial-gradient(70% 60% at 65% 30%, #000 10%, transparent 75%);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    body::before,
+    body::after {
+        display: none;
+    }
+}

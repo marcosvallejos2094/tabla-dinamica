@@ -180,13 +180,8 @@ a:hover {
 }
 
 .marca svg {
-    width: 1.15rem;
-    height: 1.15rem;
-    fill: var(--borde);
-}
-
-.marca .logo-acento {
-    fill: var(--acento);
+    width: auto;
+    height: 1.6rem;
 }
 
 .nav-principal {
