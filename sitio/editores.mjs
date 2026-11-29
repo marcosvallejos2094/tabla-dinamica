@@ -1,7 +1,8 @@
-// Botones para abrir los ejemplos en editores en línea. StackBlitz y CodeSandbox
-// abren los proyectos de ejemplos/editores/ tal cual están en GitHub e instalan
-// la librería desde npm; CodePen recibe el ejemplo de JavaScript y la carga
-// desde el CDN, sin instalar nada.
+// Botones para abrir los ejemplos en editores en línea. StackBlitz abre los
+// proyectos de ejemplos/editores/ tal cual están en GitHub e instala la librería
+// desde npm; CodePen recibe el ejemplo de JavaScript y la carga desde el CDN.
+// CodeSandbox queda apagado: su máquina virtual respondía «502 invalid HTTP
+// version parsed» y no se pudo verificar (los proyectos ya traen .codesandbox/).
 
 import { REPO } from "./iconos.mjs";
 import { escapar } from "./partes.mjs";
@@ -76,7 +77,7 @@ export function editoresEnLinea(framework, t, version) {
     const codepen = framework === "JavaScript"
         ? `<form action="https://codepen.io/pen/define" method="post" target="_blank"><input type="hidden" name="data" value="${escapar(JSON.stringify(datosCodePen(version)))}"><button type="submit" class="editor-en-linea">CodePen</button></form>`
         : "";
-    return `<div class="editores-en-linea"><span>${escapar(t.editores_en_linea)}</span>${enlace(urlStackBlitz(proyecto), "StackBlitz")}${enlace(urlCodeSandbox(proyecto), "CodeSandbox")}${codepen}</div>`;
+    return `<div class="editores-en-linea"><span>${escapar(t.editores_en_linea)}</span>${enlace(urlStackBlitz(proyecto), "StackBlitz")}${codepen}</div>`;
 }
 
 /**

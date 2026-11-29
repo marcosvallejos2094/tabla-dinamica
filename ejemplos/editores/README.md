@@ -1,6 +1,6 @@
 # Ejemplos para editores en línea
 
-Un proyecto mínimo por framework, listo para abrir en StackBlitz o CodeSandbox
+Un proyecto mínimo por framework, listo para abrir en StackBlitz
 (los botones están en el [README](../../README.md#probala-en-línea) y en la
 [documentación](https://marcosvallejos2094.github.io/tabla-dinamica/#implementacion)).
 

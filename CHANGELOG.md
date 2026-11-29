@@ -8,7 +8,7 @@ Todas las versiones de `tabla-dinamica`. El formato sigue
 
 ### Documentación
 
-- Proyectos de ejemplo para abrir en editores en línea (StackBlitz y CodeSandbox) en
+- Proyectos de ejemplo para abrir en StackBlitz en
   JavaScript, React, Vue, Angular, Svelte y Solid, en `ejemplos/editores/`. Instalan
   la librería desde npm. El ejemplo de JavaScript también se abre en CodePen.
 - Sección «Probala en línea» en el sitio (con tarjetas por framework, en el índice y en el
