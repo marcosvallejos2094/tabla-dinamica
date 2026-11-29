@@ -25,6 +25,9 @@ export function tituloAnimado(texto) {
     return `<h1 class="titulo-animado">${inicio}${destacado}</h1>`;
 }
 
+/** Año en que se publicó la librería; el actual lo calcula el navegador (sitio.js). */
+export const ANIO_PUBLICACION = 2026;
+
 /** Comando de instalación de cada gestor de paquetes. */
 export const GESTORES = [
     ["npm", "npm install tabla-dinamica"],
@@ -136,7 +139,7 @@ export function pie(c, idiomas, raiz) {
         </div>
         <p class="pie-licencia">${k.licencia}</p>
         <div class="pie-base">
-            <p>© 2026 Marcos Vallejos · Apache 2.0</p>
+            <p>${escapar(k.publicada.replace("{anio}", ANIO_PUBLICACION))} · © <span data-anio-actual>${ANIO_PUBLICACION}</span> Marcos Vallejos · Apache 2.0</p>
             <p class="hecho-en">${bandera}<span>${escapar(k.hecho)}</span></p>
         </div>
     </footer>

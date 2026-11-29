@@ -24,6 +24,12 @@ document.addEventListener("click", (evento) => {
     localStorage.setItem(CLAVE_TEMA, boton.dataset.tema);
 });
 
+// --- Año actual del pie, calculado al abrir la página (el de publicación es fijo). ---
+
+for (const anio of document.querySelectorAll("[data-anio-actual]")) {
+    anio.textContent = String(new Date().getFullYear());
+}
+
 // --- Idioma: cada idioma es su propia página; se conserva la sección. ---
 
 document.querySelector("[data-selector-idioma]")?.addEventListener("change", (evento) => {

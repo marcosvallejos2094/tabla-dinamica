@@ -265,6 +265,7 @@ export default {
         cerrar: "Close",
     },
     pie: {
+        publicada: "Published in {anio}",
         documentacion: "Documentation",
         proyecto: "Project",
         idiomas: "Languages",
@@ -273,7 +274,7 @@ export default {
         aviso: "Attribution notice",
         autor: "Created by <b>Marcos Vallejos</b>.",
         licencia: "Open source under the Apache 2.0 license: use it, change it and share it, also in commercial projects, always crediting the author.",
-        hecho: "Coded in Paraguay.",
+        hecho: "Coded in Asunción, Paraguay.",
         bandera: "Flag of Paraguay",
     },
     demo: {

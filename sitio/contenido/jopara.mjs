@@ -265,6 +265,7 @@ export default {
         cerrar: "Mboty",
     },
     pie: {
+        publicada: "Publicada {anio}-pe",
         documentacion: "Documentación",
         proyecto: "Proyecto",
         idiomas: "Ñe'ẽnguéra",
@@ -273,7 +274,7 @@ export default {
         aviso: "Aviso de autoría",
         autor: "Ojapo <b>Marcos Vallejos</b>.",
         licencia: "Código abierto licencia Apache 2.0 reheve: eiporu, emoambue ha emoherakuã, avei proyectos comerciales-pe, siempre remombe'úvo el autor-pe.",
-        hecho: "Programada Paraguay-pe.",
+        hecho: "Programada Asunción-pe, Paraguay.",
         bandera: "Paraguay poyvi",
     },
     demo: {
