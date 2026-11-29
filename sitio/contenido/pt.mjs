@@ -330,7 +330,23 @@ export default {
         codigo: "O código",
         codigo_nota: "Os dados são simulados. No seu projeto, «datos» é a lista que sua API ou seu banco de dados já traz.",
         abrir_editor: "Abrir no editor",
-        probar_pista: "Teste: arraste outro campo para linhas ou colunas, filtre pelo menu ou clique em uma célula.",
+        app: {
+            aviso: "Exemplo de tabla-dinamica com dados simulados",
+            que_ganas: "O que se ganha",
+            ver_codigo: "Código",
+            volver: "Exemplos",
+            cerrar: "Fechar",
+            buscar: "Buscar",
+            usuario: "Usuário de Teste",
+            tema: "Mudar tema",
+            menu: "Menu",
+            detalle: "Detalhe da célula",
+            detalle_vacio: "Clique em uma célula da tabela: aqui aparecem os registros que a compõem, como o seu sistema os mostraria.",
+            detalle_registros: "{n} registros",
+            detalle_mas: "E mais {n}.",
+            si: "Sim",
+            no: "Não",
+        },
         items: {
             ventas: {
                 sector: "Comércio e gastronomia",
@@ -343,6 +359,12 @@ export default {
                     "60.000 vendas são calculadas no navegador: seu servidor entrega os dados uma vez e não volta a consultar o banco.",
                     "O % do total e a exportação para o Excel com os mesmos números que aparecem na tela.",
                 ],
+                app: {
+                    nombre: "Gestão comercial",
+                    menu: ["Início", "Vendas", "Produtos", "Clientes", "Relatórios", "Ajustes"],
+                    periodo: "Jan 2025 – Nov 2026",
+                    indicadores: ["Venda total", "Tickets", "Ticket médio", "Filial líder"],
+                },
                 campos: { sucursal: "Filial", canal: "Canal", categoria: "Categoria", fecha: "Data", total: "Venda" },
                 valores: {
                     sucursales: ["Centro", "Orla", "Mercado", "Norte", "Parque", "Rodoviária", "Universidade"],
@@ -362,6 +384,12 @@ export default {
                     "Você abre um grupo e vê o detalhe; clica em uma célula e seu sistema recebe exatamente quais produtos são.",
                     "Os fornecedores são agrupados por id: dois com o mesmo nome não se misturam.",
                 ],
+                app: {
+                    nombre: "Depósitos",
+                    menu: ["Início", "Estoque", "Compras", "Fornecedores", "Movimentações", "Ajustes"],
+                    periodo: "Até 28 nov 2026",
+                    indicadores: ["Valor do estoque", "Produtos", "Abaixo do mínimo", "Depósitos"],
+                },
                 campos: { deposito: "Depósito", categoria: "Categoria", proveedor: "Fornecedor", bajo_minimo: "Abaixo do mínimo", existencias: "Estoque", valor: "Valor" },
                 valores: {
                     depositos: ["Central", "Norte", "Sul", "Porto"],
@@ -381,6 +409,12 @@ export default {
                     "As horas são calculadas no fuso horário que você escolher, mesmo que o relógio grave em UTC.",
                     "Média de horas por área e dia; com «atrasado» como filtro, você vê quem chega depois do horário.",
                 ],
+                app: {
+                    nombre: "Pessoas",
+                    menu: ["Início", "Frequência", "Fichas", "Férias", "Relatórios", "Ajustes"],
+                    periodo: "Jan – Set 2026",
+                    indicadores: ["Pessoas", "Horas médias", "Atrasos", "Marcações"],
+                },
                 campos: { area: "Área", empleado: "Pessoa", entrada: "Entrada", tarde: "Chegou atrasado", horas: "Horas trabalhadas" },
                 valores: {
                     areas: ["Cozinha", "Caixa", "Delivery", "Depósito", "Administração", "Limpeza"],
@@ -399,6 +433,12 @@ export default {
                     "Você abre o centro que disparou e vê a conta e o fornecedor que explicam o aumento.",
                     "O estado (níveis, filtros, ordem) é salvo e reabre igual na próxima reunião.",
                 ],
+                app: {
+                    nombre: "Finanças",
+                    menu: ["Início", "Despesas", "Orçamento", "Fornecedores", "Relatórios", "Ajustes"],
+                    periodo: "Jan 2025 – Nov 2026",
+                    indicadores: ["Despesa total", "Despesa 2026", "Centro com mais despesa", "Fornecedores"],
+                },
                 campos: { centro: "Centro de custo", cuenta: "Conta", proveedor: "Fornecedor", fecha: "Data", monto: "Valor" },
                 valores: {
                     centros: ["Administração", "Comercial", "Operações", "Tecnologia", "Logística"],
@@ -418,6 +458,12 @@ export default {
                     "80.000 pedidos agrupados em menos tempo do que a página leva para abrir.",
                     "Você troca a média de minutos pela soma dos valores e tem a venda por zona e hora.",
                 ],
+                app: {
+                    nombre: "Operações",
+                    menu: ["Início", "Pedidos", "Entregadores", "Zonas", "Relatórios", "Ajustes"],
+                    periodo: "Jun – Nov 2026",
+                    indicadores: ["Pedidos", "Minutos médios", "Horário de pico", "Zona mais lenta"],
+                },
                 campos: { zona: "Zona", canal: "Canal", pedido: "Pedido", minutos: "Minutos de entrega", importe: "Valor" },
                 valores: {
                     zonas: ["Centro", "Sajonia", "Recoleta", "Villa Morra", "Las Mercedes", "Mburucuyá", "Trinidad", "Lambaré"],
@@ -436,6 +482,12 @@ export default {
                     "A prioridade é ordenada como Alta, Média, Baixa, não em ordem alfabética.",
                     "Contagem e horas médias lado a lado, com ordenação por qualquer coluna.",
                 ],
+                app: {
+                    nombre: "Central de ajuda",
+                    menu: ["Início", "Chamados", "Clientes", "Base de conhecimento", "Relatórios", "Ajustes"],
+                    periodo: "Jan – Nov 2026",
+                    indicadores: ["Chamados", "Não resolvidos", "Horas médias", "Prioridade alta"],
+                },
                 campos: { prioridad: "Prioridade", estado: "Situação", etiquetas: "Etiquetas", agente: "Atendente", abierto: "Abertura", horas: "Horas até resolver" },
                 valores: {
                     prioridades: [["alta", "Alta"], ["media", "Média"], ["baja", "Baixa"]],

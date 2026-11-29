@@ -19,8 +19,19 @@ export function crearAzar(semilla) {
 export const CASOS = [
     {
         id: "ventas",
+        // Aplicación de ejemplo: íconos del menú (en orden) y su color propio.
+        iconos: ["inicio", "grafico", "caja", "personas", "documento", "ajustes"],
+        color: "verde",
         registros: 60000,
         atributos: { filas: "sucursal", columnas: "fecha:anio", medidas: "total,total:pct_total" },
+        detalle: ["fecha", "sucursal", "categoria", "total"],
+        indicadores(datos) {
+            const total = datos.reduce((s, d) => s + d.total, 0);
+            const porSucursal = new Map();
+            for (const d of datos) porSucursal.set(d.sucursal, (porSucursal.get(d.sucursal) ?? 0) + d.total);
+            const lider = [...porSucursal].sort((a, b) => b[1] - a[1])[0][0];
+            return [["moneda", total], ["numero", datos.length], ["moneda", total / datos.length], ["texto", lider]];
+        },
         campos: (e, v) => ({
             sucursal: { etiqueta: e.sucursal },
             canal: { etiqueta: e.canal },
@@ -51,8 +62,17 @@ export const CASOS = [
     },
     {
         id: "inventario",
+        // Aplicación de ejemplo: íconos del menú (en orden) y su color propio.
+        iconos: ["inicio", "caja", "carrito", "camion", "flechas", "ajustes"],
+        color: "ambar",
         registros: 6000,
         atributos: { filas: "deposito,categoria", columnas: "bajo_minimo", medidas: "valor" },
+        detalle: ["categoria", "proveedor", "existencias", "valor"],
+        indicadores(datos) {
+            const valor = datos.reduce((s, d) => s + d.valor, 0);
+            const bajos = datos.filter((d) => d.bajo_minimo).length;
+            return [["moneda", valor], ["numero", datos.length], ["numero", bajos], ["numero", new Set(datos.map((d) => d.deposito)).size]];
+        },
         campos: (e, v) => ({
             deposito: { etiqueta: e.deposito },
             categoria: { etiqueta: e.categoria },
@@ -83,8 +103,17 @@ export const CASOS = [
     },
     {
         id: "asistencia",
-        registros: 48000,
+        // Aplicación de ejemplo: íconos del menú (en orden) y su color propio.
+        iconos: ["inicio", "reloj", "tarjeta", "sol", "documento", "ajustes"],
+        color: "violeta",
+        registros: 24000,
         atributos: { filas: "area", columnas: "entrada:dia_semana", medidas: "horas" },
+        detalle: ["entrada", "empleado", "tarde", "horas"],
+        indicadores(datos) {
+            const horas = datos.reduce((s, d) => s + d.horas, 0) / datos.length;
+            const tarde = datos.filter((d) => d.tarde).length / datos.length;
+            return [["numero", new Set(datos.map((d) => d.empleado[0])).size], ["decimal", horas], ["porcentaje", tarde], ["numero", datos.length]];
+        },
         campos: (e) => ({
             area: { etiqueta: e.area },
             empleado: { tipo: "relacion", etiqueta: e.empleado },
@@ -127,8 +156,20 @@ export const CASOS = [
     },
     {
         id: "gastos",
+        // Aplicación de ejemplo: íconos del menú (en orden) y su color propio.
+        iconos: ["inicio", "billetera", "torta", "camion", "documento", "ajustes"],
+        color: "azul",
         registros: 25000,
         atributos: { filas: "centro", columnas: "fecha:trimestre", medidas: "monto,monto:var_columna" },
+        detalle: ["fecha", "cuenta", "proveedor", "monto"],
+        indicadores(datos) {
+            const total = datos.reduce((s, d) => s + d.monto, 0);
+            const anio = datos.filter((d) => d.fecha >= "2026").reduce((s, d) => s + d.monto, 0);
+            const porCentro = new Map();
+            for (const d of datos) porCentro.set(d.centro, (porCentro.get(d.centro) ?? 0) + d.monto);
+            const mayor = [...porCentro].sort((a, b) => b[1] - a[1])[0][0];
+            return [["moneda", total], ["moneda", anio], ["texto", mayor], ["numero", new Set(datos.map((d) => d.proveedor[0])).size]];
+        },
         campos: (e, v) => ({
             centro: { etiqueta: e.centro },
             cuenta: { etiqueta: e.cuenta },
@@ -159,8 +200,29 @@ export const CASOS = [
     },
     {
         id: "delivery",
+        // Aplicación de ejemplo: íconos del menú (en orden) y su color propio.
+        iconos: ["inicio", "bolsa", "ruta", "lugar", "documento", "ajustes"],
+        color: "naranja",
         registros: 80000,
         atributos: { filas: "zona", columnas: "pedido:hora", medidas: "minutos" },
+        detalle: ["pedido", "zona", "minutos", "importe"],
+        indicadores(datos) {
+            const minutos = datos.reduce((s, d) => s + d.minutos, 0) / datos.length;
+            // Hora local de Asunción (UTC−3): la misma que muestra la tabla.
+            const porHora = new Map();
+            for (const d of datos) {
+                const hora = (new Date(d.pedido).getUTCHours() + 21) % 24;
+                porHora.set(hora, (porHora.get(hora) ?? 0) + 1);
+            }
+            const pico = [...porHora].sort((a, b) => b[1] - a[1])[0][0];
+            const porZona = new Map();
+            for (const d of datos) {
+                const [suma = 0, cantidad = 0] = porZona.get(d.zona) ?? [];
+                porZona.set(d.zona, [suma + d.minutos, cantidad + 1]);
+            }
+            const lenta = [...porZona].sort((a, b) => b[1][0] / b[1][1] - a[1][0] / a[1][1])[0][0];
+            return [["numero", datos.length], ["numero", minutos], ["texto", `${String(pico).padStart(2, "0")}:00`], ["texto", lenta]];
+        },
         campos: (e, v) => ({
             zona: { etiqueta: e.zona },
             canal: { etiqueta: e.canal },
@@ -193,8 +255,18 @@ export const CASOS = [
     },
     {
         id: "soporte",
+        // Aplicación de ejemplo: íconos del menú (en orden) y su color propio.
+        iconos: ["inicio", "ticket", "personas", "libro", "documento", "ajustes"],
+        color: "celeste",
         registros: 15000,
         atributos: { filas: "etiquetas", columnas: "prioridad", medidas: "__recuento,horas" },
+        detalle: ["abierto", "estado", "etiquetas", "horas"],
+        indicadores(datos, v) {
+            const resuelto = v.estados[2][0];
+            const alta = v.prioridades[0][0];
+            const horas = datos.reduce((s, d) => s + d.horas, 0) / datos.length;
+            return [["numero", datos.length], ["numero", datos.filter((d) => d.estado !== resuelto).length], ["decimal", horas], ["numero", datos.filter((d) => d.prioridad === alta).length]];
+        },
         campos: (e, v) => ({
             prioridad: { tipo: "seleccion", etiqueta: e.prioridad, opciones: v.prioridades },
             estado: { tipo: "seleccion", etiqueta: e.estado, opciones: v.estados },
@@ -216,7 +288,8 @@ export const CASOS = [
                 const lento = propias.some(([id]) => id === 3) ? 2 : 1;
                 datos.push({
                     prioridad,
-                    estado: elegir(v.estados)[0],
+                    // La mayoría ya se resolvió; quedan algunos abiertos y en curso.
+                    estado: v.estados[azar() < 0.8 ? 2 : azar() < 0.5 ? 1 : 0][0],
                     etiquetas: propias,
                     agente: elegir(agentes),
                     abierto: new Date(desde + Math.floor(azar() * 330) * 86400000).toISOString().slice(0, 10),

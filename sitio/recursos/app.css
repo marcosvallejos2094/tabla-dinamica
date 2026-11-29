@@ -1,0 +1,615 @@
+/* Aplicaciones de ejemplo: cada escenario se ve como el sistema de su rubro.
+   Usan los tokens del sitio (claro y oscuro) y un color propio por aplicación. */
+
+.cuerpo-app {
+    margin: 0;
+    background: var(--fondo-suave);
+}
+
+/* Sin el fondo artístico del sitio: una aplicación de trabajo es lisa. */
+.cuerpo-app::before,
+.cuerpo-app::after {
+    display: none;
+}
+
+/* --- Color de cada aplicación (una sola cosa saturada por pantalla) --------------- */
+
+.app {
+    --app-acento: oklch(0.52 0.12 160);
+    --app-acento-suave: color-mix(in srgb, var(--app-acento) 12%, var(--fondo));
+}
+
+.app[data-app="verde"] { --app-acento: oklch(0.52 0.12 160); }
+.app[data-app="ambar"] { --app-acento: oklch(0.6 0.14 65); }
+.app[data-app="violeta"] { --app-acento: oklch(0.5 0.16 295); }
+.app[data-app="azul"] { --app-acento: oklch(0.5 0.14 255); }
+.app[data-app="naranja"] { --app-acento: oklch(0.58 0.17 40); }
+.app[data-app="celeste"] { --app-acento: oklch(0.55 0.11 215); }
+
+:root[data-theme="dark"] .app { --app-acento-suave: color-mix(in srgb, var(--app-acento) 22%, var(--fondo)); }
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .app { --app-acento-suave: color-mix(in srgb, var(--app-acento) 22%, var(--fondo)); }
+}
+
+.app tabla-dinamica {
+    --tdin-acento: var(--app-acento);
+}
+
+/* --- Barra del ejemplo (del sitio, encima de la aplicación) ------------------------------- */
+
+.aviso-ejemplo {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.35rem 1rem;
+    background: oklch(0.21 0.006 285.885);
+    color: oklch(0.92 0.004 286.32);
+    font-size: 0.8125rem;
+}
+
+.aviso-marca {
+    display: inline-flex;
+    flex: none;
+    gap: 0.45rem;
+    align-items: center;
+    color: inherit;
+    font-weight: 650;
+}
+
+.aviso-marca:hover {
+    text-decoration: none;
+}
+
+.aviso-marca svg {
+    width: auto;
+    height: 1.2rem;
+}
+
+.aviso-texto {
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    color: oklch(0.72 0.012 286);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.aviso-acciones {
+    display: flex;
+    flex: none;
+    gap: 0.35rem;
+    margin-left: auto;
+}
+
+.aviso-acciones button,
+.aviso-acciones a {
+    padding: 0.3rem 0.7rem;
+    border: 1px solid oklch(1 0 0 / 0.16);
+    border-radius: var(--radio);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: 550;
+    cursor: pointer;
+    transition: background-color 120ms ease-out;
+}
+
+.aviso-acciones button:hover,
+.aviso-acciones a:hover {
+    background: oklch(1 0 0 / 0.08);
+    text-decoration: none;
+}
+
+.aviso-acciones .aviso-principal {
+    border-color: transparent;
+    background: oklch(0.985 0 0);
+    color: oklch(0.21 0.006 285.885);
+}
+
+.aviso-acciones .aviso-principal:hover {
+    background: oklch(0.92 0.004 286.32);
+}
+
+/* --- Esqueleto de la aplicación ----------------------------------------------------------- */
+
+.app {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    min-height: calc(100vh - 2.75rem);
+}
+
+.app-lateral {
+    position: sticky;
+    top: 2.75rem;
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 2.75rem);
+    padding: 1.25rem 0.75rem;
+    border-right: 1px solid var(--borde);
+    background: var(--fondo);
+}
+
+.app-nombre {
+    margin: 0 0.6rem 1.25rem;
+    color: var(--texto);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.app-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.app-menu a {
+    display: flex;
+    gap: 0.7rem;
+    align-items: center;
+    padding: 0.5rem 0.6rem;
+    border-radius: var(--radio);
+    color: var(--texto-suave);
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.app-menu a:hover {
+    background: var(--fondo-codigo);
+    color: var(--texto);
+    text-decoration: none;
+}
+
+.app-menu a[aria-current="page"] {
+    background: var(--app-acento-suave);
+    color: var(--texto);
+    font-weight: 600;
+}
+
+.app-menu a[aria-current="page"] svg {
+    color: var(--app-acento);
+}
+
+.app-menu svg {
+    flex: none;
+    width: 1.15rem;
+    height: 1.15rem;
+}
+
+.app-usuario {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    margin: auto 0.6rem 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--borde);
+    color: var(--texto-suave);
+    font-size: 0.8125rem;
+}
+
+.app-avatar {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--app-acento-suave);
+    color: var(--texto);
+    font-size: 0.75rem;
+    font-weight: 650;
+}
+
+.app-principal {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.app-barra {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    height: 3.5rem;
+    padding: 0 1.75rem;
+    border-bottom: 1px solid var(--borde);
+    background: var(--fondo);
+}
+
+.app-buscar {
+    display: flex;
+    flex: 0 1 22rem;
+    gap: 0.5rem;
+    align-items: center;
+    height: 2.25rem;
+    padding: 0 0.7rem;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    background: var(--fondo-suave);
+    color: var(--texto-suave);
+}
+
+.app-buscar svg,
+.app-periodo svg,
+.app-boton svg {
+    flex: none;
+    width: 1.05rem;
+    height: 1.05rem;
+}
+
+.app-buscar input {
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: var(--texto);
+    font: inherit;
+    font-size: 0.875rem;
+}
+
+.app-buscar:focus-within {
+    border-color: var(--anillo);
+}
+
+.app-periodo {
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: center;
+    margin-left: auto;
+    color: var(--texto-suave);
+    font-size: 0.8125rem;
+    white-space: nowrap;
+}
+
+.app-boton {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    background: var(--fondo);
+    color: var(--texto-suave);
+    cursor: pointer;
+}
+
+.app-boton:hover {
+    color: var(--texto);
+    background: var(--fondo-codigo);
+}
+
+.app-abrir-menu {
+    display: none;
+}
+
+.app-contenido {
+    padding: 1.75rem 1.75rem 3rem;
+}
+
+.app-titulo h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.app-titulo p {
+    margin: 0.3rem 0 0;
+    color: var(--texto-suave);
+    font-size: 0.9375rem;
+}
+
+/* Indicadores: una fila de cifras con separadores finos, sin tarjetas. */
+.app-indicadores {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 1.5rem 0;
+    border-top: 1px solid var(--borde);
+    border-bottom: 1px solid var(--borde);
+}
+
+.app-indicadores > div {
+    min-width: 0;
+    padding: 1rem 1.25rem;
+}
+
+.app-indicadores > div + div {
+    border-left: 1px solid var(--borde);
+}
+
+.app-indicadores > div:first-child {
+    padding-left: 0;
+}
+
+.app-indicadores dt {
+    color: var(--texto-suave);
+    font-size: 0.8125rem;
+}
+
+.app-indicadores dd {
+    margin: 0.25rem 0 0;
+    overflow: hidden;
+    color: var(--texto);
+    font-size: 1.5rem;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.app-cuerpo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 25rem;
+    gap: 1.25rem;
+    align-items: start;
+}
+
+.app-tabla,
+.app-detalle {
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-grande);
+    background: var(--fondo);
+}
+
+.app-tabla tabla-dinamica {
+    display: block;
+    max-height: calc(100vh - 20rem);
+    min-height: 22rem;
+}
+
+.app-detalle {
+    position: sticky;
+    top: 4.25rem;
+}
+
+.app-detalle h2 {
+    margin: 0 0 0.75rem;
+    font-size: 0.9375rem;
+    font-weight: 650;
+    letter-spacing: 0;
+}
+
+.app-detalle-vacio {
+    margin: 0;
+    color: var(--texto-suave);
+    font-size: 0.875rem;
+}
+
+.app-condiciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 0 0 0.75rem;
+    padding: 0;
+    list-style: none;
+}
+
+.app-condiciones li {
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    background: var(--app-acento-suave);
+    color: var(--texto-suave);
+    font-size: 0.75rem;
+}
+
+.app-condiciones b {
+    color: var(--texto);
+    font-weight: 600;
+}
+
+.app-cantidad {
+    margin: 0 0 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+.app-detalle-tabla {
+    overflow-x: auto;
+}
+
+.app-detalle-tabla table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.75rem;
+}
+
+.app-detalle-tabla th,
+.app-detalle-tabla td {
+    padding: 0.4rem 0.45rem;
+    border-bottom: 1px solid var(--borde);
+    text-align: left;
+    white-space: nowrap;
+}
+
+.app-detalle-tabla th {
+    color: var(--texto-suave);
+    font-weight: 550;
+    white-space: normal;
+    vertical-align: bottom;
+}
+
+.app-detalle-tabla .numero {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.app-mas {
+    margin: 0.5rem 0 0;
+    color: var(--texto-suave);
+    font-size: 0.75rem;
+}
+
+/* --- Panel «Qué se gana» y «Código» --------------------------------------------------------- */
+
+.explicacion {
+    width: min(44rem, 100vw);
+    max-width: none;
+    height: 100vh;
+    max-height: none;
+    margin: 0 0 0 auto;
+    padding: 0;
+    border: 0;
+    border-left: 1px solid var(--borde);
+    background: var(--fondo);
+    color: var(--texto);
+}
+
+.explicacion::backdrop {
+    background: oklch(0.141 0.005 285.823 / 0.35);
+}
+
+.explicacion-cabecera {
+    position: sticky;
+    top: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 1rem;
+    padding: 1.25rem 1.5rem 1rem;
+    border-bottom: 1px solid var(--borde);
+    background: var(--fondo);
+}
+
+.explicacion-sector {
+    margin: 0;
+    color: var(--texto-suave);
+    font-size: 0.8125rem;
+}
+
+.explicacion-cabecera h2 {
+    grid-column: 1;
+    margin: 0.15rem 0 0;
+    font-size: 1.35rem;
+}
+
+.explicacion-cabecera .app-boton {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    align-self: center;
+}
+
+.explicacion-cuerpo {
+    padding: 0.5rem 1.5rem 2.5rem;
+}
+
+/* Que la cabecera fija del panel no tape el título al saltar a una sección. */
+.explicacion-cuerpo section {
+    scroll-margin-top: 6rem;
+}
+
+.explicacion-cuerpo h3 {
+    margin: 1.75rem 0 0.5rem;
+    font-size: 1rem;
+}
+
+.explicacion-cuerpo p {
+    margin: 0;
+}
+
+.explicacion .lista-ganas {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.explicacion .lista-ganas li {
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--borde);
+}
+
+.explicacion .boton {
+    margin-top: 1rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .explicacion[open] {
+        animation: entrar-panel 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    @keyframes entrar-panel {
+        from { transform: translateX(2rem); opacity: 0; }
+    }
+}
+
+/* --- Pantallas medianas y chicas ------------------------------------------------------------ */
+
+@media (max-width: 1180px) {
+    .app-cuerpo {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .app-detalle {
+        position: static;
+    }
+}
+
+@media (max-width: 900px) {
+    .app {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .app-lateral {
+        position: fixed;
+        top: 2.75rem;
+        left: 0;
+        z-index: 15;
+        width: 16rem;
+        transform: translateX(-100%);
+        transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .app-lateral.abierto {
+        transform: none;
+        box-shadow: 0 12px 32px oklch(0.141 0.005 285.823 / 0.2);
+    }
+
+    .app-abrir-menu {
+        display: inline-grid;
+    }
+
+    .app-indicadores {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .app-indicadores > div:nth-child(3) {
+        padding-left: 0;
+        border-left: 0;
+    }
+
+    .app-indicadores > div:nth-child(n + 3) {
+        border-top: 1px solid var(--borde);
+    }
+
+    .aviso-texto,
+    .app-periodo span {
+        display: none;
+    }
+}
+
+@media (max-width: 640px) {
+    /* En el celular: logo solo y sin «Abrir en el editor» (escribir código es de escritorio). */
+    .aviso-marca span,
+    .aviso-acciones a[href*="editor"] {
+        display: none;
+    }
+
+    .aviso-ejemplo {
+        gap: 0.5rem;
+        padding: 0.35rem 0.6rem;
+    }
+
+    .app-contenido,
+    .app-barra {
+        padding-right: 1rem;
+        padding-left: 1rem;
+    }
+}

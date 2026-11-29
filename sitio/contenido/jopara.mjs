@@ -330,7 +330,23 @@ export default {
         codigo: "El código",
         codigo_nota: "Los datos ha'e simulados. Nde proyecto-pe, «datos» ha'e la lista ogueruma nde API térã nde base de datos.",
         abrir_editor: "Eabri editor-pe",
-        probar_pista: "Eha'ã: earrastra otro campo filas térã columnas-pe, efiltra menú-gui térã epoko peteĩ celda.",
+        app: {
+            aviso: "Ejemplo de tabla-dinamica datos simulados reheve",
+            que_ganas: "Mba'épa ojegana",
+            ver_codigo: "Código",
+            volver: "Ejemplos",
+            cerrar: "Mboty",
+            buscar: "Eheka",
+            usuario: "Usuario de prueba",
+            tema: "Emoambue el tema",
+            menu: "Menú",
+            detalle: "Detalle de la celda",
+            detalle_vacio: "Epoko peteĩ celda de la tabla: ko'ápe osẽ los registros oformáva, como ohechaukáta nde sistema.",
+            detalle_registros: "{n} registros",
+            detalle_mas: "Ha {n} hetave.",
+            si: "Sí",
+            no: "No",
+        },
         items: {
             ventas: {
                 sector: "Comercio ha gastronomía",
@@ -343,6 +359,12 @@ export default {
                     "60.000 ventas ojecalcula navegador-pe: nde servidor ome'ẽ los datos peteĩ vez ha ndoconsultavéima la base.",
                     "El % del total ha la exportación a Excel con los mismos números ojehecháva pantalla-pe.",
                 ],
+                app: {
+                    nombre: "Gestión comercial",
+                    menu: ["Inicio", "Ventas", "Productos", "Clientes", "Informes", "Ajustes"],
+                    periodo: "Ene 2025 – Nov 2026",
+                    indicadores: ["Venta total", "Tickets", "Ticket promedio", "Sucursal líder"],
+                },
                 campos: { sucursal: "Sucursal", canal: "Canal", categoria: "Categoría", fecha: "Fecha", total: "Venta" },
                 valores: {
                     sucursales: ["Centro", "Costanera", "Mercado", "Norte", "Parque", "Terminal", "Universidad"],
@@ -362,6 +384,12 @@ export default {
                     "Reabri peteĩ grupo ha rehecha el detalle; repoko peteĩ celda ha nde sistema orrecibi exactamente mba'e productos ha'e.",
                     "Los proveedores ojeagrupa id rupi: mokõi oguerekóva el mismo nombre ndojehe'ái.",
                 ],
+                app: {
+                    nombre: "Depósitos",
+                    menu: ["Inicio", "Stock", "Compras", "Proveedores", "Movimientos", "Ajustes"],
+                    periodo: "28 nov 2026 peve",
+                    indicadores: ["Valor del stock", "Productos", "Bajo mínimo", "Depósitos"],
+                },
                 campos: { deposito: "Depósito", categoria: "Categoría", proveedor: "Proveedor", bajo_minimo: "Bajo mínimo", existencias: "Existencias", valor: "Valor" },
                 valores: {
                     depositos: ["Central", "Norte", "Sur", "Puerto"],
@@ -381,6 +409,12 @@ export default {
                     "Las horas ojecalcula la zona horaria reiporavóvape, aunque el reloj oñongatu UTC-pe.",
                     "Promedio de horas por área ha día; «tarde» filtro ramo, rehecha mávapa oguahẽ después de hora.",
                 ],
+                app: {
+                    nombre: "Personas",
+                    menu: ["Inicio", "Asistencia", "Legajos", "Vacaciones", "Informes", "Ajustes"],
+                    periodo: "Ene – Sep 2026",
+                    indicadores: ["Personas", "Horas promedio", "Oguahẽva tarde", "Marcaciones"],
+                },
                 campos: { area: "Área", empleado: "Persona", entrada: "Entrada", tarde: "Oguahẽ tarde", horas: "Horas trabajadas" },
                 valores: {
                     areas: ["Cocina", "Caja", "Delivery", "Depósito", "Administración", "Limpieza"],
@@ -399,6 +433,12 @@ export default {
                     "Reabri el centro ojedisparáva ha rehecha la cuenta ha el proveedor ohechaukáva mba'érepa.",
                     "El estado (niveles, filtros, orden) oñeñongatu ha ojeabrijey igual la próxima reunión-pe.",
                 ],
+                app: {
+                    nombre: "Finanzas",
+                    menu: ["Inicio", "Gastos", "Presupuesto", "Proveedores", "Informes", "Ajustes"],
+                    periodo: "Ene 2025 – Nov 2026",
+                    indicadores: ["Gasto total", "Gasto 2026", "Centro ogastavéva", "Proveedores"],
+                },
                 campos: { centro: "Centro de costo", cuenta: "Cuenta", proveedor: "Proveedor", fecha: "Fecha", monto: "Monto" },
                 valores: {
                     centros: ["Administración", "Comercial", "Operaciones", "Tecnología", "Logística"],
@@ -418,6 +458,12 @@ export default {
                     "80.000 pedidos ojeagrupa michĩve tiempo-pe la página ojeabri mboyve.",
                     "Remoambue el promedio de minutos la suma de importes-re ha rereko la venta por zona ha hora.",
                 ],
+                app: {
+                    nombre: "Operaciones",
+                    menu: ["Inicio", "Pedidos", "Repartidores", "Zonas", "Informes", "Ajustes"],
+                    periodo: "Jun – Nov 2026",
+                    indicadores: ["Pedidos", "Minutos promedio", "Hora pico", "Zona imbeguevéva"],
+                },
                 campos: { zona: "Zona", canal: "Canal", pedido: "Pedido", minutos: "Minutos de entrega", importe: "Importe" },
                 valores: {
                     zonas: ["Centro", "Sajonia", "Recoleta", "Villa Morra", "Las Mercedes", "Mburucuyá", "Trinidad", "Lambaré"],
@@ -436,6 +482,12 @@ export default {
                     "La prioridad oñeordena Alta, Media, Baja ramo, ndaha'éi alfabéticamente.",
                     "Recuento ha horas promedio lado a lado, ha ikatu reordena cualquier columna rupi.",
                 ],
+                app: {
+                    nombre: "Mesa de ayuda",
+                    menu: ["Inicio", "Tickets", "Clientes", "Base de conocimiento", "Informes", "Ajustes"],
+                    periodo: "Ene – Nov 2026",
+                    indicadores: ["Tickets", "Oñeresolve'ỹva", "Horas promedio", "Prioridad alta"],
+                },
                 campos: { prioridad: "Prioridad", estado: "Estado", etiquetas: "Etiquetas", agente: "Agente", abierto: "Apertura", horas: "Horas hasta resolver" },
                 valores: {
                     prioridades: [["alta", "Alta"], ["media", "Media"], ["baja", "Baja"]],

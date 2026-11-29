@@ -330,7 +330,23 @@ export default {
         codigo: "Código",
         codigo_nota: "Ko'ã mba'ekuaarã ha'e oimeraẽ. Ne proyecto-pe, «datos» ha'e pe lista ogueruva'ekue ne API térã ne base de datos.",
         abrir_editor: "Eabri editor-pe",
-        probar_pista: "Eha'ã: eity ambue kora tysýi térã yta-pe, embogua poravorãgui térã epoko peteĩ celda.",
+        app: {
+            aviso: "Techapyrã tabla-dinamica rehegua, mba'ekuaarã oimeraẽ reheve",
+            que_ganas: "Mba'épa ojehupyty",
+            ver_codigo: "Código",
+            volver: "Techapyrã",
+            cerrar: "Emboty",
+            buscar: "Eheka",
+            usuario: "Puruhára ñeha'ã",
+            tema: "Emoambue téma",
+            menu: "Poravorã",
+            detalle: "Celda mba'emimi",
+            detalle_vacio: "Epoko peteĩ celda tabla-pe: ko'ápe osẽ umi jehaipy omoheñóiva chupe, ne sistema ohechaukaháicha.",
+            detalle_registros: "{n} jehaipy",
+            detalle_mas: "Ha {n} hetave.",
+            si: "Héẽ",
+            no: "Nahániri",
+        },
         items: {
             ventas: {
                 sector: "Ñemu ha tembi'u",
@@ -343,6 +359,12 @@ export default {
                     "60.000 ñemu oñemopapa kundahárape: ne mohendavusu ome'ẽ mba'ekuaarã peteĩ jey ha nohekavéi base de datos-pe.",
                     "% opaitégui ha ñeguenohẽ Excel-pe, umi papapy peteĩchagua ojehecháva pantalla-pe reheve.",
                 ],
+                app: {
+                    nombre: "Ñemu sãmbyhy",
+                    menu: ["Ñepyrũ", "Ñemu", "Producto", "Ojoguáva", "Informe", "Ñemboheko"],
+                    periodo: "Jasyteĩ 2025 – jasypateĩ 2026",
+                    indicadores: ["Ñemu opaite", "Ticket", "Ticket mbytegua", "Sucursal tenondegua"],
+                },
                 campos: { sucursal: "Sucursal", canal: "Canal", categoria: "Categoría", fecha: "Ára", total: "Ñemu" },
                 valores: {
                     sucursales: ["Mbyte", "Costanera", "Mercado", "Yvate", "Parque", "Terminal", "Mbo'ehaovusu"],
@@ -362,6 +384,12 @@ export default {
                     "Reabri peteĩ aty ha rehecha mba'emimi; repoko peteĩ celda ha ne sistema ohupyty mba'e producto kuéra ha'eha hekopete.",
                     "Proveedor kuéra ojembyaty id rupi: mokõi hérava peteĩchagua nojehe'ái.",
                 ],
+                app: {
+                    nombre: "Depósito",
+                    menu: ["Ñepyrũ", "Stock", "Jejogua", "Proveedor", "Ñemongu'e", "Ñemboheko"],
+                    periodo: "28 jasypateĩ 2026 peve",
+                    indicadores: ["Stock hepykue", "Producto", "Mínimo guýpe", "Depósito"],
+                },
                 campos: { deposito: "Depósito", categoria: "Categoría", proveedor: "Proveedor", bajo_minimo: "Mínimo guýpe", existencias: "Oĩva", valor: "Hepykue" },
                 valores: {
                     depositos: ["Mbytegua", "Yvate", "Yvy", "Puerto"],
@@ -381,6 +409,12 @@ export default {
                     "Aravo oñemopapa aravo rendaguasu reiporavóvape, aravopapaha oñongatúramo jepe UTC-pe.",
                     "Aravo mbytegua área ha ára rupi; «ndoguahẽi ijaravópe» mboguaha ramo, rehecha mávapa oguahẽ ijaravo rire.",
                 ],
+                app: {
+                    nombre: "Tapicha",
+                    menu: ["Ñepyrũ", "Jeguahẽ", "Legajo", "Pytu'u", "Informe", "Ñemboheko"],
+                    periodo: "Jasyteĩ – jasyporundy 2026",
+                    indicadores: ["Tapicha", "Aravo mbytegua", "Ndoguahẽiva ijaravópe", "Marcación"],
+                },
                 campos: { area: "Área", empleado: "Tapicha", entrada: "Jeike", tarde: "Ndoguahẽi ijaravópe", horas: "Aravo ojemba'apóva" },
                 valores: {
                     areas: ["Kosina", "Caja", "Delivery", "Depósito", "Sãmbyhy", "Ñemopotĩ"],
@@ -399,6 +433,12 @@ export default {
                     "Reabri centro ojupivéva ha rehecha cuenta ha proveedor ohechaukáva mba'érepa.",
                     "Tekotee (nivel, mboguaha, ñemboysýi) oñeñongatu ha ojeabrijey peteĩchaite ñemongeta oúvape.",
                 ],
+                app: {
+                    nombre: "Pirapire ñangareko",
+                    menu: ["Ñepyrũ", "Jehepyme'ẽ", "Presupuesto", "Proveedor", "Informe", "Ñemboheko"],
+                    periodo: "Jasyteĩ 2025 – jasypateĩ 2026",
+                    indicadores: ["Jehepyme'ẽ opaite", "Jehepyme'ẽ 2026", "Centro ohepyme'ẽvéva", "Proveedor"],
+                },
                 campos: { centro: "Centro de costo", cuenta: "Cuenta", proveedor: "Proveedor", fecha: "Ára", monto: "Monto" },
                 valores: {
                     centros: ["Sãmbyhy", "Ñemuha", "Tembiapo", "Tecnología", "Logística"],
@@ -418,6 +458,12 @@ export default {
                     "80.000 pedido ojembyaty sa'ive aravópe kuatiarogue ojeabri mboyve.",
                     "Remoambue minuto mbytegua monto ñembojopy rehe ha rereko ñemu zona ha aravo rupi.",
                 ],
+                app: {
+                    nombre: "Tembiapo",
+                    menu: ["Ñepyrũ", "Pedido", "Motociclista", "Zona", "Informe", "Ñemboheko"],
+                    periodo: "Jasypoteĩ – jasypateĩ 2026",
+                    indicadores: ["Pedido", "Minuto mbytegua", "Aravo oñemuvehápe", "Zona imbeguevéva"],
+                },
                 campos: { zona: "Zona", canal: "Canal", pedido: "Pedido", minutos: "Minuto oguahẽ hag̃ua", importe: "Monto" },
                 valores: {
                     zonas: ["Mbyte", "Sajonia", "Recoleta", "Villa Morra", "Las Mercedes", "Mburucuyá", "Trinidad", "Lambaré"],
@@ -436,6 +482,12 @@ export default {
                     "Prioridad oñemboysýi Yvate, Mbytegua, Karape ramo, ndaha'éi ABC rupi.",
                     "Jepapa ha aravo mbytegua ojoykére, ñemboysýi oimeraẽ yta rupi.",
                 ],
+                app: {
+                    nombre: "Mesa de ayuda",
+                    menu: ["Ñepyrũ", "Ticket", "Ojoguáva", "Kuaapy ryru", "Informe", "Ñemboheko"],
+                    periodo: "Jasyteĩ – jasypateĩ 2026",
+                    indicadores: ["Ticket", "Oñemoĩporã'ỹva", "Aravo mbytegua", "Prioridad yvate"],
+                },
                 campos: { prioridad: "Prioridad", estado: "Tekotee", etiquetas: "Teramoĩ", agente: "Pytyvõhára", abierto: "Ojeabri", horas: "Aravo omoĩporã peve" },
                 valores: {
                     prioridades: [["alta", "Yvate"], ["media", "Mbytegua"], ["baja", "Karape"]],
