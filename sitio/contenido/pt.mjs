@@ -39,6 +39,8 @@ export default {
         copiar_comando: "Copiar comando",
         gestor: "Gerenciador de pacotes",
         github: "Ver no GitHub",
+        en_linea_titulo: "Experimente online",
+        en_linea_texto: "Cada botão abre um projeto completo no navegador, que instala <code>tabla-dinamica</code> pelo npm e mostra a tabela funcionando. Sem conta e sem instalar nada: dá para editar, rodar e salvar uma cópia.",
         editores_en_linea: "Experimente em um editor online:",
         en_esta_pagina: "Nesta página",
         ejemplo: "Exemplo",

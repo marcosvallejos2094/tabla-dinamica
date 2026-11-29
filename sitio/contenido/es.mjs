@@ -39,6 +39,8 @@ export default {
         copiar_comando: "Copiar comando",
         gestor: "Gestor de paquetes",
         github: "Ver en GitHub",
+        en_linea_titulo: "Probala en línea",
+        en_linea_texto: "Cada botón abre un proyecto completo en el navegador, que instala <code>tabla-dinamica</code> desde npm y muestra la tabla funcionando. Sin cuenta y sin instalar nada: se puede editar, correr y guardar una copia.",
         editores_en_linea: "Probalo en un editor en línea:",
         en_esta_pagina: "En esta página",
         ejemplo: "Ejemplo",

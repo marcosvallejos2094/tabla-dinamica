@@ -39,6 +39,8 @@ export default {
         copiar_comando: "Copy command",
         gestor: "Package manager",
         github: "View on GitHub",
+        en_linea_titulo: "Try it online",
+        en_linea_texto: "Each button opens a full project in the browser that installs <code>tabla-dinamica</code> from npm and shows the table working. No account and nothing to install: edit it, run it and save your own copy.",
         editores_en_linea: "Try it in an online editor:",
         en_esta_pagina: "On this page",
         ejemplo: "Example",

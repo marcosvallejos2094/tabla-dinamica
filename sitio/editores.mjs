@@ -78,3 +78,21 @@ export function editoresEnLinea(framework, t, version) {
         : "";
     return `<div class="editores-en-linea"><span>${escapar(t.editores_en_linea)}</span>${enlace(urlStackBlitz(proyecto), "StackBlitz")}${enlace(urlCodeSandbox(proyecto), "CodeSandbox")}${codepen}</div>`;
 }
+
+/**
+ * Sección «Probala en línea»: una tarjeta por framework con sus editores.
+ * @param {object} t textos de la interfaz del idioma
+ * @param {string} version versión publicada del paquete, para CodePen
+ * @returns {string} HTML de la sección
+ */
+export function seccionEnLinea(t, version) {
+    const tarjetas = Object.keys(PROYECTOS).map((nombre) => {
+        const botones = editoresEnLinea(nombre, t, version)
+            .replace(/<span>[^<]*<\/span>/, "")
+            .replace('class="editores-en-linea"', 'class="editores-en-linea editores-tarjeta"');
+        return `<li class="tarjeta-en-linea"><strong>${escapar(nombre)}</strong>${botones}</li>`;
+    }).join("");
+    return `<h3 id="en-linea">${escapar(t.en_linea_titulo)}</h3>
+                <p>${t.en_linea_texto}</p>
+                <ul class="lista-en-linea">${tarjetas}</ul>`;
+}

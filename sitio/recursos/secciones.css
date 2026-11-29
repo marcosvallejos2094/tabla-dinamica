@@ -380,3 +380,24 @@ input[type="file"]:focus-visible + label {
 .editor-en-linea:hover {
     background: var(--fondo-codigo);
 }
+
+/* «Probala en línea»: una tarjeta por framework. */
+.lista-en-linea {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: 0.75rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tarjeta-en-linea {
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    background: var(--fondo);
+}
+
+.editores-tarjeta {
+    margin-top: 0.5rem;
+}

@@ -39,6 +39,8 @@ export default {
         copiar_comando: "Emonguatia mbohapeha",
         gestor: "Gestor de paquetes",
         github: "Ehecha GitHub-pe",
+        en_linea_titulo: "Eha'ã ñandutípe",
+        en_linea_texto: "Peteĩteĩ votõ oipe'a peteĩ proyecto kompletoite navegador-pe, omoĩva <code>tabla-dinamica</code> npm guive ha ohechauka tabla omba'apóva. Ndaikotevẽi cuenta ni nemoĩ mba'eve: ikatu rembosako'i, remongu'e ha reñongatu ne kópia.",
         editores_en_linea: "Eha'ã peteĩ editor ñandutípe:",
         en_esta_pagina: "Ko kuatiaroguépe",
         ejemplo: "Techapyrã",

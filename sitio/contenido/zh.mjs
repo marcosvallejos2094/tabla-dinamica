@@ -39,6 +39,8 @@ export default {
         copiar_comando: "复制命令",
         gestor: "包管理器",
         github: "在 GitHub 上查看",
+        en_linea_titulo: "在线试用",
+        en_linea_texto: "每个按钮都会在浏览器中打开一个完整项目，从 npm 安装 <code>tabla-dinamica</code> 并显示运行中的表格。无需账号，无需安装：可以编辑、运行并保存自己的副本。",
         editores_en_linea: "在在线编辑器中试用：",
         en_esta_pagina: "本页内容",
         ejemplo: "示例",

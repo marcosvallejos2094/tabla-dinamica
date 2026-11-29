@@ -5,7 +5,7 @@
 import { EJEMPLOS, FRAMEWORKS } from "./codigos.mjs";
 import { MAS_FRAMEWORKS } from "./codigos_frameworks.mjs";
 import { ICONO_GITHUB, ICONO_NPM, LOGO, NPM, REPO, SITIO } from "./iconos.mjs";
-import { editoresEnLinea } from "./editores.mjs";
+import { editoresEnLinea, seccionEnLinea } from "./editores.mjs";
 import { seccionRendimiento } from "./rendimiento.mjs";
 import { GESTORES, cafeFlotante, comparacion, escapar, funcionaCon, instalador, pie, selectorVersion, senales, tituloAnimado } from "./partes.mjs";
 
@@ -229,6 +229,7 @@ export function pagina(c, idioma, version = "", resultados = null, versiones = [
                 ${pestanas("gestores", GESTORES.map(([nombre, comando]) => [nombre, codigo(comando, "Terminal")]), t.gestor)}
                 <p>${m.instalar.cdn}</p>
                 ${codigo(`<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tabla-dinamica/dist/tabla_dinamica.css">\n<script type="module" src="https://cdn.jsdelivr.net/npm/tabla-dinamica/dist/tabla_dinamica.js"></script>`, "HTML")}
+                ${seccionEnLinea(t, version)}
                 <h3 id="frameworks">Frameworks</h3>
                 ${frameworks}
                 <p class="nota">${m.nota}</p>
@@ -286,6 +287,7 @@ export function pagina(c, idioma, version = "", resultados = null, versiones = [
                     ${Object.keys(f).map((id) => entrada(id, f[id].titulo, 2)).join("\n                    ")}
                     ${entrada("implementacion", nav.implementacion)}
                     ${entrada("instalar", m.instalar.titulo, 2)}
+                    ${entrada("en-linea", t.en_linea_titulo, 2)}
                     ${entrada("frameworks", "Frameworks", 2)}
                     ${entrada("referencia", nav.referencia)}
                     ${entrada("comparacion", nav.comparacion)}

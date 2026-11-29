@@ -196,6 +196,7 @@ export function pie(c, idiomas, raiz, inicio = "", base = "") {
                 <ul>
                     ${enlace(`${inicio}#funcionalidades`, nav.funcionalidades)}
                     ${enlace(`${inicio}#implementacion`, nav.implementacion)}
+                    ${enlace(`${inicio}#en-linea`, c.ui.en_linea_titulo)}
                     ${enlace(`${inicio}#referencia`, nav.referencia)}
                     ${enlace(`${inicio}#comparacion`, nav.comparacion)}
                     ${enlace(`${inicio}#probar`, nav.probar)}

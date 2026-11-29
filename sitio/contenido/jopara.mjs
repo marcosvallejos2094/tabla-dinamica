@@ -39,6 +39,8 @@ export default {
         copiar_comando: "Copiar comando",
         gestor: "Gestor de paquetes",
         github: "Ehecha GitHub-pe",
+        en_linea_titulo: "Eprova en línea",
+        en_linea_texto: "Cada botón oabri peteĩ proyecto completo navegador-pe, oinstala <code>tabla-dinamica</code> npm-gui ha ohechauka la tabla omba'apo. Ndaikotevẽi cuenta ni reinstala mba'eve: ikatu reeditá, remongu'e ha reguarda nde copia.",
         editores_en_linea: "Eprova peteĩ editor en línea-pe:",
         en_esta_pagina: "Ko página-pe",
         ejemplo: "Ejemplo",
