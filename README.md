@@ -223,7 +223,7 @@ Variables (en `tabla-dinamica` o en cualquier contenedor):
 | Espacio | `--tdin-espacio` (unidad base), `--tdin-alto-control`, `--tdin-celda-y`, `--tdin-celda-x`, `--tdin-sangria-base`, `--tdin-sangria` |
 | Forma | `--tdin-radio`, `--tdin-radio-menu`, `--tdin-radio-chip`, `--tdin-grosor-borde` |
 | Color | `--tdin-fondo`, `--tdin-fondo-valor`, `--tdin-fondo-encabezado`, `--tdin-fondo-menu`, `--tdin-fondo-hover`, `--tdin-fondo-pagina`, `--tdin-resaltado`, `--tdin-borde`, `--tdin-texto`, `--tdin-texto-suave`, `--tdin-acento`, `--tdin-acento-texto`, `--tdin-acento-hover`, `--tdin-enlace`, `--tdin-foco`, `--tdin-error`, `--tdin-sombra-menu` |
-| Otros | `--tdin-capa-menu`, `--tdin-transicion`, `--tdin-ancho` |
+| Otros | `--tdin-capa-menu`, `--tdin-transicion`, `--tdin-ancho`, `--tdin-borde-tabla` |
 
 ```css
 /* Ejemplo: la marca del proyecto. */

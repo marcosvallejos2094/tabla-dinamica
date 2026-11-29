@@ -72,6 +72,8 @@ velocidad.
 
 ### Cambiado
 
+- Las líneas de la tabla son más suaves (la mitad del borde de los controles), en
+  claro, oscuro y «heredar». Se ajustan con la variable nueva `--tdin-borde-tabla`.
 - Al exportar a Excel, los números se escriben con 15 cifras significativas, la
   precisión con la que Excel los guarda y los muestra (antes, hasta 17).
 - Los datos que se pasan a `cargar` o `MotorTabla.crear` se siguen leyendo hasta

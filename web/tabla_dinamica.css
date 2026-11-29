@@ -49,6 +49,9 @@ tabla-dinamica {
     --tdin-fondo-hover: var(--bs-secondary-bg, #eceef0);
     --tdin-resaltado: color-mix(in srgb, var(--tdin-acento) 10%, var(--tdin-fondo-valor));
     --tdin-borde: var(--bs-border-color, #dcdfe3);
+    /* Las líneas de la tabla, a la mitad del borde de los controles: separan
+       sin llamar la atención. Sigue al tema (claro, oscuro, heredar). */
+    --tdin-borde-tabla: color-mix(in srgb, var(--tdin-borde) 50%, transparent);
     --tdin-texto: var(--bs-body-color, #1f2328);
     --tdin-texto-suave: var(--bs-secondary-color, #656d76);
     --tdin-acento: var(--bs-primary, #2f5f8a);
@@ -273,7 +276,7 @@ tabla-dinamica[aria-busy] .tdin-contenedor {
 .tdin-tabla td {
     box-sizing: border-box;
     padding: var(--tdin-celda-y) var(--tdin-celda-x);
-    border: var(--tdin-grosor-borde) solid var(--tdin-borde);
+    border: var(--tdin-grosor-borde) solid var(--tdin-borde-tabla);
     color: inherit;
     line-height: inherit;
     vertical-align: middle;
