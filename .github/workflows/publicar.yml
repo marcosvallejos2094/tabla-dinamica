@@ -3,9 +3,11 @@
 # ninguna clave en el repositorio, y el paquete sale con «provenance», una firma
 # pública que prueba que se construyó acá, desde este código.
 #
-# Requisito, una sola vez: en npmjs.com → tabla-dinamica → Settings → Trusted
-# publishing, agregar GitHub Actions con este repositorio y el archivo
-# «publicar.yml».
+# Requisitos, una sola vez: la primera versión se publica a mano (npm pide 2FA);
+# después, en npmjs.com → tabla-dinamica → Settings → Trusted publishing, agregar
+# GitHub Actions con este repositorio y el archivo «publicar.yml», y crear la
+# variable del repositorio NPM_LISTO = true (Settings → Secrets and variables →
+# Actions → Variables). Sin esa variable, los releases no intentan publicar en npm.
 name: Publicar en npm
 
 on:
@@ -19,6 +21,7 @@ permissions:
 
 jobs:
   publicar:
+    if: vars.NPM_LISTO == 'true' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

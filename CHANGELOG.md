@@ -6,6 +6,8 @@ Todas las versiones de `tabla-dinamica`. El formato sigue
 
 ## [Sin publicar]
 
+## [0.2.0] - 2026-11-29
+
 ### Agregado
 
 - Versión ligera `tabla-dinamica/ligera`: la misma API, con el núcleo WebAssembly
@@ -107,4 +109,6 @@ Primera versión pública.
 - Seis idiomas: español, guaraní, jopara, inglés, portugués y chino.
 - Tipos de TypeScript incluidos.
 
+[Sin publicar]: https://github.com/marcosvallejos2094/tabla-dinamica/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/marcosvallejos2094/tabla-dinamica/releases/tag/v0.2.0
 [0.1.0]: https://github.com/marcosvallejos2094/tabla-dinamica/releases/tag/v0.1.0

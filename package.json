@@ -1,6 +1,6 @@
 {
   "name": "tabla-dinamica",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Tabla dinámica (pivot) sin dependencias para cualquier proyecto web: núcleo en Rust/WebAssembly, componente web y CSS. JavaScript, React, Vue, Angular, Next y Solid; en español, inglés, portugués y chino.",
   "type": "module",
   "main": "./dist/tabla_dinamica.js",
