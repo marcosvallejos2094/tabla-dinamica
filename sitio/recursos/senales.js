@@ -55,6 +55,8 @@ if (location.hostname.endsWith("github.io")) {
 }
 
 // El total que publica GoatCounter viene como texto con separadores («1,234»).
-consultar(`${CONTADOR}/counter/TOTAL.json`)
+// Sin «start» GoatCounter usa un rango por defecto que deja afuera las visitas
+// recientes y devuelve 0; se pide desde la publicación del sitio.
+consultar(`${CONTADOR}/counter/TOTAL.json?start=2026-11-28`)
     .then((datos) => mostrar("visitas", Number(String(datos.count).replace(/\D/g, ""))))
     .catch(() => {});
